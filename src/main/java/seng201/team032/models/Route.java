@@ -1,5 +1,7 @@
 package seng201.team032.models;
 
+import java.util.ArrayList;
+
 /**
  * Represents a route for a given race.
  * @author jkr81
@@ -7,11 +9,12 @@ package seng201.team032.models;
 public class Route {
     private final String description;
     private final double distance;
-    //private ArrayList<FuelStop> fuelStops;
+    private ArrayList<Double> fuelStops = new ArrayList<>();
     private final int difficulty;
 
     /**
-     * Constructor
+     * Constructs a new route, with no fuel stops. Fuel stops should be added
+     * to the route after it is made.
      * @param description   the description; should explain terrain, etc.
      * @param distance      the distance in kilometres.
      * @param difficulty    estimated difficulty on a scale from 1 to 5.
@@ -20,6 +23,23 @@ public class Route {
         this.description = description;
         this.distance = distance;
         this.difficulty = difficulty;
+    }
+
+    /**
+     * Gets the fuel stop positions from the start of the route.
+     * @return an array of the fuel stop positions in kilometres.
+     */
+    public ArrayList<Double> getFuelStops() {
+        return fuelStops;
+    }
+
+    /**
+     * Adds a fuel stop.
+     * @param position the position of the new fuel stop in kilometres from
+     *                 the beginning of the route.
+     */
+    public void addFuelStop(double position) {
+        fuelStops.add(position);
     }
 
     /**
