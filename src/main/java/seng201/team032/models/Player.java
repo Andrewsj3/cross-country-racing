@@ -18,6 +18,9 @@ public class Player {
     private String name;
     private int seasonLength;
 
+    /**
+     * Default constructor that ensures the new Player object is valid
+     */
     public Player() {
         this.name = "Player";
         this.totalPrizeMoney = 0;
@@ -26,36 +29,79 @@ public class Player {
         this.cars = new ArrayList<>();
     }
 
+    /**
+     * Gets the player's name
+     *
+     * @return name
+     */
     public String getName() {
         return name;
     }
 
+    /**
+     * Sets the player's name after validating it
+     *
+     * @param name The player's new name
+     * @throws NameException
+     */
     public void setName(String name) throws NameException {
         validateName(name);
         this.name = name;
     }
 
+    /**
+     * Gets the player's total prize money
+     *
+     * @return totalPrizeMoney
+     */
     public int getTotalPrizeMoney() {
         return totalPrizeMoney;
     }
 
+    /**
+     * Gets the chosen season length
+     *
+     * @return seasonLength
+     */
     public int getSeasonLength() {
         return seasonLength;
     }
 
+    /**
+     * Sets the season length after validating it
+     *
+     * @param seasonLength The new season length
+     * @throws IllegalArgumentException
+     */
     public void setSeasonLength(int seasonLength) throws IllegalArgumentException {
         validateSeasonLength(seasonLength);
         this.seasonLength = seasonLength;
     }
 
+    /**
+     * Gets the player's current balance
+     *
+     * @return money
+     */
     public int getMoney() {
         return money;
     }
 
+    /**
+     * Gets the player's currently owned cars
+     *
+     * @return cars
+     */
     public ArrayList<Car> getCars() {
         return cars;
     }
 
+    /**
+     * Validates the new name according to the restrictions in the project requirements
+     *
+     * @param name The name to be validated
+     * @throws NameException
+     */
     private void validateName(String name) throws NameException {
         Pattern validName = Pattern.compile("^[a-zA-Z0-9-_ ]+$");
         Matcher matcher = validName.matcher(name);
@@ -67,10 +113,15 @@ public class Player {
         }
     }
 
+    /**
+     * Validates that the season length is within limits
+     *
+     * @param seasonLength How many races the player will participate in
+     * @throws IllegalArgumentException
+     */
     private void validateSeasonLength(int seasonLength) throws IllegalArgumentException {
         if (seasonLength < 5 || seasonLength > 15) {
             throw new IllegalArgumentException("Season length must be between 5 and 15");
         }
     }
-
 }

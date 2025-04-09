@@ -7,9 +7,18 @@ import seng201.team032.models.Player;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Tests that the user cannot set an invalid value for the player's name or the game's season length, as these are the
+ * only attributes the user will have manual control over in the final product
+ * @author jan169
+ */
 class PlayerTest {
     private Player player;
 
+    /**
+     * Before each test, we start with a player that has default attributes and is guaranteed to be in a valid state.
+     * This way, we test the setters instead of having to construct a unique player object every time
+     */
     @BeforeEach
     void setup() {
         player = new Player();
