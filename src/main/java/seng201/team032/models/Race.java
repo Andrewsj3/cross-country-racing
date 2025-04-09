@@ -31,4 +31,28 @@ public class Race {
     public ArrayList<Route> getRoutes() {
         return routes;
     }
+
+    /**
+     * Gets the duration in hours.
+     * @return the duration in hours.
+     */
+    public double getDuration() {
+        return duration;
+    }
+
+    /**
+     * Gets the number of cars in the race.
+     * @return the number of cars in the race.
+     */
+    public int getEntries() {
+        return entries;
+    }
+
+    /**
+     * Gets the prize money.
+     * @return the prize money.
+     */
+    public int getPrizeMoney() {
+        return prizeMoney;
+    }
 }
