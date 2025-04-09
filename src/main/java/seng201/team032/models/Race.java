@@ -13,7 +13,8 @@ public class Race {
     private final int prizeMoney;
 
     /**
-     * Constructor
+     * Constructs a new race, with no routes. Routes that can be taken to
+     * complete the race should be added to it after it is made.
      * @param duration      the duration in hours.
      * @param entries       the number of cars in the race.
      * @param prizeMoney    the prize money up for grabs.
@@ -30,6 +31,14 @@ public class Race {
      */
     public ArrayList<Route> getRoutes() {
         return routes;
+    }
+
+    /**
+     * Adds a route that can be taken to complete the race.
+     * @param route the new route.
+     */
+    public void addRoute(Route route) {
+        routes.add(route);
     }
 
     /**
