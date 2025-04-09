@@ -1,4 +1,4 @@
-package seng201.team032.unittests.services;
+package seng201.team032.unittests.models;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
