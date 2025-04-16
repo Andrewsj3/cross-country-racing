@@ -35,11 +35,6 @@
             <Font size="17.0" />
          </font>
       </Label>
-      <TextField fx:id="textName" promptText="Enter a name between 3-15 characters" GridPane.columnIndex="1" GridPane.rowIndex="1">
-         <GridPane.margin>
-            <Insets left="20.0" right="20.0" />
-         </GridPane.margin>
-      </TextField>
       <Label text="Season length:" GridPane.halignment="CENTER" GridPane.rowIndex="2">
          <font>
             <Font size="17.0" />
@@ -58,5 +53,18 @@
             <Insets bottom="5.0" left="15.0" right="15.0" top="5.0" />
          </padding>
       </Button>
+      <TextField fx:id="textName" promptText="Enter a name between 3-15 characters" GridPane.columnIndex="1" GridPane.rowIndex="1">
+         <GridPane.margin>
+            <Insets left="20.0" right="20.0" />
+         </GridPane.margin>
+      </TextField>
+      <Label fx:id="labelNameError" textFill="RED" GridPane.columnIndex="1" GridPane.rowIndex="1">
+         <font>
+            <Font size="10.0" />
+         </font>
+         <GridPane.margin>
+            <Insets left="20.0" top="45.0" />
+         </GridPane.margin>
+      </Label>
    </children>
 </GridPane>
