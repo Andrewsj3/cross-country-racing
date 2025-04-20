@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import javafx.beans.property.IntegerProperty;
+import javafx.beans.property.SimpleIntegerProperty;
 
 /**
  * Player class which holds the player's name, the chosen season length, and
@@ -13,7 +15,7 @@ import java.util.regex.Pattern;
  */
 public class Player {
     private int totalPrizeMoney;
-    private int money;
+    private IntegerProperty money;
     private ArrayList<Car> cars;
     private String name;
     private int seasonLength;
@@ -25,7 +27,7 @@ public class Player {
         this.name = "Player";
         this.totalPrizeMoney = 0;
         this.seasonLength = 10;
-        this.money = 0;
+        this.money = new SimpleIntegerProperty(10000);
         this.cars = new ArrayList<>();
     }
 
@@ -84,6 +86,10 @@ public class Player {
      * @return money
      */
     public int getMoney() {
+        return money.get();
+    }
+
+    public IntegerProperty moneyProperty() {
         return money;
     }
 

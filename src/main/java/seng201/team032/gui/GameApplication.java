@@ -35,10 +35,11 @@ public class GameApplication extends Application {
             Parent root = baseLoader.load();
 
             Controller baseController = baseLoader.getController();
-            baseController.init(this);
+            baseController.setGameApplication(this);
+            baseController.init();
 
             stage.setTitle("SENG201 Example App");
-            Scene scene = new Scene(root, 600, 400);
+            Scene scene = new Scene(root);
             stage.setScene(scene);
             stage.show();
         } catch (IOException e) {
