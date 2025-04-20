@@ -11,9 +11,7 @@ import seng201.team032.models.Player;
  * Controller for the setup window (setup.fxml)
  * @author jan169
  */
-public class SetupController {
-    private final Player player = new Player();
-
+public class SetupController extends Controller {
     @FXML
     private Label labelNameError;
 
@@ -29,9 +27,10 @@ public class SetupController {
     @FXML
     public void onClick() {
         try {
+            Player player = getPlayer();
             player.setName(textName.getText());
             player.setSeasonLength((int)sliderSeasonLength.getValue());
-            labelNameError.setText("");
+            getGameApplication().setWindow(getClass().getResource("/fxml/main.fxml"));
         } catch (NameException e) {
             labelNameError.setText(e.getMessage());
         } catch (IllegalArgumentException e) {

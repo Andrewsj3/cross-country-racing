@@ -1,6 +1,6 @@
 package seng201.team032;
 
-import seng201.team032.gui.SetupWindow;
+import seng201.team032.gui.GameApplication;
 
 /**
  * Default entry point class
@@ -15,6 +15,6 @@ public class App {
      * @param args program arguments from command line
      */
     public static void main(String[] args) {
-        SetupWindow.launchWrapper(args);
+        GameApplication.launchWrapper(args);
     }
 }

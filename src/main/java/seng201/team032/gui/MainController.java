@@ -10,35 +10,12 @@ import seng201.team032.services.CounterService;
  * Controller for the main.fxml window
  * @author seng201 teaching team
  */
-public class MainController {
-
-    @FXML
-    private Label defaultLabel;
-
-    @FXML
-    private Button defaultButton;
-
-    private CounterService counterService;
-
-    /**
-     * Initialize the window
-     *
-     * @param stage Top level container for this window
-     */
-    public void init(Stage stage) {
-        counterService = new CounterService();
-    }
-
+public class MainController extends Controller {
     /**
      * Method to call when our counter button is clicked
      *
      */
     @FXML
     public void onButtonClicked() {
-        System.out.println("Button has been clicked");
-        counterService.incrementCounter();
-
-        int count = counterService.getCurrentCount();
-        defaultLabel.setText(Integer.toString(count));
     }
 }
