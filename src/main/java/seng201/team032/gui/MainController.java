@@ -14,11 +14,11 @@ import javafx.beans.binding.Bindings;
 public class MainController extends Controller {
 
     @FXML
-    private Label statusLabel;
+    private Label labelStatus;
 
     public void init() {
         Player player = getPlayer();
-        statusLabel.textProperty().bind(Bindings.concat(player.getName(), "\n$",
+        labelStatus.textProperty().bind(Bindings.concat(player.getName(), "\n$",
                 player.moneyProperty().asString("%,d")));
     }
 

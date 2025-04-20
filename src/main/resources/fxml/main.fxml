@@ -29,7 +29,7 @@
          <font>
             <Font size="19.0" />
          </font></Button>
-      <Label fx:id="statusLabel" text="status" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.valignment="TOP">
+      <Label fx:id="labelStatus" text="status" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.valignment="TOP">
          <font>
             <Font size="19.0" />
          </font>
