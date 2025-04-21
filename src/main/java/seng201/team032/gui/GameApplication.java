@@ -1,0 +1,90 @@
+package seng201.team032.gui;
+
+import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+
+import java.io.IOException;
+import java.net.URL;
+
+import seng201.team032.models.Player;
+
+/**
+ * Entire game user interface.
+ * @author jkr81
+ */
+public class GameApplication extends Application {
+    private Stage stage;
+    private final Player player = new Player();
+
+    /**
+     * Opens the GUI, starting at the setup window.
+     * @param stage the stage
+     */
+    @Override
+    public void start(Stage stage) {
+        this.stage = stage;
+        setWindow(getClass().getResource("/fxml/setup.fxml"));
+    }
+
+    /**
+     * Launches the FXML application, this must be called from another class (in this case App.java) otherwise JavaFX
+     * errors out and does not run
+     * @param args command line arguments
+     */
+    public static void launchWrapper(String[] args) {
+        launch(args);
+    }
+
+    /**
+     * Gets the player for this game.
+     * @return the player
+     */
+    public Player getPlayer() {
+        return player;
+    }
+
+    /**
+     * Goes to the main window.
+     */
+    public void goToMain() {
+        setWindow(getClass().getResource("/fxml/main.fxml"));
+    }
+
+    /**
+     * Goes to the shop window.
+     */
+    public void goToShop() {
+        setWindow(getClass().getResource("/fxml/shop.fxml"));
+    }
+
+    /**
+     * Goes to the garage window.
+     */
+    public void goToGarage() {
+    }
+
+    /**
+     * Goes to a specified window.
+     * @param fxmlUrl a URL specifying the FXML file
+     */
+    private void setWindow(URL fxmlUrl) {
+        try {
+            FXMLLoader baseLoader = new FXMLLoader(fxmlUrl);
+            Parent root = baseLoader.load();
+
+            Controller baseController = baseLoader.getController();
+            baseController.setGameApplication(this);
+            baseController.init();
+
+            stage.setTitle("SENG201 Example App");
+            Scene scene = new Scene(root);
+            stage.setScene(scene);
+            stage.show();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+}

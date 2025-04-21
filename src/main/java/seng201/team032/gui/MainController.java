@@ -1,44 +1,49 @@
 package seng201.team032.gui;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.stage.Stage;
-import seng201.team032.services.CounterService;
+import seng201.team032.models.Player;
+import javafx.beans.binding.Bindings;
 
 /**
  * Controller for the main.fxml window
  * @author seng201 teaching team
  */
-public class MainController {
+public class MainController extends Controller {
 
     @FXML
-    private Label defaultLabel;
-
-    @FXML
-    private Button defaultButton;
-
-    private CounterService counterService;
+    private Label labelStatus;
 
     /**
-     * Initialize the window
-     *
-     * @param stage Top level container for this window
+     * {@inheritDoc}
      */
-    public void init(Stage stage) {
-        counterService = new CounterService();
+    @Override
+    public void init() {
+        Player player = getPlayer();
+        labelStatus.textProperty().bind(Bindings.concat(player.getName(), "\n$",
+                player.moneyProperty().asString("%,d")));
     }
 
     /**
-     * Method to call when our counter button is clicked
-     *
+     * Method for the "Garage" button.
      */
     @FXML
-    public void onButtonClicked() {
-        System.out.println("Button has been clicked");
-        counterService.incrementCounter();
+    public void goToGarage() {
+        getGameApplication().goToGarage();
+    }
 
-        int count = counterService.getCurrentCount();
-        defaultLabel.setText(Integer.toString(count));
+    /**
+     * Method for the "Shop" button.
+     */
+    @FXML
+    public void goToShop() {
+        getGameApplication().goToShop();
+    }
+
+    /**
+     * Method for the "Race" button.
+     */
+    @FXML
+    public void goRace() {
     }
 }
