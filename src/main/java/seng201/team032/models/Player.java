@@ -89,6 +89,10 @@ public class Player {
         return money.get();
     }
 
+    /**
+     * Gets the property for the player's current balance
+     * @return the property
+     */
     public IntegerProperty moneyProperty() {
         return money;
     }

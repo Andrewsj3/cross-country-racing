@@ -30,7 +30,7 @@ public class SetupController extends Controller {
             Player player = getPlayer();
             player.setName(textName.getText());
             player.setSeasonLength((int)sliderSeasonLength.getValue());
-            getGameApplication().setWindow(getClass().getResource("/fxml/main.fxml"));
+            getGameApplication().goToMain();
         } catch (NameException e) {
             labelNameError.setText(e.getMessage());
         } catch (IllegalArgumentException e) {

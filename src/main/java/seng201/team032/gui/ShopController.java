@@ -2,13 +2,21 @@ package seng201.team032.gui;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
-import seng201.team032.models.Player;
 import javafx.beans.binding.Bindings;
+import seng201.team032.models.Player;
 
+/**
+ * Controller for the shop window (shop.fxml).
+ * @author jkr81
+ */
 public class ShopController extends Controller {
     @FXML
     private Label labelMoney;
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public void init() {
         Player player = getPlayer();
         labelMoney.textProperty().bind(Bindings.concat("Money: $",

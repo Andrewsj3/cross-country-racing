@@ -1,9 +1,7 @@
 package seng201.team032.gui;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.stage.Stage;
 import seng201.team032.models.Player;
 import javafx.beans.binding.Bindings;
 
@@ -16,19 +14,36 @@ public class MainController extends Controller {
     @FXML
     private Label labelStatus;
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public void init() {
         Player player = getPlayer();
         labelStatus.textProperty().bind(Bindings.concat(player.getName(), "\n$",
                 player.moneyProperty().asString("%,d")));
     }
 
-    public void goShop() {
-        getGameApplication().setWindow(getClass().getResource("/fxml/shop.fxml"));
+    /**
+     * Method for the "Garage" button.
+     */
+    @FXML
+    public void goToGarage() {
+        getGameApplication().goToGarage();
     }
 
-    public void goGarage() {
+    /**
+     * Method for the "Shop" button.
+     */
+    @FXML
+    public void goToShop() {
+        getGameApplication().goToShop();
     }
 
+    /**
+     * Method for the "Race" button.
+     */
+    @FXML
     public void goRace() {
     }
 }
