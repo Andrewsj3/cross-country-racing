@@ -11,7 +11,7 @@ import seng201.team032.models.Player;
  * Controller for the setup window (setup.fxml)
  * @author jan169
  */
-public class SetupController extends Controller {
+public class SetupController extends WindowController {
     @FXML
     private Label labelNameError;
 

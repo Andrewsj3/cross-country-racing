@@ -7,7 +7,7 @@ import seng201.team032.models.Player;
  * as a no-op controller.
  * @author jkr81
  */
-public class Controller {
+public class WindowController {
     private GameApplication gameApplication;
 
     /**

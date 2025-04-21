@@ -9,7 +9,7 @@ import javafx.beans.binding.Bindings;
  * Controller for the main.fxml window
  * @author seng201 teaching team
  */
-public class MainController extends Controller {
+public class MainController extends WindowController {
 
     @FXML
     private Label labelStatus;

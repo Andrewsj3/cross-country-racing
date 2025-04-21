@@ -9,7 +9,7 @@ import seng201.team032.models.Player;
  * Controller for the shop window (shop.fxml).
  * @author jkr81
  */
-public class ShopController extends Controller {
+public class ShopController extends WindowController {
     @FXML
     private Label labelMoney;
 

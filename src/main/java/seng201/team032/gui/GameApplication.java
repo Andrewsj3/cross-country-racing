@@ -75,7 +75,7 @@ public class GameApplication extends Application {
             FXMLLoader baseLoader = new FXMLLoader(fxmlUrl);
             Parent root = baseLoader.load();
 
-            Controller baseController = baseLoader.getController();
+            WindowController baseController = baseLoader.getController();
             baseController.setGameApplication(this);
             baseController.init();
 
