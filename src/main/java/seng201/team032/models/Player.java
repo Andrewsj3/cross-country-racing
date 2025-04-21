@@ -9,7 +9,7 @@ import javafx.beans.property.SimpleIntegerProperty;
 
 /**
  * Player class which holds the player's name, the chosen season length, and
- * the currently owned cars
+ * the currently owned cars and tuning parts
  *
  * @author jan169
  */
@@ -17,6 +17,7 @@ public class Player {
     private int totalPrizeMoney;
     private IntegerProperty money;
     private ArrayList<Car> cars;
+    private ArrayList<TuningPart> tuningParts;
     private String name;
     private int seasonLength;
 
@@ -29,6 +30,7 @@ public class Player {
         this.seasonLength = 10;
         this.money = new SimpleIntegerProperty(10000);
         this.cars = new ArrayList<>();
+        this.tuningParts = new ArrayList<>();
     }
 
     /**
