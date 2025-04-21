@@ -16,8 +16,8 @@ public class Route {
      * Constructs a new route, with no fuel stops. Fuel stops should be added
      * to the route after it is made.
      * @param description   the description; should explain terrain, etc.
-     * @param distance      the distance in kilometres.
-     * @param difficulty    estimated difficulty on a scale from 1 to 5.
+     * @param distance      the distance in kilometres
+     * @param difficulty    estimated difficulty on a scale from 1 to 5
      */
     public Route(String description, double distance, int difficulty) {
         this.description = description;
@@ -27,7 +27,7 @@ public class Route {
 
     /**
      * Gets the fuel stop positions from the start of the route.
-     * @return an array of the fuel stop positions in kilometres.
+     * @return an array of the fuel stop positions in kilometres
      */
     public ArrayList<Double> getFuelStops() {
         return fuelStops;
@@ -36,7 +36,7 @@ public class Route {
     /**
      * Adds a fuel stop.
      * @param position the position of the new fuel stop in kilometres from
-     *                 the beginning of the route.
+     *                 the beginning of the route
      */
     public void addFuelStop(double position) {
         fuelStops.add(position);
@@ -44,7 +44,7 @@ public class Route {
 
     /**
      * Gets the description.
-     * @return the description.
+     * @return the description
      */
     public String getDescription() {
         return description;
@@ -52,7 +52,7 @@ public class Route {
 
     /**
      * Gets the distance in kilometres.
-     * @return the distance in kilometres.
+     * @return the distance in kilometres
      */
     public double getDistance() {
         return distance;
@@ -60,7 +60,7 @@ public class Route {
 
     /**
      * Gets the difficulty.
-     * @return estimated difficulty on a scale from 1 to 5.
+     * @return estimated difficulty on a scale from 1 to 5
      */
     public int getDifficulty() {
         return difficulty;

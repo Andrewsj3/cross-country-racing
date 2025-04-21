@@ -15,9 +15,9 @@ public class Race {
     /**
      * Constructs a new race, with no routes. Routes that can be taken to
      * complete the race should be added to it after it is made.
-     * @param duration      the duration in hours.
-     * @param entries       the number of cars in the race.
-     * @param prizeMoney    the prize money up for grabs.
+     * @param duration      the duration in hours
+     * @param entries       the number of cars in the race
+     * @param prizeMoney    the prize money up for grabs
      */
     public Race(int duration, int entries, int prizeMoney) {
         this.duration = duration;
@@ -27,7 +27,7 @@ public class Race {
 
     /**
      * Gets the routes that can be taken to complete the race.
-     * @return the race's routes.
+     * @return the race's routes
      */
     public ArrayList<Route> getRoutes() {
         return routes;
@@ -35,7 +35,7 @@ public class Race {
 
     /**
      * Adds a route that can be taken to complete the race.
-     * @param route the new route.
+     * @param route the new route
      */
     public void addRoute(Route route) {
         routes.add(route);
@@ -43,7 +43,7 @@ public class Race {
 
     /**
      * Gets the duration in hours.
-     * @return the duration in hours.
+     * @return the duration in hours
      */
     public double getDuration() {
         return duration;
@@ -51,7 +51,7 @@ public class Race {
 
     /**
      * Gets the number of cars in the race.
-     * @return the number of cars in the race.
+     * @return the number of cars in the race
      */
     public int getEntries() {
         return entries;
@@ -59,7 +59,7 @@ public class Race {
 
     /**
      * Gets the prize money.
-     * @return the prize money.
+     * @return the prize money
      */
     public int getPrizeMoney() {
         return prizeMoney;
