@@ -17,7 +17,7 @@ public class CarStats {
     private double maxRange;  // changed name from fuel economy as this better reflects what was meant by the stat
 
     /**
-     * Constructs an immutable instance of the class. Used for a car's maximum stats, and for tuning parts.
+     * Constructs an immutable instance of the class. Used for a car's base and maximum stats, and for tuning parts.
      *
      * @param speed       The car's top speed in km
      * @param handling    How well the car handles corners (0-10)
@@ -33,7 +33,7 @@ public class CarStats {
     }
 
     /**
-     * Constructs an instance of the class that is allowed to be mutable. Should be used only for a car's initial stats.
+     * Constructs an instance of the class that is allowed to be mutable. Should be used only for a car's added stats.
      *
      * @param speed        The car's top speed in km
      * @param handling     How well the car handles corners (0-10)
@@ -59,15 +59,13 @@ public class CarStats {
     }
 
     /**
-     * Adds {@code deltaSpeed} to the car's top speed, capping it at {@code limit}.
+     * Adds {@code deltaSpeed} to the car's top speed.
      *
      * @param deltaSpeed The speed amount to be added
-     * @param limit      The maximum possible top speed for this car
      */
-    public void addSpeed(double deltaSpeed, double limit) {
+    public void addSpeed(double deltaSpeed) {
         if (isModifiable) {
             this.speed += deltaSpeed;
-            this.speed = Math.min(this.speed, limit);
         } else {
             throw new IllegalStateException(MODIFY_IMMUTABLE_MSG);
         }
@@ -97,16 +95,13 @@ public class CarStats {
     }
 
     /**
-     * Adds {@code deltaHandling} to the car's handling, capping it at {@code limit}.
+     * Adds {@code deltaHandling} to the car's handling.
      *
      * @param deltaHandling The handling value to be added
-     * @param limit         The car's maximum possible handling (<= 10)
      */
-    public void addHandling(double deltaHandling, double limit) {
+    public void addHandling(double deltaHandling) {
         if (isModifiable) {
             this.handling += deltaHandling;
-            this.handling = Math.min(this.handling, limit);
-            this.handling = Math.min(this.handling, HANDLING_MAX);
         } else {
             throw new IllegalStateException(MODIFY_IMMUTABLE_MSG);
         }
@@ -135,15 +130,13 @@ public class CarStats {
     }
 
     /**
-     * Adds {@code deltaRange} to the car's max range, capping it at {@code limit}
+     * Adds {@code deltaRange} to the car's max range.
      *
      * @param deltaRange The range to be added
-     * @param limit      The car's maximum possible range
      */
-    public void addMaxRange(double deltaRange, double limit) {
+    public void addMaxRange(double deltaRange) {
         if (isModifiable) {
             this.maxRange += deltaRange;
-            this.maxRange = Math.min(this.maxRange, limit);
         } else {
             throw new IllegalStateException(MODIFY_IMMUTABLE_MSG);
         }
@@ -173,23 +166,20 @@ public class CarStats {
     }
 
     /**
-     * Adds {@code deltaReliability} to the car's reliability value, capping it at {@code limit}
+     * Adds {@code deltaReliability} to the car's reliability value.
      *
      * @param deltaReliability The reliability value to be added
-     * @param limit            The car's maximum possible reliability value
      */
-    public void addReliability(double deltaReliability, double limit) {
+    public void addReliability(double deltaReliability) {
         if (isModifiable) {
             this.reliability += deltaReliability;
-            this.reliability = Math.min(this.reliability, limit);
-            this.reliability = Math.min(this.reliability, RELIABILITY_MAX);
         } else {
             throw new IllegalStateException(MODIFY_IMMUTABLE_MSG);
         }
     }
 
     /**
-     * Subtracts {@code deltaReliability} from the car's reliability stat
+     * Subtracts {@code deltaReliability} from the car's reliability stat.
      *
      * @param deltaReliability The reliability value to be subtracted
      */

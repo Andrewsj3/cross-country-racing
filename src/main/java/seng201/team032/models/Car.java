@@ -12,38 +12,108 @@ import java.util.NoSuchElementException;
 public class Car {
     public static final String DUPLICATE_TUNING_PART_MSG = "You can't apply the same part twice";
     public static final String MISSING_TUNING_PART_MSG = "Tuning part not found";
+    public static final String IMMUTABLE_CAR_STATS_MSG = "Both base stats and max stats must be immutable";
     public final String name;
     public final int cost;
     // These above attributes are public because they have no internal state and are declared final, so there is no need
     // for getters or setters
-    private final CarStats carStats;
+    private final CarStats baseStats;
+    private final CarStats addedStats;
     private final CarStats maxCarStats;
     private final HashSet<TuningPart> tuningParts;
 
     /**
      * @param name        The name of the car
      * @param cost        The cost in dollars
-     * @param carStats    The car's initial stats which can be changed with tuning parts
+     * @param baseStats   The car's initial stats which cannot be changed
      * @param maxCarStats The car's maximum stats which cannot be changed
      */
-    public Car(String name, int cost, CarStats carStats, CarStats maxCarStats) {
+    public Car(String name, int cost, CarStats baseStats, CarStats maxCarStats) {
         this.name = name;
         this.cost = cost;
         this.tuningParts = new HashSet<>();
-        this.carStats = carStats;
+        this.baseStats = baseStats;
+        this.addedStats = new CarStats(0, 0, 0, 0, true);
         this.maxCarStats = maxCarStats;
+        if (baseStats.isModifiable || maxCarStats.isModifiable) {
+            throw new IllegalStateException(IMMUTABLE_CAR_STATS_MSG);
+        }
     }
 
+    /**
+     * Gets the tuning parts currently applied to this car
+     * @return The set of tuning parts currently applied
+     */
     public HashSet<TuningPart> getTuningParts() {
         return tuningParts;
     }
 
-    public CarStats getCarStats() {
-        return carStats;
+    /**
+     * Gets the base stats of the car
+     * @return The car's base stats
+     */
+    public CarStats getBaseStats() {
+        return baseStats;
     }
 
+    /**
+     * Gets the stat limits of the car
+     * @return The car's maximum stats
+     */
     public CarStats getMaxCarStats() {
         return maxCarStats;
+    }
+
+    /**
+     * Gets the additional stats from applying tuning parts
+     * @return The added stats of the car
+     */
+    public CarStats getAddedStats() {
+        return addedStats;
+    }
+
+    /**
+     * Gets the car's top speed, capped at {@code maxSpeed}
+     * @return The car's top speed in km/h
+     */
+    public double getSpeed() {
+        double baseSpeed = baseStats.getSpeed();
+        double addedSpeed = addedStats.getSpeed();
+        double maxSpeed = maxCarStats.getSpeed();
+        return Math.min(baseSpeed + addedSpeed, maxSpeed);
+    }
+
+    /**
+     * Gets the car's handling value from 0-10
+     * @return The car's handling
+     */
+    public double getHandling() {
+        double baseHandling = baseStats.getHandling();
+        double addedHandling = addedStats.getHandling();
+        double maxHandling = maxCarStats.getHandling();
+        return Math.min(baseHandling + addedHandling, Math.min(maxHandling, CarStats.HANDLING_MAX));
+    }
+
+    /**
+     * Gets the car's reliability percentage
+     * @return The car's reliability
+     */
+    public double getReliability() {
+        double baseReliability = baseStats.getReliability();
+        double addedReliability = addedStats.getReliability();
+        double maxReliability = maxCarStats.getReliability();
+        return Math.min(baseReliability + addedReliability, Math.min(maxReliability, CarStats.RELIABILITY_MAX));
+    }
+
+    /**
+     * Gets the car's maximum range in km
+     * @return The car's range
+     */
+    public double getMaxRange() {
+        double baseRange = baseStats.getMaxRange();
+        double addedRange = addedStats.getMaxRange();
+        double maxRange = maxCarStats.getMaxRange();
+        return Math.min(baseRange + addedRange, maxRange);
     }
 
     /**
@@ -75,29 +145,26 @@ public class Car {
     }
 
     /**
-     * Applies each improvement from the tuning part to the current car's stats. To ensure the maximum stats are not
-     * exceeded, each stat is set to the minimum of the maximum value for that stat and the current value plus the
-     * improvement.
+     * Applies each improvement from the tuning part to the current car's stats.
      *
      * @param tp The tuning part to be applied
      */
     private void applyTuningPart(TuningPart tp) {
-        carStats.addSpeed(tp.improvements.getSpeed(), maxCarStats.getSpeed());
-        carStats.addHandling(tp.improvements.getHandling(), maxCarStats.getHandling());
-        carStats.addReliability(tp.improvements.getReliability(), maxCarStats.getReliability());
-        carStats.addMaxRange(tp.improvements.getMaxRange(), maxCarStats.getMaxRange());
+        addedStats.addSpeed(tp.improvements().getSpeed());
+        addedStats.addHandling(tp.improvements().getHandling());
+        addedStats.addReliability(tp.improvements().getReliability());
+        addedStats.addMaxRange(tp.improvements().getMaxRange());
     }
 
     /**
-     * Very similar to applyTuningPart but removes the improvements from the car's stats. Note that bounds checking
-     * is unnecessary here
+     * Very similar to applyTuningPart but removes the improvements from the car's stats.
      *
      * @param tp The tuning part to be removed
      */
     private void undoTuningPart(TuningPart tp) {
-        carStats.subSpeed(tp.improvements.getSpeed());
-        carStats.subHandling(tp.improvements.getHandling());
-        carStats.subReliability(tp.improvements.getReliability());
-        carStats.subMaxRange(tp.improvements.getMaxRange());
+        addedStats.subSpeed(tp.improvements().getSpeed());
+        addedStats.subHandling(tp.improvements().getHandling());
+        addedStats.subReliability(tp.improvements().getReliability());
+        addedStats.subMaxRange(tp.improvements().getMaxRange());
     }
 }
