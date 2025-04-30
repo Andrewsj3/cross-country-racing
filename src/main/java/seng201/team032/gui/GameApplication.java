@@ -64,6 +64,7 @@ public class GameApplication extends Application {
      * Goes to the garage window.
      */
     public void goToGarage() {
+        setWindow(getClass().getResource("/fxml/example.fxml"));
     }
 
     /**
