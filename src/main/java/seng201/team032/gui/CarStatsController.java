@@ -43,8 +43,6 @@ public class CarStatsController {
     private Label labelReliability;
     @FXML
     private Label labelMaxRange;
-    @FXML
-    private GridPane gridPane;
 
     public CarStatsController() {
         carStats1 = new SimpleObjectProperty<>();
