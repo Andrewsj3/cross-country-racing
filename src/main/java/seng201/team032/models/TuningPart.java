@@ -28,4 +28,9 @@ public record TuningPart(String name, int cost, String description, CarStats imp
             throw new IllegalStateException(TUNING_PART_IMMUTABLE_MSG);
         }
     }
+
+    @Override
+    public String toString() {
+        return "(Tuning Part) " + this.name;
+    }
 }

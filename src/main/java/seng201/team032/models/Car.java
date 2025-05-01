@@ -167,4 +167,10 @@ public class Car {
         addedStats.subReliability(tp.improvements().getReliability());
         addedStats.subMaxRange(tp.improvements().getMaxRange());
     }
+
+    @Override
+    public String toString() {
+        return "(Car) " + this.name; // This helps differentiate cars from tuning parts in the garage, although
+        // it may be better to split the ListView so that cars and tuning parts have their own ListView
+    }
 }

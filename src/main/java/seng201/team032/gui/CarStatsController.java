@@ -34,6 +34,10 @@ public class CarStatsController {
     @FXML
     private Label labelName;
     @FXML
+    private Label labelTuningPart;
+    // When upgrading a car, it would be good to show which tuning part the player has selected, although I have to
+    // figure out a way to only make it show when upgrading a car
+    @FXML
     private Label labelDescription;
     @FXML
     private Label labelSpeed;
@@ -92,7 +96,7 @@ public class CarStatsController {
         } else {
             double val1 = getter.apply(carStats1.get());
             double val2 = getter.apply(carStats2.get());
-            String arrow = val2 < val1 ? " ▾" : val2 > val1 ? " ▴" : "";
+            String arrow = val2 < val1 ? " ▼" : val2 > val1 ? " ▲" : "";
             label.setText(String.format(format, val1) + " ▶ " + String.format(format, val2) + arrow);
             if (val2 < val1) label.setTextFill(Color.RED);
             if (val2 > val1) label.setTextFill(Color.GREEN);
