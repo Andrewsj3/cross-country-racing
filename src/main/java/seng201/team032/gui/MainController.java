@@ -41,6 +41,14 @@ public class MainController extends WindowController {
     }
 
     /**
+     * Exits the application.
+     */
+    @FXML
+    public void quitApplication() {
+        this.getGameApplication().getStage().close();
+    }
+
+    /**
      * Method for the "Race" button.
      */
     @FXML

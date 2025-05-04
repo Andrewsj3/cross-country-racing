@@ -33,4 +33,13 @@ public class ExampleController extends WindowController {
         statsCompareController.carStats1Property().set(stats);
         statsCompareController.carStats2Property().set(new CarStats(220, 7, 77, 300));
     }
+
+
+    public void goToShop() {
+        this.getGameApplication().goToShop();
+    }
+
+    public void goToMain() {
+        this.getGameApplication().goToMain();
+    }
 }
