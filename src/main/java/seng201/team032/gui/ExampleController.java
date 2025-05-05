@@ -16,9 +16,10 @@ public class ExampleController extends WindowController {
 
     @Override
     public void init() {
-        CarStats stats = new CarStats(150, 5, 80, 300);
+        CarStats baseStats = new CarStats(150, 5, 80, 300);
+        CarStats maxStats = new CarStats(200, 8.5, 92, 340);
         listViewOwned.getItems().addAll(
-                new Car("Nissan Leaf", 10, stats, stats),
+                new Car("Nissan Leaf", 10, baseStats, maxStats),
                 new TuningPart("Some tuning part", 10, "Interesting description",
                         new CarStats(50, 0, 0, 0))
         );
@@ -30,8 +31,8 @@ public class ExampleController extends WindowController {
         /*
          * Comparing two sets of stats (for use in upgrading)
          */
-        statsCompareController.carStats1Property().set(stats);
-        statsCompareController.carStats2Property().set(new CarStats(220, 7, 77, 300));
+        statsCompareController.itemProperty().set(new Car("Nissan Leaf", 10, baseStats, maxStats));
+        statsCompareController.differenceProperty().set(new CarStats(70, 2, -3, 0));
     }
 
 
