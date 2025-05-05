@@ -51,7 +51,7 @@
                      <Insets />
                   </opaqueInsets>
                </HBox>
-               <fx:include fx:id="statsSelected" source="carstats.fxml" GridPane.columnIndex="1" />
+               <fx:include fx:id="itemSelected" source="itemdisplay.fxml" GridPane.columnIndex="1" />
             </children>
         </GridPane>
     </Tab>
@@ -64,7 +64,7 @@
                 <ColumnConstraints percentWidth="50.0" />
                 <ColumnConstraints percentWidth="50.0" />
             </columnConstraints>
-            <fx:include fx:id="statsCompare" source="carstats.fxml" />
+            <fx:include fx:id="itemCompare" source="itemdisplay.fxml" />
         </GridPane>
     </Tab>
   </tabs>

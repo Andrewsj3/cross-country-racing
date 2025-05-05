@@ -7,7 +7,7 @@ package seng201.team032.models;
  *
  * @author jan169
  */
-public record TuningPart(String name, int cost, String description, CarStats improvements) {
+public record TuningPart(String name, int cost, String description, CarStats improvements) implements Item {
     public static final String TUNING_PART_IMMUTABLE_MSG = "Tuning parts must be immutable";
 
     /**

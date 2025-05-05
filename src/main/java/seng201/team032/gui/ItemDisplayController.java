@@ -7,20 +7,18 @@ import javafx.scene.control.Label;
 import javafx.scene.paint.Color;
 import seng201.team032.models.Car;
 import seng201.team032.models.CarStats;
+import seng201.team032.models.Item;
 import seng201.team032.models.TuningPart;
 
 import java.util.function.Function;
 
 /*
- * Object should not be used for item -- can clean up by having some interface
- * or superclass of Car and TuningPart
- *
  * At present has labels for name/description -- get rid of those labels and
  * they just go in the containing window, or decide that we want the name
  * etc. shown in this place in e.g. the upgrade window and they stay in here?
  */
-public class CarStatsController {
-    private ObjectProperty<Object> item;
+public class ItemDisplayController {
+    private ObjectProperty<Item> item;
     private ObjectProperty<CarStats> difference;
 
     @FXML
@@ -40,7 +38,7 @@ public class CarStatsController {
     @FXML
     private Label labelMaxRange;
 
-    public CarStatsController() {
+    public ItemDisplayController() {
         item = new SimpleObjectProperty<>();
         difference = new SimpleObjectProperty<>();
         item.subscribe(this::display);
@@ -90,8 +88,11 @@ public class CarStatsController {
         label.setText(text);
     }
 
-    public ObjectProperty<Object> itemProperty() {
+    public ObjectProperty<Item> itemProperty() {
         return item;
     }
-    public ObjectProperty<CarStats> differenceProperty() { return difference; }
+
+    public ObjectProperty<CarStats> differenceProperty() {
+        return difference;
+    }
 }

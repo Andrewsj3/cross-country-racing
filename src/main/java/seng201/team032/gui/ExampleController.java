@@ -4,15 +4,16 @@ import javafx.fxml.FXML;
 import javafx.scene.control.ListView;
 import seng201.team032.models.Car;
 import seng201.team032.models.CarStats;
+import seng201.team032.models.Item;
 import seng201.team032.models.TuningPart;
 
 public class ExampleController extends WindowController {
     @FXML
-    ListView<Object> listViewOwned;
+    ListView<Item> listViewOwned;
     @FXML
-    CarStatsController statsSelectedController;
+    ItemDisplayController itemSelectedController;
     @FXML
-    CarStatsController statsCompareController;
+    ItemDisplayController itemCompareController;
 
     @Override
     public void init() {
@@ -27,12 +28,12 @@ public class ExampleController extends WindowController {
         /*
          * Show the stats of the currently selected item
          */
-        statsSelectedController.itemProperty().bind(listViewOwned.getSelectionModel().selectedItemProperty());
+        itemSelectedController.itemProperty().bind(listViewOwned.getSelectionModel().selectedItemProperty());
         /*
          * Comparing two sets of stats (for use in upgrading)
          */
-        statsCompareController.itemProperty().set(new Car("Nissan Leaf", 10, baseStats, maxStats));
-        statsCompareController.differenceProperty().set(new CarStats(70, 2, -3, 0));
+        itemCompareController.itemProperty().set(new Car("Nissan Leaf", 10, baseStats, maxStats));
+        itemCompareController.differenceProperty().set(new CarStats(70, 2, -3, 0));
     }
 
 

@@ -7,7 +7,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.text.Font?>
 
-<GridPane fx:id="gridPane" prefHeight="150.0" prefWidth="200.0" xmlns="http://javafx.com/javafx/24" xmlns:fx="http://javafx.com/fxml/1" fx:controller="seng201.team032.gui.CarStatsController">
+<GridPane fx:id="gridPane" prefHeight="150.0" prefWidth="200.0" xmlns="http://javafx.com/javafx/24" xmlns:fx="http://javafx.com/fxml/1" fx:controller="seng201.team032.gui.ItemDisplayController">
    <rowConstraints>
       <RowConstraints minHeight="10.0" prefHeight="25.0" />
       <RowConstraints minHeight="10.0" prefHeight="25.0" />
