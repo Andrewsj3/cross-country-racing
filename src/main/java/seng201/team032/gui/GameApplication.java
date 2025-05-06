@@ -5,22 +5,33 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import seng201.team032.models.Player;
 
 import java.io.IOException;
 import java.net.URL;
 
-import seng201.team032.models.Player;
-
 /**
  * Entire game user interface.
+ *
  * @author jkr81
  */
 public class GameApplication extends Application {
-    private Stage stage;
     private final Player player = new Player();
+    private Stage stage;
+
+    /**
+     * Launches the FXML application, this must be called from another class (in this case App.java) otherwise JavaFX
+     * errors out and does not run
+     *
+     * @param args command line arguments
+     */
+    public static void launchWrapper(String[] args) {
+        launch(args);
+    }
 
     /**
      * Opens the GUI, starting at the setup window.
+     *
      * @param stage the stage
      */
     @Override
@@ -30,16 +41,8 @@ public class GameApplication extends Application {
     }
 
     /**
-     * Launches the FXML application, this must be called from another class (in this case App.java) otherwise JavaFX
-     * errors out and does not run
-     * @param args command line arguments
-     */
-    public static void launchWrapper(String[] args) {
-        launch(args);
-    }
-
-    /**
      * Gets the player for this game.
+     *
      * @return the player
      */
     public Player getPlayer() {
@@ -64,10 +67,22 @@ public class GameApplication extends Application {
      * Goes to the garage window.
      */
     public void goToGarage() {
+        setWindow(getClass().getResource("/fxml/garage.fxml"));
     }
 
     /**
+     * Gets the stage.
+     *
+     * @return The main application's stage
+     */
+    public Stage getStage() {
+        return stage;
+    }
+
+
+    /**
      * Goes to a specified window.
+     *
      * @param fxmlUrl a URL specifying the FXML file
      */
     private void setWindow(URL fxmlUrl) {

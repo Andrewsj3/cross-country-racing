@@ -22,4 +22,20 @@ public class ShopController extends WindowController {
         labelMoney.textProperty().bind(Bindings.concat("Money: $",
                 player.moneyProperty().asString("%,d")));
     }
+
+    /**
+     * Goes from the shop to the garage.
+     */
+    @FXML
+    public void goToGarage() {
+        this.getGameApplication().goToGarage();
+    }
+
+    /**
+     * Goes from the shop to the main screen.
+     */
+    @FXML
+    public void goToMain() {
+        this.getGameApplication().goToMain();
+    }
 }

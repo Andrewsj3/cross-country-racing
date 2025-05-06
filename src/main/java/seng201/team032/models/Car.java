@@ -9,7 +9,7 @@ import java.util.NoSuchElementException;
  *
  * @author jan169
  */
-public class Car {
+public class Car implements Item {
     public static final String DUPLICATE_TUNING_PART_MSG = "You can't apply the same part twice";
     public static final String MISSING_TUNING_PART_MSG = "Tuning part not found";
     public static final String IMMUTABLE_CAR_STATS_MSG = "Both base stats and max stats must be immutable";
@@ -166,5 +166,11 @@ public class Car {
         addedStats.subHandling(tp.improvements().getHandling());
         addedStats.subReliability(tp.improvements().getReliability());
         addedStats.subMaxRange(tp.improvements().getMaxRange());
+    }
+
+    @Override
+    public String toString() {
+        return "(Car) " + this.name; // This helps differentiate cars from tuning parts in the garage, although
+        // it may be better to split the ListView so that cars and tuning parts have their own ListView
     }
 }

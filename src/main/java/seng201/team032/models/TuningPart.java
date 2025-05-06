@@ -7,7 +7,7 @@ package seng201.team032.models;
  *
  * @author jan169
  */
-public record TuningPart(String name, int cost, String description, CarStats improvements) {
+public record TuningPart(String name, int cost, String description, CarStats improvements) implements Item {
     public static final String TUNING_PART_IMMUTABLE_MSG = "Tuning parts must be immutable";
 
     /**
@@ -27,5 +27,10 @@ public record TuningPart(String name, int cost, String description, CarStats imp
             // A tuning part's stats cannot be changed
             throw new IllegalStateException(TUNING_PART_IMMUTABLE_MSG);
         }
+    }
+
+    @Override
+    public String toString() {
+        return "(Tuning Part) " + this.name;
     }
 }
