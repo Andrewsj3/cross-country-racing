@@ -25,7 +25,7 @@ public class Race implements Serializable {
      * @param entries    the number of cars in the race
      * @param prizeMoney the prize money up for grabs
      */
-    public Race(String name, int duration, int entries, int prizeMoney) {
+    public Race(String name, double duration, int entries, int prizeMoney) {
         this.name = name;
         this.duration = duration;
         this.entries = entries;

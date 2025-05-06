@@ -25,7 +25,7 @@ public class MakeRaces {
         race1.addRoute(shortRoutes.get(1));
         race1.writeToDisk(RACES_PATH + "race1.ser");
 
-        Race race2 = new Race("Clubman Cup", 1, 7, 4000);
+        Race race2 = new Race("Clubman Cup", 1.5, 7, 4000);
         race2.addRoute(shortRoutes.getFirst());
         race2.addRoute(shortRoutes.getLast());
         race2.writeToDisk(RACES_PATH + "race2.ser");
@@ -36,7 +36,7 @@ public class MakeRaces {
         race3.addRoute(mediumRoutes.get(2));
         race3.writeToDisk(RACES_PATH + "race3.ser");
 
-        Race race4 = new Race("Sports Car Grand Prix", 2, 11, 7000);
+        Race race4 = new Race("Sports Car Grand Prix", 2.5, 11, 7000);
         race4.addRoute(mediumRoutes.get(1));
         race4.addRoute(mediumRoutes.getLast());
         race4.addRoute(mediumRoutes.getFirst());
