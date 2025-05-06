@@ -71,10 +71,17 @@ public class GameApplication extends Application {
     }
 
     /**
-     * Goes to the race selection screen
+     * Goes to the race selection screen.
      */
     public void goToRace() {
         setWindow(getClass().getResource("/fxml/pre_race.fxml"));
+    }
+
+    /**
+     * Goes to the route selection screen.
+     */
+    public void goToRouteSelect() {
+        setWindow(getClass().getResource("/fxml/route_select.fxml"));
     }
 
     /**

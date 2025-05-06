@@ -128,5 +128,6 @@
             <Insets right="30.0" />
          </GridPane.margin>
       </Button>
+      <Button mnemonicParsing="false" onAction="#goBack" scaleX="1.5" scaleY="1.5" text="Go Back" GridPane.columnIndex="2" GridPane.halignment="CENTER" />
    </children>
 </GridPane>

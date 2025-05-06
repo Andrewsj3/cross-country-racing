@@ -118,7 +118,7 @@ public class PreRaceController extends WindowController {
             opponents.get(i).setText("Opponents: " + r.getEntries());
             prizes.get(i).setText("Prize Money: " + df.format(r.getPrizeMoney()));
             routes.get(i).setText("Available Routes: " + r.getRoutes().size());
-            buttons.get(i).setOnAction((e) -> selected = r);
+            buttons.get(i).setOnAction((e) -> {getPlayer().setSelectedRace(r); goToRouteSelect();});
         }
     }
 
@@ -130,5 +130,13 @@ public class PreRaceController extends WindowController {
             races.add(r);
         }
         races.sort(Comparator.comparingInt(Race::getPrizeMoney));
+    }
+
+    public void goToRouteSelect() {
+        getGameApplication().goToRouteSelect();
+    }
+
+    public void goBack() {
+        getGameApplication().goToMain();
     }
 }
