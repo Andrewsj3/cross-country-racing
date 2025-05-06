@@ -8,6 +8,9 @@ import java.util.ArrayList;
 
 import static seng201.team032.MakeRoutes.ROUTES_PATH;
 
+/**
+ * Utility class to create races which are stored in src/main/resources/races
+ */
 public class MakeRaces {
     private static final String RACES_PATH = "src/main/resources/races/";
     private static final File dir = new File(ROUTES_PATH);
@@ -17,7 +20,6 @@ public class MakeRaces {
 
     public static void main(String[] args) {
         populateRouteCategories();
-        printRouteCategory(longRoutes);
         Race race1 = new Race("Sunday Cup", 1, 5, 3000);
         race1.addRoute(shortRoutes.getFirst());
         race1.addRoute(shortRoutes.get(1));
@@ -53,12 +55,6 @@ public class MakeRaces {
         race6.addRoute(longRoutes.get(2));
         race6.addRoute(longRoutes.get(1));
         race6.writeToDisk(RACES_PATH + "race6.ser");
-    }
-
-    static void printRouteCategory(ArrayList<Route> cat) {
-        for (Route r : cat) {
-            System.out.println(r.getName());
-        }
     }
 
     static void populateRouteCategories() {

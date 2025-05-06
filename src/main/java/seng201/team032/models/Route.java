@@ -56,8 +56,20 @@ public class Route implements Serializable {
      * @param position the position of the new fuel stop in kilometres from
      *                 the beginning of the route
      */
-    public void addFuelStop(double position) {
+    private void addFuelStop(double position) {
         fuelStops.add(position);
+    }
+
+
+    /**
+     * Populates the route with periodic fuel stops
+     * @param kmSeparation Separation between fuel stops in kilometres
+     */
+    public void setFuelStopDistance(double kmSeparation) {
+        fuelStops.clear();  // making sure we only have one set of fuel stops
+        for (double i = kmSeparation; /*Avoid adding a fuel stop right away*/ i < this.distance; i += kmSeparation) {
+            addFuelStop(i);
+        }
     }
 
     /**
