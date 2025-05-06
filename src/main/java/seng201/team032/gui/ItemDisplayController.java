@@ -12,10 +12,11 @@ import seng201.team032.models.TuningPart;
 
 import java.util.function.Function;
 
-/*
- * At present has labels for name/description -- get rid of those labels and
- * they just go in the containing window, or decide that we want the name
- * etc. shown in this place in e.g. the upgrade window and they stay in here?
+/**
+ * Controller for the part of the GUI that displays information about the
+ * <code>Car</code> or <code>TuningPart</code> to which the <code>item</code>
+ * property is set.
+ * @author jkr81
  */
 public class ItemDisplayController {
     private ObjectProperty<Item> item;
@@ -87,10 +88,20 @@ public class ItemDisplayController {
         label.setText(text);
     }
 
+    /**
+     * The <code>Car</code> or <code>TuningPart</code> to display information
+     * about, or compare with a new item; may be null.
+     * @return the item property
+     */
     public ObjectProperty<Item> itemProperty() {
         return item;
     }
 
+    /**
+     * Another <code>Car</code> or <code>TuningPart</code> whose statistics
+     * will be compared with the <code>item</code> property, if not null.
+     * @return the new item property
+     */
     public ObjectProperty<Item> newItemProperty() {
         return newItem;
     }
