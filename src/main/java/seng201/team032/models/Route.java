@@ -72,6 +72,10 @@ public class Route implements Serializable {
         }
     }
 
+    public double getFuelStopDistance() {
+        return fuelStops.getFirst();
+    }
+
     /**
      * Gets the description.
      *

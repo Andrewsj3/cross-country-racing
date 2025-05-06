@@ -128,6 +128,5 @@
             <Insets right="30.0" />
          </GridPane.margin>
       </Button>
-      <Label text="All race details subject to change (remove this)" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="BOTTOM" />
    </children>
 </GridPane>
