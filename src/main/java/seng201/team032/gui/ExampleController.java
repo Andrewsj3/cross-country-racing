@@ -19,10 +19,12 @@ public class ExampleController extends WindowController {
     public void init() {
         CarStats baseStats = new CarStats(150, 5, 80, 300);
         CarStats maxStats = new CarStats(200, 8.5, 92, 340);
+        Car car1 = new Car("Nissan Leaf", 10, baseStats, maxStats);
+        TuningPart tp1 = new TuningPart("Some tuning part", 10, "Interesting description",
+                new CarStats(70, 2, -5, 0));
         listViewOwned.getItems().addAll(
-                new Car("Nissan Leaf", 10, baseStats, maxStats),
-                new TuningPart("Some tuning part", 10, "Interesting description",
-                        new CarStats(50, 0, 0, 0))
+                car1,
+                tp1
         );
         listViewOwned.getSelectionModel().select(0);
         /*
@@ -32,8 +34,10 @@ public class ExampleController extends WindowController {
         /*
          * Comparing two sets of stats (for use in upgrading)
          */
-        itemCompareController.itemProperty().set(new Car("Nissan Leaf", 10, baseStats, maxStats));
-        itemCompareController.differenceProperty().set(new CarStats(70, 2, -3, 0));
+        Car car2 = new Car(car1.name, car1.cost, car1.getBaseStats(), car1.getMaxCarStats());
+        car2.addTuningPart(tp1);
+        itemCompareController.itemProperty().set(car1);
+        itemCompareController.newItemProperty().set(car2);
     }
 
 

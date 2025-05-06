@@ -19,7 +19,7 @@ import java.util.function.Function;
  */
 public class ItemDisplayController {
     private ObjectProperty<Item> item;
-    private ObjectProperty<CarStats> difference;
+    private ObjectProperty<Item> newItem;
 
     @FXML
     private Label labelName;
@@ -40,9 +40,9 @@ public class ItemDisplayController {
 
     public ItemDisplayController() {
         item = new SimpleObjectProperty<>();
-        difference = new SimpleObjectProperty<>();
+        newItem = new SimpleObjectProperty<>();
         item.subscribe(this::display);
-        difference.subscribe(this::display);
+        newItem.subscribe(this::display);
     }
 
     public void initialize() {
@@ -77,9 +77,8 @@ public class ItemDisplayController {
         String text = String.format(format, val1);
         if (item.get() instanceof TuningPart) {
             text = (val1 >= 0 ? "+" : "") + text;
-        } else if (difference.get() != null) {
-            double diffVal = carStatsGetter.apply(difference.get());
-            val2 = Math.min(val1 + diffVal, carStatsGetter.apply(((Car)item.get()).getMaxCarStats()));
+        } else if (newItem.get() != null) {
+            val2 = carGetter.apply((Car)newItem.get());
             String arrow = val2 < val1 ? " ▼" : val2 > val1 ? " ▲" : "";
             text += " ▶ " + String.format(format, val2) + arrow;
             if (val2 < val1) label.setTextFill(Color.RED);
@@ -92,7 +91,7 @@ public class ItemDisplayController {
         return item;
     }
 
-    public ObjectProperty<CarStats> differenceProperty() {
-        return difference;
+    public ObjectProperty<Item> newItemProperty() {
+        return newItem;
     }
 }
