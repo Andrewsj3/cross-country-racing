@@ -87,6 +87,16 @@ public class Route implements Serializable {
         return difficulty;
     }
 
+    /**
+     * Gets the route's name
+     *
+     * @return the name of the route
+     */
+    public String getName() {
+        return name;
+    }
+
+
     public void writeToDisk(String filename) {
         try (FileOutputStream fstream = new FileOutputStream(
                 filename); ObjectOutputStream ostream = new ObjectOutputStream(fstream)) {

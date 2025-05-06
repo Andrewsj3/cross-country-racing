@@ -1,5 +1,6 @@
 package seng201.team032.models;
 
+import java.io.*;
 import java.util.ArrayList;
 
 /**
@@ -7,12 +8,14 @@ import java.util.ArrayList;
  *
  * @author jkr81
  */
-public class Race {
+public class Race implements Serializable {
+    @Serial
+    private static final long serialVersionUID = 1329359866721376664L;
     private final String name;
     private final double duration;
     private final int entries;
     private final int prizeMoney;
-    private ArrayList<Route> routes = new ArrayList<>();
+    private final ArrayList<Route> routes = new ArrayList<>();
 
     /**
      * Constructs a new race, with no routes. Routes that can be taken to
@@ -27,6 +30,15 @@ public class Race {
         this.duration = duration;
         this.entries = entries;
         this.prizeMoney = prizeMoney;
+    }
+
+    public static Race readFromDisk(String filename) {
+        try (FileInputStream fstream = new FileInputStream(
+                filename); ObjectInputStream objReader = new ObjectInputStream(fstream)) {
+            return (Race) objReader.readObject();
+        } catch (IOException | ClassNotFoundException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     /**
@@ -81,5 +93,15 @@ public class Race {
      */
     public String getName() {
         return name;
+    }
+
+    public void writeToDisk(String filename) {
+        try (FileOutputStream fstream = new FileOutputStream(
+                filename); ObjectOutputStream ostream = new ObjectOutputStream(fstream)) {
+            ostream.writeObject(this);
+            ostream.flush();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 }

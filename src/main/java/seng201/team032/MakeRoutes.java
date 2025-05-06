@@ -8,7 +8,7 @@ import seng201.team032.models.Route;
  * for races 1 and 2, 'medium' for 3 and 4, and 'long' for 5 and 6.
  */
 public class MakeRoutes {
-    private static final String ROUTES_PATH = "src/main/resources/routes/";
+    public static final String ROUTES_PATH = "src/main/resources/routes/";
 
     public static void main(String[] args) {
         // For races 1 and 2
