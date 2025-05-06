@@ -1,11 +1,11 @@
 package seng201.team032.models;
 
+import javafx.beans.property.IntegerProperty;
+import javafx.beans.property.SimpleIntegerProperty;
+
 import java.util.ArrayList;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-
-import javafx.beans.property.IntegerProperty;
-import javafx.beans.property.SimpleIntegerProperty;
 
 /**
  * Player class which holds the player's name, the chosen season length, and
@@ -14,12 +14,13 @@ import javafx.beans.property.SimpleIntegerProperty;
  * @author jan169
  */
 public class Player {
-    private int totalPrizeMoney;
-    private IntegerProperty money;
-    private ArrayList<Car> cars;
-    private ArrayList<TuningPart> tuningParts;
+    private final int totalPrizeMoney;
+    private final IntegerProperty money;
+    private final ArrayList<Car> cars;
+    private final ArrayList<TuningPart> tuningParts;
     private String name;
     private int seasonLength;
+    private Race selectedRace;
 
     /**
      * Default constructor that ensures the new Player object is valid
@@ -93,6 +94,7 @@ public class Player {
 
     /**
      * Gets the property for the player's current balance
+     *
      * @return the property
      */
     public IntegerProperty moneyProperty() {
@@ -135,5 +137,13 @@ public class Player {
         if (seasonLength < 5 || seasonLength > 15) {
             throw new IllegalArgumentException("Season length must be between 5 and 15");
         }
+    }
+
+    public Race getSelectedRace() {
+        return selectedRace;
+    }
+
+    public void setSelectedRace(Race r) {
+        selectedRace = r;
     }
 }

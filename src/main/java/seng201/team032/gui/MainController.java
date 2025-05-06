@@ -53,5 +53,6 @@ public class MainController extends WindowController {
      */
     @FXML
     public void goRace() {
+        getGameApplication().goToRace();
     }
 }
