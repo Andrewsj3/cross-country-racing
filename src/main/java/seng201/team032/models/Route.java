@@ -1,32 +1,49 @@
 package seng201.team032.models;
 
+import java.io.*;
 import java.util.ArrayList;
 
 /**
  * Represents a route for a given race.
+ *
  * @author jkr81
  */
-public class Route {
+public class Route implements Serializable {
+    @Serial
+    private static final long serialVersionUID = 616374796336887263L;
     private final String description;
+    private final String name;
     private final double distance;
-    private ArrayList<Double> fuelStops = new ArrayList<>();
     private final int difficulty;
+    private final ArrayList<Double> fuelStops = new ArrayList<>();
 
     /**
      * Constructs a new route, with no fuel stops. Fuel stops should be added
      * to the route after it is made.
-     * @param description   the description; should explain terrain, etc.
-     * @param distance      the distance in kilometres
-     * @param difficulty    estimated difficulty on a scale from 1 to 5
+     *
+     * @param description the description; should explain terrain, etc.
+     * @param distance    the distance in kilometres
+     * @param difficulty  estimated difficulty on a scale from 1 to 5
      */
-    public Route(String description, double distance, int difficulty) {
+    public Route(String name, String description, double distance, int difficulty) {
+        this.name = name;
         this.description = description;
         this.distance = distance;
         this.difficulty = difficulty;
     }
 
+    public static Route readFromDisk(String filename) {
+        try (FileInputStream fstream = new FileInputStream(
+                filename); ObjectInputStream objReader = new ObjectInputStream(fstream)) {
+            return (Route) objReader.readObject();
+        } catch (IOException | ClassNotFoundException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     /**
      * Gets the fuel stop positions from the start of the route.
+     *
      * @return an array of the fuel stop positions in kilometres
      */
     public ArrayList<Double> getFuelStops() {
@@ -35,6 +52,7 @@ public class Route {
 
     /**
      * Adds a fuel stop.
+     *
      * @param position the position of the new fuel stop in kilometres from
      *                 the beginning of the route
      */
@@ -44,6 +62,7 @@ public class Route {
 
     /**
      * Gets the description.
+     *
      * @return the description
      */
     public String getDescription() {
@@ -52,6 +71,7 @@ public class Route {
 
     /**
      * Gets the distance in kilometres.
+     *
      * @return the distance in kilometres
      */
     public double getDistance() {
@@ -60,9 +80,20 @@ public class Route {
 
     /**
      * Gets the difficulty.
+     *
      * @return estimated difficulty on a scale from 1 to 5
      */
     public int getDifficulty() {
         return difficulty;
+    }
+
+    public void writeToDisk(String filename) {
+        try (FileOutputStream fstream = new FileOutputStream(
+                filename); ObjectOutputStream ostream = new ObjectOutputStream(fstream)) {
+            ostream.writeObject(this);
+            ostream.flush();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 }

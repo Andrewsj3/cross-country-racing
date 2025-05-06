@@ -71,6 +71,13 @@ public class GameApplication extends Application {
     }
 
     /**
+     * Goes to the race selection screen
+     */
+    public void goToRace() {
+        setWindow(getClass().getResource("/fxml/pre_race.fxml"));
+    }
+
+    /**
      * Gets the stage.
      *
      * @return The main application's stage
