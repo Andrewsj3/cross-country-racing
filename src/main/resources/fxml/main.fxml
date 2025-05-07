@@ -21,15 +21,15 @@
       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
   </rowConstraints>
    <children>
+       <Button mnemonicParsing="false" onAction="#goToGarage" text="Garage" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="1">
+           <font>
+               <Font size="19.0" />
+           </font></Button>
       <Button mnemonicParsing="false" onAction="#goToShop" text="Shop" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="2">
          <font>
             <Font size="19.0" />
          </font></Button>
       <Button mnemonicParsing="false" onAction="#goRace" text="Race" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="3">
-         <font>
-            <Font size="19.0" />
-         </font></Button>
-      <Button mnemonicParsing="false" onAction="#goToGarage" text="Garage" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="1">
          <font>
             <Font size="19.0" />
          </font></Button>

@@ -18,6 +18,7 @@ public class Player {
     private final IntegerProperty money;
     private final ArrayList<Car> cars;
     private final ArrayList<TuningPart> tuningParts;
+    private Car activeCar;
     private String name;
     private int seasonLength;
     private Race selectedRace;
@@ -108,6 +109,35 @@ public class Player {
      */
     public ArrayList<Car> getCars() {
         return cars;
+    }
+
+    /**
+     * Gets the player's currently owned tuning parts
+     *
+     * @return tuning parts
+     */
+    public ArrayList<TuningPart> getTuningParts() {
+        return tuningParts;
+    }
+
+    /**
+     * Gets the active car
+     * @return active car
+     */
+    public Car getActiveCar() {
+        return activeCar;
+    }
+
+    /**
+     * Sets the active car; must be owned by the player
+     * @param car the new active car
+     */
+    public void setActiveCar(Car car) {
+        if (car == null || cars.contains(car)) {
+            activeCar = car;
+        } else {
+            throw new IllegalArgumentException("Must own a car for it to be active");
+        }
     }
 
     /**
