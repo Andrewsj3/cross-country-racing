@@ -43,12 +43,16 @@ public class Player {
         return name;
     }
 
-    public boolean purchaseCar(Car c) {
-        if (c.getCost() > money.get()) {
+    public boolean purchaseItem(Item item) {
+        if (item.getCost() > money.get()) {
             return false;
         }
-        cars.add(c);
-        money.set(money.get() - c.getCost());
+        if (item instanceof Car) {
+            cars.add((Car)item);
+        }  else {
+            tuningParts.add((TuningPart) item);
+        }
+        money.set(money.get() - item.getCost());
         return true;
     }
 
@@ -117,6 +121,10 @@ public class Player {
      */
     public ArrayList<Car> getCars() {
         return cars;
+    }
+
+    public ArrayList<TuningPart> getTuningParts() {
+        return tuningParts;
     }
 
     /**

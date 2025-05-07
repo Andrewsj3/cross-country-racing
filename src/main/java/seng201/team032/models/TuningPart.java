@@ -29,8 +29,12 @@ public record TuningPart(String name, int cost, String description, CarStats imp
         }
     }
 
+    public int getCost() {
+        return cost;
+    }
+
     @Override
     public String toString() {
-        return "(Tuning Part) " + this.name;
+        return this.name;
     }
 }
