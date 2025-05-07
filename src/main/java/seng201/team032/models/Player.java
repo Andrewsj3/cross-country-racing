@@ -43,6 +43,15 @@ public class Player {
         return name;
     }
 
+    public boolean purchaseCar(Car c) {
+        if (c.getCost() > money.get()) {
+            return false;
+        }
+        cars.add(c);
+        money.set(money.get() - c.getCost());
+        return true;
+    }
+
     /**
      * Sets the player's name after validating it
      *
