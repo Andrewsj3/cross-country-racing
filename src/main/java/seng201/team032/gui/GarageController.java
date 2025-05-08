@@ -31,7 +31,6 @@ public class GarageController extends WindowController {
      */
     @Override
     public void init() {
-        //debuggingStuff();
         listViewCars.setItems(FXCollections.observableList(getPlayer().getCars()));
         listViewTuningParts.setItems(FXCollections.observableList(getPlayer().getTuningParts()));
         itemSelectedCarController.itemProperty().bind(listViewCars.getSelectionModel().selectedItemProperty());
@@ -54,22 +53,6 @@ public class GarageController extends WindowController {
                 };
             }
         });
-    }
-
-    private void debuggingStuff() {
-        Player player = getPlayer();
-        if (!getPlayer().getCars().isEmpty())
-            return;
-        CarStats baseStats = new CarStats(150, 5, 80, 300);
-        CarStats maxStats = new CarStats(200, 8.5, 92, 340);
-        player.getCars().retainAll(new ArrayList<Car>());
-        player.getTuningParts().retainAll(new ArrayList<TuningPart>());
-        player.getCars().add(new Car("Nissan Leaf", 10, baseStats, maxStats));
-        player.setActiveCar(player.getCars().getFirst());
-        player.getTuningParts().add(new TuningPart(
-                "Some tuning part", 10, "Interesting description",
-                new CarStats(70, 2, -5, 0)
-        ));
     }
 
     /**
