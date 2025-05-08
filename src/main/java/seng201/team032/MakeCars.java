@@ -28,7 +28,7 @@ public class MakeCars {
         car3.writeToDisk(CARS_PATH + "car3.ser");
 
         CarStats car4Base = new CarStats(260, 8, 88, 220);
-        CarStats car4Max = new CarStats(300, 9.2, 93, 265);
+        CarStats car4Max = new CarStats(300, 9.2, 97, 265);
         Car car4 = new Car("Car 4", 6000, car4Base, car4Max);
         car4.writeToDisk(CARS_PATH + "car4.ser");
 

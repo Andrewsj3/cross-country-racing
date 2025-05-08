@@ -18,6 +18,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 
 import static seng201.team032.MakeCars.CARS_PATH;
+import static seng201.team032.MakeParts.PARTS_PATH;
 
 /**
  * Controller for the shop window (shop.fxml).
@@ -69,11 +70,10 @@ public class ShopController extends WindowController {
      */
     @Override
     public void init() {
-        TuningPart tp1 = new TuningPart("Some tuning part", 10, "Interesting description", new CarStats(70, 2, -5, 0));
-        tuningParts.add(tp1);
         Player player = getPlayer();
         labelMoney.textProperty().bind(Bindings.concat("Money: $", player.moneyProperty().asString("%,d")));
         populateCars();
+        populateTuningParts();
         labelMoney1.textProperty().bind(Bindings.concat("Money: $", player.moneyProperty().asString("%,d")));
         carsOwned = FXCollections.observableArrayList(cars);
         listViewCarsOwned.setItems(carsOwned);
@@ -86,7 +86,6 @@ public class ShopController extends WindowController {
         listViewPartsOwned.setItems(partsOwned);
         listViewPartsOwned.getSelectionModel().selectedItemProperty().addListener(((observableValue, oldTp, newTp) -> {
             setLabels(newTp);
-            buttonBuyPart.setDisable(player.getTuningParts().contains(newTp));
         }));
         listViewPartsOwned.getSelectionModel().select(0);
     }
@@ -115,6 +114,16 @@ public class ShopController extends WindowController {
             cars.add(c);
         }
         cars.sort(Comparator.comparingInt(Car::getCost));
+    }
+
+    private void populateTuningParts() {
+        File dir = new File(PARTS_PATH);
+        for (File child : dir.listFiles()) {
+            String filename = child.getName();
+            TuningPart tp = TuningPart.readFromDisk(PARTS_PATH + filename);
+            tuningParts.add(tp);
+        }
+        tuningParts.sort(Comparator.comparingInt(TuningPart::getCost));
     }
 
     private void setLabels(Car selected) {
@@ -147,8 +156,6 @@ public class ShopController extends WindowController {
     @FXML
     public void purchasePart() {
         TuningPart selected = listViewPartsOwned.getSelectionModel().getSelectedItem();
-        if (getPlayer().purchaseItem(selected)) {
-            buttonBuyPart.setDisable(true);
-        }
+        getPlayer().purchaseItem(selected);
     }
 }
