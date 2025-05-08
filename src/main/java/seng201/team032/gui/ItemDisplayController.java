@@ -71,6 +71,7 @@ public class ItemDisplayController {
             return;
         }
         double val1, val2;
+        label.setTextFill(Color.BLACK);
         if (item.get() instanceof Car)
             val1 = carGetter.apply((Car)item.get());
         else

@@ -58,6 +58,8 @@ public class GarageController extends WindowController {
 
     private void debuggingStuff() {
         Player player = getPlayer();
+        if (!getPlayer().getCars().isEmpty())
+            return;
         CarStats baseStats = new CarStats(150, 5, 80, 300);
         CarStats maxStats = new CarStats(200, 8.5, 92, 340);
         player.getCars().retainAll(new ArrayList<Car>());
@@ -91,5 +93,11 @@ public class GarageController extends WindowController {
         Car car = listViewCars.getSelectionModel().getSelectedItem();
         getPlayer().setActiveCar(car);
         listViewCars.refresh();
+    }
+
+    public void upgrade() {
+        Car car = listViewCars.getSelectionModel().getSelectedItem();
+        if (car != null)
+            getGameApplication().goToUpgrade(car);
     }
 }
