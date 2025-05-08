@@ -7,6 +7,8 @@ import seng201.team032.models.Car;
 import seng201.team032.models.Player;
 import seng201.team032.models.TuningPart;
 
+import java.util.HashSet;
+
 
 public class UpgradeController extends WindowController {
     @FXML
@@ -53,7 +55,8 @@ public class UpgradeController extends WindowController {
 
     public void accept() {
         Player player = getPlayer();
-        for (TuningPart tp : car.getTuningParts()) {
+        HashSet<TuningPart> oldParts = (HashSet<TuningPart>) car.getTuningParts().clone();
+        for (TuningPart tp : oldParts) {
             car.removeTuningPart(tp);
             player.getTuningParts().add(tp);
         }
