@@ -16,6 +16,8 @@ public class MainController extends WindowController {
     private Label labelStatus;
     @FXML
     private Label labelError;
+    @FXML
+    private Label labelRaceCount;
 
     /**
      * {@inheritDoc}
@@ -25,6 +27,7 @@ public class MainController extends WindowController {
         Player player = getPlayer();
         labelStatus.textProperty()
                 .bind(Bindings.concat(player.getName(), "\n$", player.moneyProperty().asString("%,d")));
+        labelRaceCount.setText("Race 1/" + player.getSeasonLength());
     }
 
     /**

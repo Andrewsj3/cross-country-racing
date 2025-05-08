@@ -40,7 +40,7 @@
          <GridPane.margin>
             <Insets right="20.0" top="20.0" />
          </GridPane.margin></Label>
-      <Label text="&lt;Name of tournament&gt;&#10;Race 1/3" GridPane.valignment="TOP">
+      <Label fx:id="labelRaceCount" text="Race" GridPane.valignment="TOP">
          <font>
             <Font size="19.0" />
          </font>
