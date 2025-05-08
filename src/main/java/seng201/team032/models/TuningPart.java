@@ -1,5 +1,6 @@
 package seng201.team032.models;
 
+import java.io.*;
 
 /**
  * Used to alter a car's stats, although it cannot exceed the car's maximum stats and the same type of tuning part
@@ -7,8 +8,11 @@ package seng201.team032.models;
  *
  * @author jan169
  */
-public record TuningPart(String name, int cost, String description, CarStats improvements) implements Item {
+public record TuningPart(String name, int cost, String description,
+                         CarStats improvements) implements Item, Serializable {
     public static final String TUNING_PART_IMMUTABLE_MSG = "Tuning parts must be immutable";
+    @Serial
+    private static final long serialVersionUID = 8245284677502414239L;
 
     /**
      * Creates a new tuning part
@@ -29,8 +33,31 @@ public record TuningPart(String name, int cost, String description, CarStats imp
         }
     }
 
+    public static TuningPart readFromDisk(String filename) {
+        try (FileInputStream fstream = new FileInputStream(
+                filename); ObjectInputStream objReader = new ObjectInputStream(fstream)) {
+            return (TuningPart) objReader.readObject();
+        } catch (IOException | ClassNotFoundException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public int getCost() {
+        return cost;
+    }
+
     @Override
     public String toString() {
-        return "(Tuning Part) " + this.name;
+        return this.name;
+    }
+
+    public void writeToDisk(String filename) {
+        try (FileOutputStream fstream = new FileOutputStream(
+                filename); ObjectOutputStream ostream = new ObjectOutputStream(fstream)) {
+            ostream.writeObject(this);
+            ostream.flush();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 }

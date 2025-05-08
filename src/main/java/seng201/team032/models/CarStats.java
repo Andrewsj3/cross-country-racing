@@ -1,12 +1,17 @@
 package seng201.team032.models;
 
+import java.io.Serial;
+import java.io.Serializable;
+
 /**
  * Describes the various statistics of a car, including its top speed, and the furthest distance it can travel
  * before having to refuel. This is also used by the {@link TuningPart} class.
  *
  * @author jan169
  */
-public class CarStats {
+public class CarStats implements Serializable {
+    @Serial
+    private static final long serialVersionUID = 5831492270665339104L;
     public static final String MODIFY_IMMUTABLE_MSG = "Cannot alter state of immutable CarStats instance";
     public static final double HANDLING_MAX = 10;
     public static final double RELIABILITY_MAX = 100;

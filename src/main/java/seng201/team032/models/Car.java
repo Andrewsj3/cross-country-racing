@@ -1,7 +1,9 @@
 package seng201.team032.models;
 
+import java.io.*;
 import java.util.HashSet;
 import java.util.NoSuchElementException;
+import java.util.Objects;
 
 /**
  * Describes a car, with <code>carStats</code> being the initial stats and <code>maxCarStats</code> being the
@@ -9,10 +11,12 @@ import java.util.NoSuchElementException;
  *
  * @author jan169
  */
-public class Car implements Item {
+public class Car implements Item, Serializable {
     public static final String DUPLICATE_TUNING_PART_MSG = "You can't apply the same part twice";
     public static final String MISSING_TUNING_PART_MSG = "Tuning part not found";
     public static final String IMMUTABLE_CAR_STATS_MSG = "Both base stats and max stats must be immutable";
+    @Serial
+    private static final long serialVersionUID = -1351284581979684038L;
     public final String name;
     public final int cost;
     // These above attributes are public because they have no internal state and are declared final, so there is no need
@@ -40,8 +44,18 @@ public class Car implements Item {
         }
     }
 
+    public static Car readFromDisk(String filename) {
+        try (FileInputStream fstream = new FileInputStream(
+                filename); ObjectInputStream objReader = new ObjectInputStream(fstream)) {
+            return (Car) objReader.readObject();
+        } catch (IOException | ClassNotFoundException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     /**
      * Gets the tuning parts currently applied to this car
+     *
      * @return The set of tuning parts currently applied
      */
     public HashSet<TuningPart> getTuningParts() {
@@ -50,6 +64,7 @@ public class Car implements Item {
 
     /**
      * Gets the base stats of the car
+     *
      * @return The car's base stats
      */
     public CarStats getBaseStats() {
@@ -58,6 +73,7 @@ public class Car implements Item {
 
     /**
      * Gets the stat limits of the car
+     *
      * @return The car's maximum stats
      */
     public CarStats getMaxCarStats() {
@@ -66,6 +82,7 @@ public class Car implements Item {
 
     /**
      * Gets the additional stats from applying tuning parts
+     *
      * @return The added stats of the car
      */
     public CarStats getAddedStats() {
@@ -74,6 +91,7 @@ public class Car implements Item {
 
     /**
      * Gets the car's top speed, capped at {@code maxSpeed}
+     *
      * @return The car's top speed in km/h
      */
     public double getSpeed() {
@@ -85,6 +103,7 @@ public class Car implements Item {
 
     /**
      * Gets the car's handling value from 0-10
+     *
      * @return The car's handling
      */
     public double getHandling() {
@@ -96,6 +115,7 @@ public class Car implements Item {
 
     /**
      * Gets the car's reliability percentage
+     *
      * @return The car's reliability
      */
     public double getReliability() {
@@ -107,6 +127,7 @@ public class Car implements Item {
 
     /**
      * Gets the car's maximum range in km
+     *
      * @return The car's range
      */
     public double getMaxRange() {
@@ -144,6 +165,10 @@ public class Car implements Item {
 
     }
 
+    public int getCost() {
+        return cost;
+    }
+
     /**
      * Applies each improvement from the tuning part to the current car's stats.
      *
@@ -170,7 +195,30 @@ public class Car implements Item {
 
     @Override
     public String toString() {
-        return "(Car) " + this.name; // This helps differentiate cars from tuning parts in the garage, although
-        // it may be better to split the ListView so that cars and tuning parts have their own ListView
+        return this.name;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Car car = (Car) o;
+        return cost == car.cost && Objects.equals(name,
+                car.name) && getSpeed() == car.getSpeed() && getMaxRange() == car.getMaxRange() &&
+                getHandling() == car.getHandling();
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name, cost, baseStats, addedStats, maxCarStats, tuningParts);
+    }
+
+    public void writeToDisk(String filename) {
+        try (FileOutputStream fstream = new FileOutputStream(
+                filename); ObjectOutputStream ostream = new ObjectOutputStream(fstream)) {
+            ostream.writeObject(this);
+            ostream.flush();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 }

@@ -44,6 +44,19 @@ public class Player {
         return name;
     }
 
+    public boolean purchaseItem(Item item) {
+        if (item.getCost() > money.get()) {
+            return false;
+        }
+        if (item instanceof Car) {
+            cars.add((Car)item);
+        }  else {
+            tuningParts.add((TuningPart) item);
+        }
+        money.set(money.get() - item.getCost());
+        return true;
+    }
+
     /**
      * Sets the player's name after validating it
      *
@@ -109,6 +122,10 @@ public class Player {
      */
     public ArrayList<Car> getCars() {
         return cars;
+    }
+
+    public ArrayList<TuningPart> getTuningParts() {
+        return tuningParts;
     }
 
     /**
