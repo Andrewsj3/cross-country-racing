@@ -1,18 +1,21 @@
 package seng201.team032.gui;
 
+import javafx.beans.binding.Bindings;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import seng201.team032.models.Player;
-import javafx.beans.binding.Bindings;
 
 /**
  * Controller for the main.fxml window
+ *
  * @author seng201 teaching team
  */
 public class MainController extends WindowController {
 
     @FXML
     private Label labelStatus;
+    @FXML
+    private Label labelError;
 
     /**
      * {@inheritDoc}
@@ -20,8 +23,8 @@ public class MainController extends WindowController {
     @Override
     public void init() {
         Player player = getPlayer();
-        labelStatus.textProperty().bind(Bindings.concat(player.getName(), "\n$",
-                player.moneyProperty().asString("%,d")));
+        labelStatus.textProperty()
+                .bind(Bindings.concat(player.getName(), "\n$", player.moneyProperty().asString("%,d")));
     }
 
     /**
@@ -53,6 +56,11 @@ public class MainController extends WindowController {
      */
     @FXML
     public void goRace() {
-        getGameApplication().goToRace();
+        if (!getPlayer().getCars().isEmpty()) {
+            labelError.setText("");
+            getGameApplication().goToRace();
+        } else {
+            labelError.setText("You need a car to race with!");
+        }
     }
 }
