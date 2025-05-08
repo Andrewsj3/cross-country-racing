@@ -57,7 +57,7 @@ public class ShopController extends WindowController {
     @FXML
     private Button buttonBuyCar;
     @FXML
-    private Button buttonBuyPart;
+    private Label labelDescription;
     @FXML
     private ListView<Car> listViewCarsOwned;
     @FXML
@@ -84,9 +84,9 @@ public class ShopController extends WindowController {
         listViewCarsOwned.getSelectionModel().select(0);
         partsOwned = FXCollections.observableArrayList(tuningParts);
         listViewPartsOwned.setItems(partsOwned);
-        listViewPartsOwned.getSelectionModel().selectedItemProperty().addListener(((observableValue, oldTp, newTp) -> {
-            setLabels(newTp);
-        }));
+        listViewPartsOwned.getSelectionModel()
+                .selectedItemProperty()
+                .addListener((observableValue, oldTp, newTp) -> setLabels(newTp));
         listViewPartsOwned.getSelectionModel().select(0);
     }
 
@@ -136,13 +136,15 @@ public class ShopController extends WindowController {
     }
 
     private void setLabels(TuningPart selected) {
+        DecimalFormat df = new DecimalFormat("$##,###");
         CarStats imp = selected.improvements();
         labelPartName.setText("Name: " + selected.name());
+        labelDescription.setText("Description: " + selected.description());
         labelAddSpeed.setText("Speed: " + imp.getSpeed());
         labelAddHandling.setText("Handling: " + imp.getHandling());
         labelAddReliability.setText("Reliability: " + imp.getReliability());
         labelAddRange.setText("Range: " + imp.getMaxRange());
-        labelPartCost.setText("Cost: " + selected.cost());
+        labelPartCost.setText("Cost: " + df.format(selected.getCost()));
     }
 
     @FXML
