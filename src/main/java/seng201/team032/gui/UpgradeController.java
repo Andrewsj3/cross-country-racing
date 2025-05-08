@@ -9,7 +9,10 @@ import seng201.team032.models.TuningPart;
 
 import java.util.HashSet;
 
-
+/**
+ * Controller for the upgrade window (upgrade.fxml).
+ * @author jkr81
+ */
 public class UpgradeController extends WindowController {
     @FXML
     private ItemDisplayController itemDisplayController;
@@ -20,6 +23,10 @@ public class UpgradeController extends WindowController {
 
     private Car car;
 
+    /**
+     * Initializes the upgrade window.
+     * @param car the car to be upgraded
+     */
     public void init(Car car) {
         this.car = car;
         listViewAvailable.getItems().addAll(getPlayer().getTuningParts());
@@ -28,6 +35,9 @@ public class UpgradeController extends WindowController {
         itemDisplayController.newItemProperty().set(upgradedCar());
     }
 
+    /**
+     * Moves the selected tuning part to the "Installed" list.
+     */
     public void installPart() {
         TuningPart tp = listViewAvailable.getSelectionModel().getSelectedItem();
         if (tp != null) {
@@ -37,6 +47,9 @@ public class UpgradeController extends WindowController {
         itemDisplayController.newItemProperty().set(upgradedCar());
     }
 
+    /**
+     * Moves the selected tuning part to the "Available" list.
+     */
     public void removePart() {
         TuningPart tp = listViewInstalled.getSelectionModel().getSelectedItem();
         if (tp != null) {
@@ -46,6 +59,10 @@ public class UpgradeController extends WindowController {
         itemDisplayController.newItemProperty().set(upgradedCar());
     }
 
+    /**
+     * Returns a Car instance reflecting changes made but not applied.
+     * @return a car
+     */
     private Car upgradedCar() {
         Car newCar = new Car(car.name, car.cost, car.getBaseStats(), car.getMaxCarStats());
         for (TuningPart tp : listViewInstalled.getItems())
@@ -53,6 +70,9 @@ public class UpgradeController extends WindowController {
         return newCar;
     }
 
+    /**
+     * Applies the changes made and returns to the garage.
+     */
     public void accept() {
         Player player = getPlayer();
         HashSet<TuningPart> oldParts = (HashSet<TuningPart>) car.getTuningParts().clone();
@@ -67,6 +87,9 @@ public class UpgradeController extends WindowController {
         getGameApplication().goToGarage();
     }
 
+    /**
+     * Forgets the changes made and returns to the garage.
+     */
     public void cancel() {
         getGameApplication().goToGarage();
     }
