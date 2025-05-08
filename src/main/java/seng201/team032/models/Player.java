@@ -124,10 +124,6 @@ public class Player {
         return cars;
     }
 
-    public ArrayList<TuningPart> getTuningParts() {
-        return tuningParts;
-    }
-
     /**
      * Gets the player's currently owned tuning parts
      *
