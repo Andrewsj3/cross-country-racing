@@ -7,6 +7,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
+import javafx.scene.control.Tab;
 import seng201.team032.models.Car;
 import seng201.team032.models.CarStats;
 import seng201.team032.models.Player;
@@ -57,11 +58,17 @@ public class ShopController extends WindowController {
     @FXML
     private Button buttonBuyCar;
     @FXML
+    private Button buttonBuyPart;
+    @FXML
     private Label labelDescription;
+    @FXML
+    private Label labelError;
     @FXML
     private ListView<Car> listViewCarsOwned;
     @FXML
     private ListView<TuningPart> listViewPartsOwned;
+    @FXML
+    private Tab tabParts;
     private ObservableList<Car> carsOwned;
     private ObservableList<TuningPart> partsOwned;
 
@@ -70,6 +77,18 @@ public class ShopController extends WindowController {
      */
     @Override
     public void init() {
+        tabParts.setOnSelectionChanged(event -> {
+            if (getPlayer().getCars().isEmpty()) {
+                // Disallow player from buying tuning parts without first buying a car. Since the 'Race' button requires
+                // players to have a car, allowing them to buy tuning parts without having a car could result in a
+                // softlock if they run out of money
+                labelError.setText("You must own a car first!");
+                buttonBuyPart.setDisable(true);
+            } else {
+                labelError.setText("");
+                buttonBuyPart.setDisable(false);
+            }
+        });
         Player player = getPlayer();
         labelMoney.textProperty().bind(Bindings.concat("Money: $", player.moneyProperty().asString("%,d")));
         populateCars();

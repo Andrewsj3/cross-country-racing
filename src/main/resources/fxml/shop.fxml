@@ -161,14 +161,12 @@
                               <Insets />
                            </VBox.margin>
                         </Button>
+                        <Label fx:id="labelError" layoutX="132.0" layoutY="259.0" textFill="RED" />
                         <Label fx:id="labelPartCost" text="Cost: N/A" />
                      </children>
                      <GridPane.margin>
                         <Insets />
                      </GridPane.margin>
-                     <padding>
-                        <Insets top="30.0" />
-                     </padding>
                   </VBox>
                   <ListView fx:id="listViewPartsOwned" prefHeight="200.0" prefWidth="200.0" GridPane.rowSpan="2">
                      <GridPane.margin>
