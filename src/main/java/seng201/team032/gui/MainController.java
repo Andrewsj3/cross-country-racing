@@ -1,8 +1,9 @@
 package seng201.team032.gui;
 
-import javafx.beans.binding.Bindings;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import seng201.team032.models.Car;
 import seng201.team032.models.Player;
 
 /**
@@ -15,9 +16,9 @@ public class MainController extends WindowController {
     @FXML
     private Label labelStatus;
     @FXML
-    private Label labelError;
-    @FXML
     private Label labelRaceCount;
+    @FXML
+    private Button buttonRace;
 
     /**
      * {@inheritDoc}
@@ -25,9 +26,14 @@ public class MainController extends WindowController {
     @Override
     public void init() {
         Player player = getPlayer();
-        labelStatus.textProperty()
-                .bind(Bindings.concat(player.getName(), "\n$", player.moneyProperty().asString("%,d")));
+        Car car = player.getActiveCar();
+        labelStatus.setText(
+                player.getName()
+                + "\n$" + String.format("%,d", player.getMoney())
+                + "\n" + (car != null ? car.name : "No car")
+        );
         labelRaceCount.setText("Race 1/" + player.getSeasonLength());
+        buttonRace.setDisable(car == null);
     }
 
     /**
@@ -59,11 +65,6 @@ public class MainController extends WindowController {
      */
     @FXML
     public void goRace() {
-        if (!getPlayer().getCars().isEmpty()) {
-            labelError.setText("");
-            getGameApplication().goToRace();
-        } else {
-            labelError.setText("You need a car to race with!");
-        }
+        getGameApplication().goToRace();
     }
 }

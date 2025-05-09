@@ -50,6 +50,7 @@ public class Player {
         }
         if (item instanceof Car) {
             cars.add((Car)item);
+            activeCar = (Car)item;
         }  else {
             tuningParts.add((TuningPart) item);
         }
