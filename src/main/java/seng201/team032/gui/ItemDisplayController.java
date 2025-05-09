@@ -25,10 +25,6 @@ public class ItemDisplayController {
     @FXML
     private Label labelName;
     @FXML
-    private Label labelTuningPart;
-    // When upgrading a car, it would be good to show which tuning part the player has selected, although I have to
-    // figure out a way to only make it show when upgrading a car
-    @FXML
     private Label labelDescription;
     @FXML
     private Label labelSpeed;
@@ -58,7 +54,7 @@ public class ItemDisplayController {
             labelDescription.setText(((TuningPart) item.get()).description());
         }
         displayStat(labelSpeed, "%.0f km/h", Car::getSpeed, CarStats::getSpeed);
-        displayStat(labelHandling, "%.0f/10", Car::getHandling, CarStats::getHandling);
+        displayStat(labelHandling, "%.1f/10", Car::getHandling, CarStats::getHandling);
         displayStat(labelReliability, "%.0f%%", Car::getReliability, CarStats::getReliability);
         displayStat(labelMaxRange, "%.0f km", Car::getMaxRange, CarStats::getMaxRange);
     }
@@ -71,6 +67,7 @@ public class ItemDisplayController {
             return;
         }
         double val1, val2;
+        label.setTextFill(Color.BLACK);
         if (item.get() instanceof Car)
             val1 = carGetter.apply((Car)item.get());
         else

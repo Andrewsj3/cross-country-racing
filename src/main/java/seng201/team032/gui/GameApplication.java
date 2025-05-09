@@ -5,10 +5,12 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import seng201.team032.models.Car;
 import seng201.team032.models.Player;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.function.Consumer;
 
 /**
  * Entire game user interface.
@@ -85,6 +87,15 @@ public class GameApplication extends Application {
     }
 
     /**
+     * Goes to the upgrade screen.
+     */
+    public void goToUpgrade(Car car) {
+        setWindow(getClass().getResource("/fxml/upgrade.fxml"), controller -> {
+            ((UpgradeController) controller).init(car);
+        });
+    }
+
+    /**
      * Gets the stage.
      *
      * @return The main application's stage
@@ -100,13 +111,23 @@ public class GameApplication extends Application {
      * @param fxmlUrl a URL specifying the FXML file
      */
     private void setWindow(URL fxmlUrl) {
+        setWindow(fxmlUrl, WindowController::init);
+    }
+
+    /**
+     * Goes to a specified window.
+     *
+     * @param fxmlUrl a URL specifying the FXML file
+     * @param init method reference so the window can be passed data
+     */
+    private void setWindow(URL fxmlUrl, Consumer<WindowController> init) {
         try {
             FXMLLoader baseLoader = new FXMLLoader(fxmlUrl);
             Parent root = baseLoader.load();
 
             WindowController baseController = baseLoader.getController();
             baseController.setGameApplication(this);
-            baseController.init();
+            init.accept(baseController);
 
             stage.setTitle("SENG201 Example App");
             Scene scene = new Scene(root);
