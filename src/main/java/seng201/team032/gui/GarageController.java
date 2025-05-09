@@ -53,6 +53,12 @@ public class GarageController extends WindowController {
                 };
             }
         });
+        if (!getPlayer().getCars().isEmpty()) {
+            listViewCars.getSelectionModel().select(0);
+        }
+        if (!getPlayer().getTuningParts().isEmpty()) {
+            listViewTuningParts.getSelectionModel().select(0);
+        }
     }
 
     /**
