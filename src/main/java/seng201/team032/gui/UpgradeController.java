@@ -1,6 +1,5 @@
 package seng201.team032.gui;
 
-import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.ListView;
 import seng201.team032.models.Car;
@@ -29,8 +28,10 @@ public class UpgradeController extends WindowController {
      */
     public void init(Car car) {
         this.car = car;
-        listViewAvailable.getItems().addAll(getPlayer().getTuningParts());
         listViewInstalled.getItems().addAll(car.getTuningParts());
+        for (TuningPart tp : getPlayer().getTuningParts())
+            if (!listViewAvailable.getItems().contains(tp) && !car.getTuningParts().contains(tp))
+                listViewAvailable.getItems().add(tp);
         itemDisplayController.itemProperty().set(car);
         itemDisplayController.newItemProperty().set(upgradedCar());
     }
