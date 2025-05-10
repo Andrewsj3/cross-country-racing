@@ -7,6 +7,7 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import seng201.team032.models.Car;
 import seng201.team032.models.Player;
+import seng201.team032.models.Race;
 
 import java.io.IOException;
 import java.net.URL;
@@ -87,6 +88,15 @@ public class GameApplication extends Application {
     }
 
     /**
+     * Goes to the racing display screen.
+     */
+    public void goToMainRace(Race race) {
+        setWindow(getClass().getResource("/fxml/main_race.fxml"), controller -> {
+            ((RaceController) controller).init(race);
+        });
+    }
+
+    /**
      * Goes to the upgrade screen.
      */
     public void goToUpgrade(Car car) {
@@ -118,7 +128,7 @@ public class GameApplication extends Application {
      * Goes to a specified window.
      *
      * @param fxmlUrl a URL specifying the FXML file
-     * @param init method reference so the window can be passed data
+     * @param init    method reference so the window can be passed data
      */
     private void setWindow(URL fxmlUrl, Consumer<WindowController> init) {
         try {

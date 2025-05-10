@@ -16,6 +16,7 @@ public class Race implements Serializable {
     private final int entries;
     private final int prizeMoney;
     private final ArrayList<Route> routes = new ArrayList<>();
+    private Route selectedRoute;
 
     /**
      * Constructs a new race, with no routes. Routes that can be taken to
@@ -39,6 +40,18 @@ public class Race implements Serializable {
         } catch (IOException | ClassNotFoundException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public Route getSelectedRoute() {
+        return selectedRoute;
+    }
+
+    public boolean setSelectedRoute(Route newRoute) {
+        if (routes.contains(newRoute)) {
+            selectedRoute = newRoute;
+            return true;
+        }
+        return false;
     }
 
     /**

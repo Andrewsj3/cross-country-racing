@@ -25,6 +25,7 @@ public class Car implements Item, Serializable {
     private final CarStats addedStats;
     private final CarStats maxCarStats;
     private final HashSet<TuningPart> tuningParts;
+    private transient double distanceTravelledMetres = 0;
 
     /**
      * @param name        The name of the car
@@ -51,6 +52,59 @@ public class Car implements Item, Serializable {
         } catch (IOException | ClassNotFoundException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    /**
+     * Gets the total distance travelled for the current race
+     *
+     * @return race distance travelled
+     */
+    public double getTotalDistanceTravelled() {
+        return distanceTravelledMetres;
+    }
+
+    /**
+     * Gets the distance in metres the car can travel in one minute
+     *
+     * @return average distance per minute
+     */
+    public double getDistancePerMinute() {
+        return getSpeed() * 1000 / 60;
+    }
+
+    /**
+     * @param metres Metres to travel
+     */
+    public void travel(double metres) {
+        distanceTravelledMetres += metres;
+    }
+
+    /**
+     * Resets the distance travelled. Should be called from RaceController before starting a race
+     */
+    public void resetDistanceTravelled() {
+        distanceTravelledMetres = 0;
+    }
+
+    /**
+     * Moves the car, taking into account the curviness of the route and the car's handling.
+     * @param raceRoute The selected route
+     */
+    public void move(Route raceRoute) {
+        // to recap, handling works (somewhat) like this:
+        // 0 - physically incapable of turning
+        // 10 - can turn on a dime, i.e. can take any corner at full speed
+        // Curviness works like this:
+        // 0.0 - route is effectively a straight line
+        // 1.0 - route is a tight circle
+        double avgDistance = getDistancePerMinute();
+        double routeCurviness = raceRoute.getCurviness();
+        double handling = getHandling();
+        double slowdownFactor = Math.sqrt(routeCurviness) * (1 - handling / 10);
+        // This formula results in no slowdown when handling is at max. When handling is 0, the slowdown factor is
+        // proportional to the square root of the route's curviness. This is to make earlier routes more difficult
+        // when a car has low handling
+        travel(avgDistance - (avgDistance * slowdownFactor));
     }
 
     /**
@@ -203,8 +257,7 @@ public class Car implements Item, Serializable {
         if (o == null || getClass() != o.getClass()) return false;
         Car car = (Car) o;
         return cost == car.cost && Objects.equals(name,
-                car.name) && getSpeed() == car.getSpeed() && getMaxRange() == car.getMaxRange() &&
-                getHandling() == car.getHandling();
+                car.name) && getSpeed() == car.getSpeed() && getMaxRange() == car.getMaxRange() && getHandling() == car.getHandling();
     }
 
     @Override
