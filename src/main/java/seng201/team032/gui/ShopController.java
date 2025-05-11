@@ -4,10 +4,8 @@ import javafx.beans.binding.Bindings;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.ListView;
-import javafx.scene.control.Tab;
+import javafx.scene.control.*;
+import javafx.util.Callback;
 import seng201.team032.models.*;
 
 import java.io.File;
@@ -97,11 +95,30 @@ public class ShopController extends WindowController {
                 .addListener((observableValue, oldTp, newTp) -> setLabelsBuyPart(newTp));
         listViewParts.getSelectionModel().select(0);
         listViewItems.setItems(player.getItems());
-        if (!player.getItems().isEmpty())
-            listViewItems.getSelectionModel().select(0);
         listViewItems.getSelectionModel()
                 .selectedItemProperty()
                 .addListener((observableValue, oldItem, newItem) -> setLabelsSell(newItem));
+        if (!player.getItems().isEmpty())
+            listViewItems.getSelectionModel().select(0);
+        listViewItems.setCellFactory(new Callback<ListView<Item>, ListCell<Item>>() {
+            @Override
+            public ListCell<Item> call(ListView<Item> itemListView) {
+                return new ListCell<>() {
+                    protected void updateItem(Item item, boolean empty) {
+                        super.updateItem(item, empty);
+                        if (item == null) {
+                            setText("");
+                            return;
+                        }
+                        setText(item.toString());
+                        if (item instanceof Car car) {
+                            if (!car.getTuningParts().isEmpty())
+                                setText(getText() + " (Upgraded)");
+                        }
+                    }
+                };
+            }
+        });
         buttonSell.disableProperty().bind(listViewItems.getSelectionModel().selectedItemProperty().isNull());
     }
 
