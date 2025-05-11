@@ -86,7 +86,7 @@ public class ShopController extends WindowController {
         listViewCars.setItems(cars);
         listViewCars.getSelectionModel().selectedItemProperty().addListener(((observableValue, oldCar, newCar) -> {
             setLabelsBuyCar(newCar);
-            buttonBuyCar.setDisable(player.getCars().contains(newCar));
+            buttonBuyCar.setDisable(player.ownsCar(newCar));
         }));
         listViewCars.getSelectionModel().select(0);
         listViewParts.setItems(tuningParts);

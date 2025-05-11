@@ -184,6 +184,20 @@ public class Player {
     }
 
     /**
+     * Returns <code>true</code> if the player owns a car of the same model
+     * as the given car.
+     * @param car car to be checked
+     * @return <code>true</code> if owned
+     */
+    public boolean ownsCar(Car car) {
+        for (Car ownedCar : cars) {
+            if (ownedCar.name.equals(car.name))
+                return true;
+        }
+        return false;
+    }
+
+    /**
      * Validates the new name according to the restrictions in the project requirements
      *
      * @param name The name to be validated
