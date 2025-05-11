@@ -4,18 +4,14 @@ import javafx.beans.binding.Bindings;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.ListView;
-import javafx.scene.control.Tab;
-import seng201.team032.models.Car;
-import seng201.team032.models.CarStats;
-import seng201.team032.models.Player;
-import seng201.team032.models.TuningPart;
+import javafx.scene.control.*;
+import javafx.util.Callback;
+import seng201.team032.models.*;
 
 import java.io.File;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 
 import static seng201.team032.MakeCars.CARS_PATH;
@@ -27,50 +23,42 @@ import static seng201.team032.MakeParts.PARTS_PATH;
  * @author jkr81
  */
 public class ShopController extends WindowController {
-    private final ArrayList<Car> cars = new ArrayList<>();
-    private final ArrayList<TuningPart> tuningParts = new ArrayList<>();
+    private final ObservableList<Car> cars = FXCollections.observableArrayList();
+    private final ObservableList<TuningPart> tuningParts = FXCollections.observableArrayList();
     @FXML
     private Label labelMoney;
     @FXML
     private Label labelMoney1;
     @FXML
-    private Label labelCarName;
+    private Label labelMoney2;
     @FXML
-    private Label labelPartName;
+    private ItemDisplayController itemSelectedCarController;
     @FXML
-    private Label labelSpeed;
+    private ItemDisplayController itemSelectedTuningPartController;
     @FXML
-    private Label labelAddSpeed;
-    @FXML
-    private Label labelHandling;
-    @FXML
-    private Label labelAddHandling;
-    @FXML
-    private Label labelRange;
-    @FXML
-    private Label labelAddRange;
-    @FXML
-    private Label labelAddReliability;
+    private ItemDisplayController itemSelectedController;
     @FXML
     private Label labelCarCost;
     @FXML
     private Label labelPartCost;
     @FXML
+    private Label labelSellPrice;
+    @FXML
     private Button buttonBuyCar;
     @FXML
     private Button buttonBuyPart;
     @FXML
-    private Label labelDescription;
+    private Button buttonSell;
     @FXML
     private Label labelError;
     @FXML
-    private ListView<Car> listViewCarsOwned;
+    private ListView<Car> listViewCars;
     @FXML
-    private ListView<TuningPart> listViewPartsOwned;
+    private ListView<TuningPart> listViewParts;
+    @FXML
+    private ListView<Item> listViewItems;
     @FXML
     private Tab tabParts;
-    private ObservableList<Car> carsOwned;
-    private ObservableList<TuningPart> partsOwned;
 
     /**
      * {@inheritDoc}
@@ -90,23 +78,48 @@ public class ShopController extends WindowController {
             }
         });
         Player player = getPlayer();
-        labelMoney.textProperty().bind(Bindings.concat("Money: $", player.moneyProperty().asString("%,d")));
+        for (Label label : Arrays.asList(labelMoney, labelMoney1, labelMoney2)) {
+            label.textProperty().bind(Bindings.concat("Money: $", player.moneyProperty().asString("%,d")));
+        }
         populateCars();
         populateTuningParts();
-        labelMoney1.textProperty().bind(Bindings.concat("Money: $", player.moneyProperty().asString("%,d")));
-        carsOwned = FXCollections.observableArrayList(cars);
-        listViewCarsOwned.setItems(carsOwned);
-        listViewCarsOwned.getSelectionModel().selectedItemProperty().addListener(((observableValue, oldCar, newCar) -> {
-            setLabels(newCar);
+        listViewCars.setItems(cars);
+        listViewCars.getSelectionModel().selectedItemProperty().addListener(((observableValue, oldCar, newCar) -> {
+            setLabelsBuyCar(newCar);
             buttonBuyCar.setDisable(player.getCars().contains(newCar));
         }));
-        listViewCarsOwned.getSelectionModel().select(0);
-        partsOwned = FXCollections.observableArrayList(tuningParts);
-        listViewPartsOwned.setItems(partsOwned);
-        listViewPartsOwned.getSelectionModel()
+        listViewCars.getSelectionModel().select(0);
+        listViewParts.setItems(tuningParts);
+        listViewParts.getSelectionModel()
                 .selectedItemProperty()
-                .addListener((observableValue, oldTp, newTp) -> setLabels(newTp));
-        listViewPartsOwned.getSelectionModel().select(0);
+                .addListener((observableValue, oldTp, newTp) -> setLabelsBuyPart(newTp));
+        listViewParts.getSelectionModel().select(0);
+        listViewItems.setItems(player.getItems());
+        listViewItems.getSelectionModel()
+                .selectedItemProperty()
+                .addListener((observableValue, oldItem, newItem) -> setLabelsSell(newItem));
+        if (!player.getItems().isEmpty())
+            listViewItems.getSelectionModel().select(0);
+        listViewItems.setCellFactory(new Callback<ListView<Item>, ListCell<Item>>() {
+            @Override
+            public ListCell<Item> call(ListView<Item> itemListView) {
+                return new ListCell<>() {
+                    protected void updateItem(Item item, boolean empty) {
+                        super.updateItem(item, empty);
+                        if (item == null) {
+                            setText("");
+                            return;
+                        }
+                        setText(item.toString());
+                        if (item instanceof Car car) {
+                            if (!car.getTuningParts().isEmpty())
+                                setText(getText() + " (Upgraded)");
+                        }
+                    }
+                };
+            }
+        });
+        buttonSell.disableProperty().bind(listViewItems.getSelectionModel().selectedItemProperty().isNull());
     }
 
     /**
@@ -145,38 +158,53 @@ public class ShopController extends WindowController {
         tuningParts.sort(Comparator.comparingInt(TuningPart::getCost));
     }
 
-    private void setLabels(Car selected) {
+    private void setLabelsBuyCar(Item selected) {
         DecimalFormat df = new DecimalFormat("$##,###");
-        labelCarName.setText("Name: " + selected.name);
-        labelSpeed.setText("Top Speed: " + selected.getSpeed() + "km/h");
-        labelHandling.setText("Handling: " + selected.getHandling() + "/10");
-        labelRange.setText("Max Range: " + selected.getMaxRange() + "km");
+        itemSelectedCarController.itemProperty().set(selected);
         labelCarCost.setText("Cost: " + df.format(selected.getCost()));
     }
 
-    private void setLabels(TuningPart selected) {
+    private void setLabelsBuyPart(Item selected) {
         DecimalFormat df = new DecimalFormat("$##,###");
-        CarStats imp = selected.improvements();
-        labelPartName.setText("Name: " + selected.name());
-        labelDescription.setText("Description: " + selected.description());
-        labelAddSpeed.setText("Speed: " + imp.getSpeed());
-        labelAddHandling.setText("Handling: " + imp.getHandling());
-        labelAddReliability.setText("Reliability: " + imp.getReliability());
-        labelAddRange.setText("Range: " + imp.getMaxRange());
+        itemSelectedTuningPartController.itemProperty().set(selected);
         labelPartCost.setText("Cost: " + df.format(selected.getCost()));
+    }
+
+    private void setLabelsSell(Item selected) {
+        DecimalFormat df = new DecimalFormat("$##,###");
+        itemSelectedController.itemProperty().set(selected);
+        labelSellPrice.setText("Sell price: " + (selected == null ? "N/A" : df.format(selected.getSellPrice())));
     }
 
     @FXML
     public void purchaseCar() {
-        Car selected = listViewCarsOwned.getSelectionModel().getSelectedItem();
+        Car selected = listViewCars.getSelectionModel().getSelectedItem();
         if (getPlayer().purchaseItem(selected)) {
             buttonBuyCar.setDisable(true);
+            listViewItems.getSelectionModel().select(0);
         }
     }
 
     @FXML
     public void purchasePart() {
-        TuningPart selected = listViewPartsOwned.getSelectionModel().getSelectedItem();
+        TuningPart selected = listViewParts.getSelectionModel().getSelectedItem();
         getPlayer().purchaseItem(selected);
+    }
+
+    @FXML
+    public void sellItem() {
+        Item selected = listViewItems.getSelectionModel().getSelectedItem();
+        if (selected instanceof Car && !((Car) selected).getTuningParts().isEmpty()) {
+            Alert alert = new Alert(Alert.AlertType.WARNING,
+                    "You are about to sell an upgraded car. If you want to keep the tuning parts, you "
+                    + "must first remove them from the car. Sell anyway?",
+                    ButtonType.OK, ButtonType.CANCEL);
+            if (alert.showAndWait().filter(response -> response == ButtonType.CANCEL).isPresent())
+                return;
+        }
+        getPlayer().sellItem(selected);
+        Car car = listViewCars.getSelectionModel().getSelectedItem();
+        if (car == selected)
+            buttonBuyCar.setDisable(false);
     }
 }

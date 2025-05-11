@@ -2,6 +2,8 @@ package seng201.team032.models;
 
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 
 import java.util.ArrayList;
 import java.util.regex.Matcher;
@@ -18,6 +20,7 @@ public class Player {
     private final IntegerProperty money;
     private final ArrayList<Car> cars;
     private final ArrayList<TuningPart> tuningParts;
+    private final ObservableList<Item> items;
     private Car activeCar;
     private String name;
     private int seasonLength;
@@ -33,6 +36,7 @@ public class Player {
         this.money = new SimpleIntegerProperty(10000);
         this.cars = new ArrayList<>();
         this.tuningParts = new ArrayList<>();
+        this.items = FXCollections.observableArrayList();
     }
 
     /**
@@ -51,11 +55,27 @@ public class Player {
         if (item instanceof Car) {
             cars.add((Car)item);
             activeCar = (Car)item;
-        }  else {
-            tuningParts.add((TuningPart) item);
+        } else {
+            tuningParts.add((TuningPart)item);
         }
+        items.add(item);
         money.set(money.get() - item.getCost());
         return true;
+    }
+
+    public void sellItem(Item item) {
+        if (item instanceof Car) {
+            if (!cars.remove((Car)item))
+                throw new IllegalArgumentException("Must own item to sell it");
+            if (activeCar == item) {
+                activeCar = cars.isEmpty() ? null : cars.getLast();
+            }
+        } else {
+            if (!tuningParts.remove((TuningPart)item))
+                throw new IllegalArgumentException("Must own item to sell it");
+        }
+        items.remove(item);
+        money.set(money.get() + item.getSellPrice());
     }
 
     /**
@@ -132,6 +152,15 @@ public class Player {
      */
     public ArrayList<TuningPart> getTuningParts() {
         return tuningParts;
+    }
+
+    /**
+     * Gets the player's currently owned cars and tuning parts
+     *
+     * @return items
+     */
+    public ObservableList<Item> getItems() {
+        return items;
     }
 
     /**

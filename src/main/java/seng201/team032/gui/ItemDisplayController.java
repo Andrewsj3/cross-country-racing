@@ -52,6 +52,9 @@ public class ItemDisplayController {
         } else if (item.get() instanceof TuningPart) {
             labelName.setText(((TuningPart) item.get()).name());
             labelDescription.setText(((TuningPart) item.get()).description());
+        } else {
+            labelName.setText("");
+            labelDescription.setText("");
         }
         displayStat(labelSpeed, "%.0f km/h", Car::getSpeed, CarStats::getSpeed);
         displayStat(labelHandling, "%.1f/10", Car::getHandling, CarStats::getHandling);
