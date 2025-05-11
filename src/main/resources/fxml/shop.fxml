@@ -40,7 +40,7 @@
                      <Insets left="10.0" top="10.0" />
                   </VBox.margin>
              </Label>
-             <fx:include fx:id="itemSelectedCar" source="itemdisplay.fxml" />
+             <fx:include fx:id="itemSelectedCar" source="item_display.fxml" />
              <Button fx:id="buttonBuyCar" mnemonicParsing="false" onAction="#purchaseCar" text="Buy">
                 <VBox.margin>
                    <Insets left="10.0" />
@@ -104,7 +104,7 @@
                      <Insets left="10.0" top="10.0" />
                   </VBox.margin>
               </Label>
-              <fx:include fx:id="itemSelectedTuningPart" source="itemdisplay.fxml" />
+              <fx:include fx:id="itemSelectedTuningPart" source="item_display.fxml" />
               <Button fx:id="buttonBuyPart" mnemonicParsing="false" onAction="#purchasePart" text="Buy">
                  <VBox.margin>
                     <Insets left="10.0" />
@@ -173,7 +173,7 @@
                     <Insets left="10.0" top="10.0" />
                  </VBox.margin>
               </Label>
-              <fx:include fx:id="itemSelected" source="itemdisplay.fxml" />
+              <fx:include fx:id="itemSelected" source="item_display.fxml" />
               <Button fx:id="buttonSell" mnemonicParsing="false" onAction="#sellItem" text="Sell">
                  <VBox.margin>
                     <Insets left="10.0" />
