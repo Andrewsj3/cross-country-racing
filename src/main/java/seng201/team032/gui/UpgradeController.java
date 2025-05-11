@@ -80,10 +80,12 @@ public class UpgradeController extends WindowController {
         for (TuningPart tp : oldParts) {
             car.removeTuningPart(tp);
             player.getTuningParts().add(tp);
+            player.getItems().add(tp);
         }
         for (TuningPart tp : listViewInstalled.getItems()) {
             car.addTuningPart(tp);
             player.getTuningParts().remove(tp);
+            player.getItems().remove(tp);
         }
         getGameApplication().goToGarage();
     }
