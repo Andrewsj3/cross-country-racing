@@ -4,6 +4,7 @@ import java.io.*;
 import java.util.HashSet;
 import java.util.NoSuchElementException;
 import java.util.Objects;
+import java.util.function.BiFunction;
 
 /**
  * Describes a car, with <code>carStats</code> being the initial stats and <code>maxCarStats</code> being the
@@ -11,7 +12,7 @@ import java.util.Objects;
  *
  * @author jan169
  */
-public class Car implements Item, Serializable {
+public class Car implements Item, Serializable, Cloneable {
     public static final String DUPLICATE_TUNING_PART_MSG = "You can't apply the same part twice";
     public static final String MISSING_TUNING_PART_MSG = "Tuning part not found";
     public static final String IMMUTABLE_CAR_STATS_MSG = "Both base stats and max stats must be immutable";
@@ -88,6 +89,7 @@ public class Car implements Item, Serializable {
 
     /**
      * Moves the car, taking into account the curviness of the route and the car's handling.
+     *
      * @param raceRoute The selected route
      */
     public void move(Route raceRoute) {
@@ -105,6 +107,31 @@ public class Car implements Item, Serializable {
         // proportional to the square root of the route's curviness. This is to make earlier routes more difficult
         // when a car has low handling
         travel(avgDistance - (avgDistance * slowdownFactor));
+    }
+
+    /**
+     * Similar to {@link #move} but alters the distance travelled by a random percentage between -3% and 6%. This is
+     * used to spread out the other cars to make the race feel more realistic
+     * @param raceRoute The selected route
+     * @param randFunc The function that returns the random percentage
+     */
+    public void move(Route raceRoute, BiFunction<Double, Double, Double> randFunc) {
+        // to recap, handling works (somewhat) like this:
+        // 0 - physically incapable of turning
+        // 10 - can turn on a dime, i.e. can take any corner at full speed
+        // Curviness works like this:
+        // 0.0 - route is effectively a straight line
+        // 1.0 - route is a tight circle
+        double avgDistance = getDistancePerMinute();
+        double routeCurviness = raceRoute.getCurviness();
+        double handling = getHandling();
+        double slowdownFactor = Math.sqrt(routeCurviness) * (1 - handling / 10);
+        double distanceToTravel = avgDistance - (avgDistance * slowdownFactor);
+        // This formula results in no slowdown when handling is at max. When handling is 0, the slowdown factor is
+        // proportional to the square root of the route's curviness. This is to make earlier routes more difficult
+        // when a car has low handling
+        double randomPercentage = randFunc.apply(-10d, 10d) / 100;
+        travel(distanceToTravel + (randomPercentage * distanceToTravel));
     }
 
     /**
@@ -273,5 +300,10 @@ public class Car implements Item, Serializable {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    @Override
+    public Object clone() throws CloneNotSupportedException {
+        return super.clone();
     }
 }

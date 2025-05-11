@@ -11,6 +11,7 @@ import seng201.team032.models.Race;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.Random;
 import java.util.function.Consumer;
 
 /**
@@ -20,6 +21,7 @@ import java.util.function.Consumer;
  */
 public class GameApplication extends Application {
     private final Player player = new Player();
+    private final Random rand = new Random();
     private Stage stage;
 
     /**
@@ -146,5 +148,13 @@ public class GameApplication extends Application {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public int randInt(int low, int high) {
+        return rand.nextInt((high - low) + 1) + low;
+    }
+
+    public double randDouble(double low, double high) {
+        return rand.nextDouble((high - low) + 1) + low;
     }
 }
