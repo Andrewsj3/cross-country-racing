@@ -2,6 +2,7 @@ package seng201.team032.gui;
 
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 import javafx.util.Callback;
@@ -25,6 +26,10 @@ public class GarageController extends WindowController {
     private ItemDisplayController itemSelectedCarController;
     @FXML
     private ItemDisplayController itemSelectedTuningPartController;
+    @FXML
+    private Button buttonActive;
+    @FXML
+    private Button buttonUpgrade;
 
     /**
      * {@inheritDoc}
@@ -55,6 +60,9 @@ public class GarageController extends WindowController {
         });
         if (!getPlayer().getCars().isEmpty()) {
             listViewCars.getSelectionModel().select(0);
+        } else {
+            buttonActive.setDisable(true);
+            buttonUpgrade.setDisable(true);
         }
         if (!getPlayer().getTuningParts().isEmpty()) {
             listViewTuningParts.getSelectionModel().select(0);

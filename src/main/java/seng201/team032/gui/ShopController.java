@@ -50,6 +50,8 @@ public class ShopController extends WindowController {
     @FXML
     private Button buttonBuyPart;
     @FXML
+    private Button buttonSell;
+    @FXML
     private Label labelError;
     @FXML
     private ListView<Car> listViewCars;
@@ -100,6 +102,7 @@ public class ShopController extends WindowController {
         listViewItems.getSelectionModel()
                 .selectedItemProperty()
                 .addListener((observableValue, oldItem, newItem) -> setLabelsSell(newItem));
+        buttonSell.disableProperty().bind(listViewItems.getSelectionModel().selectedItemProperty().isNull());
     }
 
     /**

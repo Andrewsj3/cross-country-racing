@@ -42,11 +42,11 @@
                            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                         </GridPane.margin>
                      </ListView>
-                     <Button mnemonicParsing="false" onAction="#makeActive" text="Active" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                     <Button fx:id="buttonActive" mnemonicParsing="false" onAction="#makeActive" text="Active" GridPane.columnIndex="1" GridPane.rowIndex="1">
                         <GridPane.margin>
                            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                         </GridPane.margin></Button>
-                     <Button mnemonicParsing="false" onAction="#upgrade" text="Upgrade" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                     <Button fx:id="buttonUpgrade" mnemonicParsing="false" onAction="#upgrade" text="Upgrade" GridPane.columnIndex="2" GridPane.rowIndex="1">
                         <GridPane.margin>
                            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                         </GridPane.margin></Button>
