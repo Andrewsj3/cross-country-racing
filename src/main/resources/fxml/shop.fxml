@@ -13,202 +13,140 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<TabPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/24" xmlns:fx="http://javafx.com/fxml/1" fx:controller="seng201.team032.gui.ShopController">
+<TabPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="seng201.team032.gui.ShopController">
   <tabs>
     <Tab fx:id="tabCars" text="Cars">
+       <GridPane>
+          <rowConstraints>
+             <RowConstraints percentHeight="50.0" />
+             <RowConstraints percentHeight="50.0" />
+             <RowConstraints />
+             <RowConstraints />
+          </rowConstraints>
+          <columnConstraints>
+             <ColumnConstraints percentWidth="50.0" />
+             <ColumnConstraints percentWidth="50.0" />
+             <ColumnConstraints />
+          </columnConstraints>
+          <VBox prefHeight="200.0" prefWidth="100.0" spacing="5.0" GridPane.columnIndex="1" GridPane.rowSpan="2">
+             <GridPane.margin>
+                <Insets />
+             </GridPane.margin>
+             <Label fx:id="labelMoney" text="Money: ">
+                <font>
+                   <Font size="16.0" />
+                </font>
+                  <VBox.margin>
+                     <Insets left="10.0" top="10.0" />
+                  </VBox.margin>
+             </Label>
+             <fx:include fx:id="itemSelectedCar" source="itemdisplay.fxml" />
+             <Button fx:id="buttonBuyCar" mnemonicParsing="false" onAction="#purchaseCar" text="Buy">
+                <VBox.margin>
+                   <Insets left="10.0" />
+                </VBox.margin>
+             </Button>
+             <Label fx:id="labelCarCost" text="Cost: N/A">
+                <VBox.margin>
+                   <Insets left="10.0" />
+                </VBox.margin>
+             </Label>
+          </VBox>
+          <ListView fx:id="listViewCarsOwned" prefHeight="200.0" prefWidth="200.0" GridPane.rowSpan="2">
+             <GridPane.margin>
+                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+             </GridPane.margin>
+          </ListView>
+          <HBox alignment="CENTER" spacing="10.0" GridPane.columnIndex="1" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="1">
+             <children>
+                <Button mnemonicParsing="false" onAction="#goToGarage" text="To Garage">
+                   <font>
+                      <Font size="19.0" />
+                   </font>
+                </Button>
+                <Button mnemonicParsing="false" onAction="#goToMain" text="To Main Screen">
+                   <font>
+                      <Font size="19.0" />
+                   </font>
+                </Button>
+             </children>
+             <GridPane.margin>
+                <Insets top="100.0" />
+             </GridPane.margin>
+             <opaqueInsets>
+                <Insets />
+             </opaqueInsets>
+          </HBox>
+       </GridPane>
+    </Tab>
+     <Tab fx:id="tabParts" text="Tuning Parts">
         <GridPane>
-            <rowConstraints>
-               <RowConstraints percentHeight="50.0" />
-               <RowConstraints percentHeight="50.0" />
-               <RowConstraints />
-               <RowConstraints />
-            </rowConstraints>
-            <columnConstraints>
-               <ColumnConstraints percentWidth="50.0" />
-               <ColumnConstraints percentWidth="50.0" />
-               <ColumnConstraints />
-            </columnConstraints>
-            <children>
-               <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="5.0" GridPane.columnIndex="1" GridPane.rowSpan="2">
-                  <children>
-                     <Label fx:id="labelCarName" text="Name: N/A" />
-                     <Label fx:id="labelSpeed" layoutX="140.0" layoutY="14.0" text="Top Speed: N/A" />
-                     <Label fx:id="labelHandling" layoutX="126.0" layoutY="32.0" text="Handling: N/A" />
-                     <Label fx:id="labelRange" layoutX="130.0" layoutY="50.0" text="Max Range: N/A" />
-                     <Button fx:id="buttonBuyCar" mnemonicParsing="false" onAction="#purchaseCar" text="Buy">
-                        <VBox.margin>
-                           <Insets />
-                        </VBox.margin></Button>
-                     <Label fx:id="labelCarCost" text="Cost: N/A" />
-                  </children>
-                  <GridPane.margin>
-                     <Insets />
-                  </GridPane.margin>
-                  <padding>
-                     <Insets bottom="30.0" />
-                  </padding>
-               </VBox>
-               <ListView fx:id="listViewCarsOwned" prefHeight="200.0" prefWidth="200.0" GridPane.rowSpan="2">
-                  <GridPane.margin>
-                     <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
-                  </GridPane.margin>
-               </ListView>
-               <HBox alignment="CENTER" spacing="10.0" GridPane.columnIndex="1" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="1">
-                  <children>
-                      <Button mnemonicParsing="false" onAction="#goToGarage" text="To Garage">
-                          <font>
-                              <Font size="19.0" />
-                          </font>
-                     </Button>
-                     <Button mnemonicParsing="false" onAction="#goToMain" text="To Main Screen">
-                        <font>
-                           <Font size="19.0" />
-                        </font>
-                     </Button>
-                  </children>
-                  <GridPane.margin>
-                     <Insets top="100.0" />
-                  </GridPane.margin>
-                  <opaqueInsets>
-                     <Insets />
-                  </opaqueInsets>
-               </HBox>
-               <Label fx:id="labelMoney" text="Money: " GridPane.columnIndex="1" GridPane.valignment="TOP">
-                  <GridPane.margin>
-                     <Insets left="10.0" top="20.0" />
-                  </GridPane.margin>
-                  <font>
-                     <Font size="16.0" />
-                  </font>
-               </Label>
-            </children>
+           <rowConstraints>
+              <RowConstraints percentHeight="50.0" />
+              <RowConstraints percentHeight="50.0" />
+              <RowConstraints />
+              <RowConstraints />
+           </rowConstraints>
+           <columnConstraints>
+              <ColumnConstraints percentWidth="50.0" />
+              <ColumnConstraints percentWidth="50.0" />
+              <ColumnConstraints />
+           </columnConstraints>
+           <VBox prefHeight="200.0" prefWidth="100.0" spacing="5.0" GridPane.columnIndex="1" GridPane.rowSpan="2">
+              <GridPane.margin>
+                 <Insets />
+              </GridPane.margin>
+              <Label fx:id="labelMoney1" text="Money: ">
+                 <font>
+                    <Font size="16.0" />
+                 </font>
+                  <VBox.margin>
+                     <Insets left="10.0" top="10.0" />
+                  </VBox.margin>
+              </Label>
+              <fx:include fx:id="itemSelectedTuningPart" source="itemdisplay.fxml" />
+              <Button fx:id="buttonBuyPart" mnemonicParsing="false" onAction="#purchasePart" text="Buy">
+                 <VBox.margin>
+                    <Insets left="10.0" />
+                 </VBox.margin>
+              </Button>
+              <Label fx:id="labelPartCost" text="Cost: N/A">
+                 <VBox.margin>
+                    <Insets left="10.0" />
+                 </VBox.margin>
+              </Label>
+              <Label fx:id="labelError" layoutX="132.0" layoutY="259.0" textFill="RED">
+                 <VBox.margin>
+                    <Insets left="10.0" />
+                 </VBox.margin>
+              </Label>
+           </VBox>
+           <ListView fx:id="listViewPartsOwned" prefHeight="200.0" prefWidth="200.0" GridPane.rowSpan="2">
+              <GridPane.margin>
+                 <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+              </GridPane.margin>
+           </ListView>
+           <HBox alignment="CENTER" spacing="10.0" GridPane.columnIndex="1" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="1">
+              <children>
+                 <Button mnemonicParsing="false" onAction="#goToGarage" text="To Garage">
+                    <font>
+                       <Font size="19.0" />
+                    </font>
+                 </Button>
+                 <Button mnemonicParsing="false" onAction="#goToMain" text="To Main Screen">
+                    <font>
+                       <Font size="19.0" />
+                    </font>
+                 </Button>
+              </children>
+              <GridPane.margin>
+                 <Insets top="100.0" />
+              </GridPane.margin>
+              <opaqueInsets>
+                 <Insets />
+              </opaqueInsets>
+           </HBox>
         </GridPane>
-    </Tab>
-    <Tab fx:id="tabParts" text="Tuning Parts">
-         <content>
-            <GridPane>
-               <rowConstraints>
-                  <RowConstraints percentHeight="50.0" />
-                  <RowConstraints percentHeight="50.0" />
-                  <RowConstraints />
-                  <RowConstraints />
-               </rowConstraints>
-               <columnConstraints>
-                  <ColumnConstraints percentWidth="50.0" />
-                  <ColumnConstraints percentWidth="50.0" />
-                  <ColumnConstraints />
-               </columnConstraints>
-               <children>
-                  <ListView fx:id="listViewOwned1" prefHeight="200.0" prefWidth="200.0" GridPane.rowSpan="2">
-                     <GridPane.margin>
-                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
-                     </GridPane.margin>
-                  </ListView>
-                  <HBox alignment="CENTER" spacing="10.0" GridPane.columnIndex="1" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="1">
-                     <children>
-                        <Button mnemonicParsing="false" onAction="#goToGarage" text="To Garage">
-                           <font>
-                              <Font size="19.0" />
-                           </font>
-                        </Button>
-                        <Button mnemonicParsing="false" onAction="#goToMain" text="To Main Screen">
-                           <font>
-                              <Font size="19.0" />
-                           </font>
-                        </Button>
-                     </children>
-                     <GridPane.margin>
-                        <Insets top="100.0" />
-                     </GridPane.margin>
-                     <opaqueInsets>
-                        <Insets />
-                     </opaqueInsets>
-                  </HBox>
-                  <Label fx:id="labelMoney1" text="Money: " GridPane.columnIndex="1" GridPane.valignment="TOP">
-                     <GridPane.margin>
-                        <Insets left="20.0" top="20.0" />
-                     </GridPane.margin>
-                     <font>
-                        <Font size="16.0" />
-                     </font>
-                  </Label>
-               </children>
-            </GridPane>
-         </content>
-         <content>
-            <GridPane>
-               <rowConstraints>
-                  <RowConstraints percentHeight="50.0" />
-                  <RowConstraints percentHeight="50.0" />
-                  <RowConstraints />
-                  <RowConstraints />
-               </rowConstraints>
-               <columnConstraints>
-                  <ColumnConstraints percentWidth="50.0" />
-                  <ColumnConstraints percentWidth="50.0" />
-                  <ColumnConstraints />
-               </columnConstraints>
-               <children>
-                  <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="5.0" GridPane.columnIndex="1" GridPane.rowSpan="2">
-                     <children>
-                        <Label fx:id="labelPartName" text="Name: N/A" />
-                        <Label fx:id="labelAddSpeed" layoutX="140.0" layoutY="14.0" text="Speed: +" />
-                        <Label fx:id="labelAddHandling" layoutX="126.0" layoutY="32.0" text="Handling: +" />
-                        <Label fx:id="labelAddReliability" layoutX="125.0" layoutY="155.0" text="Reliability: +" />
-                        <Label fx:id="labelAddRange" layoutX="130.0" layoutY="50.0" text="Range: +" />
-                        <Button fx:id="buttonBuyPart" mnemonicParsing="false" onAction="#purchasePart" text="Buy">
-                           <VBox.margin>
-                              <Insets />
-                           </VBox.margin>
-                        </Button>
-                        <Label fx:id="labelError" layoutX="132.0" layoutY="259.0" textFill="RED" />
-                        <Label fx:id="labelPartCost" text="Cost: N/A" />
-                     </children>
-                     <GridPane.margin>
-                        <Insets />
-                     </GridPane.margin>
-                  </VBox>
-                  <ListView fx:id="listViewPartsOwned" prefHeight="200.0" prefWidth="200.0" GridPane.rowSpan="2">
-                     <GridPane.margin>
-                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
-                     </GridPane.margin>
-                  </ListView>
-                  <HBox alignment="CENTER" spacing="10.0" GridPane.columnIndex="1" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="1">
-                     <children>
-                        <Button mnemonicParsing="false" onAction="#goToGarage" text="To Garage">
-                           <font>
-                              <Font size="19.0" />
-                           </font>
-                        </Button>
-                        <Button mnemonicParsing="false" onAction="#goToMain" text="To Main Screen">
-                           <font>
-                              <Font size="19.0" />
-                           </font>
-                        </Button>
-                     </children>
-                     <GridPane.margin>
-                        <Insets top="100.0" />
-                     </GridPane.margin>
-                     <opaqueInsets>
-                        <Insets />
-                     </opaqueInsets>
-                  </HBox>
-                  <Label fx:id="labelMoney1" text="Money: " GridPane.columnIndex="1" GridPane.valignment="TOP">
-                     <GridPane.margin>
-                        <Insets left="10.0" top="20.0" />
-                     </GridPane.margin>
-                     <font>
-                        <Font size="16.0" />
-                     </font>
-                  </Label>
-                  <Label fx:id="labelDescription" text="Description:" wrapText="true" GridPane.columnIndex="1">
-                     <GridPane.margin>
-                        <Insets bottom="60.0" left="10.0" />
-                     </GridPane.margin>
-                  </Label>
-               </children>
-            </GridPane>
-         </content>
-    </Tab>
+     </Tab>
   </tabs>
 </TabPane>

@@ -34,23 +34,9 @@ public class ShopController extends WindowController {
     @FXML
     private Label labelMoney1;
     @FXML
-    private Label labelCarName;
+    private ItemDisplayController itemSelectedCarController;
     @FXML
-    private Label labelPartName;
-    @FXML
-    private Label labelSpeed;
-    @FXML
-    private Label labelAddSpeed;
-    @FXML
-    private Label labelHandling;
-    @FXML
-    private Label labelAddHandling;
-    @FXML
-    private Label labelRange;
-    @FXML
-    private Label labelAddRange;
-    @FXML
-    private Label labelAddReliability;
+    private ItemDisplayController itemSelectedTuningPartController;
     @FXML
     private Label labelCarCost;
     @FXML
@@ -59,8 +45,6 @@ public class ShopController extends WindowController {
     private Button buttonBuyCar;
     @FXML
     private Button buttonBuyPart;
-    @FXML
-    private Label labelDescription;
     @FXML
     private Label labelError;
     @FXML
@@ -147,22 +131,14 @@ public class ShopController extends WindowController {
 
     private void setLabels(Car selected) {
         DecimalFormat df = new DecimalFormat("$##,###");
-        labelCarName.setText("Name: " + selected.name);
-        labelSpeed.setText("Top Speed: " + selected.getSpeed() + "km/h");
-        labelHandling.setText("Handling: " + selected.getHandling() + "/10");
-        labelRange.setText("Max Range: " + selected.getMaxRange() + "km");
+        itemSelectedCarController.itemProperty().set(selected);
         labelCarCost.setText("Cost: " + df.format(selected.getCost()));
     }
 
     private void setLabels(TuningPart selected) {
         DecimalFormat df = new DecimalFormat("$##,###");
         CarStats imp = selected.improvements();
-        labelPartName.setText("Name: " + selected.name());
-        labelDescription.setText("Description: " + selected.description());
-        labelAddSpeed.setText("Speed: " + imp.getSpeed());
-        labelAddHandling.setText("Handling: " + imp.getHandling());
-        labelAddReliability.setText("Reliability: " + imp.getReliability());
-        labelAddRange.setText("Range: " + imp.getMaxRange());
+        itemSelectedTuningPartController.itemProperty().set(selected);
         labelPartCost.setText("Cost: " + df.format(selected.getCost()));
     }
 
