@@ -194,6 +194,14 @@ public class ShopController extends WindowController {
     @FXML
     public void sellItem() {
         Item selected = listViewItems.getSelectionModel().getSelectedItem();
+        if (selected instanceof Car && !((Car) selected).getTuningParts().isEmpty()) {
+            Alert alert = new Alert(Alert.AlertType.WARNING,
+                    "You are about to sell an upgraded car. If you want to keep the tuning parts, you "
+                    + "must first remove them from the car. Sell anyway?",
+                    ButtonType.OK, ButtonType.CANCEL);
+            if (alert.showAndWait().filter(response -> response == ButtonType.CANCEL).isPresent())
+                return;
+        }
         getPlayer().sellItem(selected);
         Car car = listViewCars.getSelectionModel().getSelectedItem();
         if (car == selected)
