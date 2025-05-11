@@ -8,14 +8,12 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.Tab;
-import seng201.team032.models.Car;
-import seng201.team032.models.CarStats;
-import seng201.team032.models.Player;
-import seng201.team032.models.TuningPart;
+import seng201.team032.models.*;
 
 import java.io.File;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 
 import static seng201.team032.MakeCars.CARS_PATH;
@@ -34,13 +32,19 @@ public class ShopController extends WindowController {
     @FXML
     private Label labelMoney1;
     @FXML
+    private Label labelMoney2;
+    @FXML
     private ItemDisplayController itemSelectedCarController;
     @FXML
     private ItemDisplayController itemSelectedTuningPartController;
     @FXML
+    private ItemDisplayController itemSelectedController;
+    @FXML
     private Label labelCarCost;
     @FXML
     private Label labelPartCost;
+    @FXML
+    private Label labelSellPrice;
     @FXML
     private Button buttonBuyCar;
     @FXML
@@ -51,6 +55,8 @@ public class ShopController extends WindowController {
     private ListView<Car> listViewCarsOwned;
     @FXML
     private ListView<TuningPart> listViewPartsOwned;
+    @FXML
+    private ListView<Item> listViewItemsOwned;
     @FXML
     private Tab tabParts;
     private ObservableList<Car> carsOwned;
@@ -74,10 +80,11 @@ public class ShopController extends WindowController {
             }
         });
         Player player = getPlayer();
-        labelMoney.textProperty().bind(Bindings.concat("Money: $", player.moneyProperty().asString("%,d")));
+        for (Label label : Arrays.asList(labelMoney, labelMoney1, labelMoney2)) {
+            label.textProperty().bind(Bindings.concat("Money: $", player.moneyProperty().asString("%,d")));
+        }
         populateCars();
         populateTuningParts();
-        labelMoney1.textProperty().bind(Bindings.concat("Money: $", player.moneyProperty().asString("%,d")));
         carsOwned = FXCollections.observableArrayList(cars);
         listViewCarsOwned.setItems(carsOwned);
         listViewCarsOwned.getSelectionModel().selectedItemProperty().addListener(((observableValue, oldCar, newCar) -> {
@@ -91,6 +98,16 @@ public class ShopController extends WindowController {
                 .selectedItemProperty()
                 .addListener((observableValue, oldTp, newTp) -> setLabels(newTp));
         listViewPartsOwned.getSelectionModel().select(0);
+        listViewItemsOwned.setItems(player.getItems());
+        if (!player.getItems().isEmpty())
+            listViewItemsOwned.getSelectionModel().select(0);
+        listViewItemsOwned.getSelectionModel()
+                .selectedItemProperty()
+                .addListener((observableValue, oldItem, newItem) -> {
+                    DecimalFormat df = new DecimalFormat("$##,###");
+                    itemSelectedController.itemProperty().set(newItem);
+                    labelSellPrice.setText("Sell price: " + (newItem == null ? "N/A" : df.format(newItem.getSellPrice())));
+                });
     }
 
     /**
@@ -147,6 +164,7 @@ public class ShopController extends WindowController {
         Car selected = listViewCarsOwned.getSelectionModel().getSelectedItem();
         if (getPlayer().purchaseItem(selected)) {
             buttonBuyCar.setDisable(true);
+            listViewItemsOwned.getSelectionModel().select(0);
         }
     }
 
@@ -154,5 +172,14 @@ public class ShopController extends WindowController {
     public void purchasePart() {
         TuningPart selected = listViewPartsOwned.getSelectionModel().getSelectedItem();
         getPlayer().purchaseItem(selected);
+    }
+
+    @FXML
+    public void sellItem() {
+        Item selected = listViewItemsOwned.getSelectionModel().getSelectedItem();
+        getPlayer().sellItem(selected);
+        Car car = listViewCarsOwned.getSelectionModel().getSelectedItem();
+        if (car == selected)
+            buttonBuyCar.setDisable(false);
     }
 }
