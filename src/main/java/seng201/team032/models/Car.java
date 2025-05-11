@@ -90,15 +90,19 @@ public class Car implements Item, Serializable, Cloneable {
     /**
      * Moves the car, taking into account the curviness of the route and the car's handling.
      *
-     * @param raceRoute The selected route
+     * @param raceRoute   The selected route
+     * @param pitDuration How many in-game minutes the car should pit for
      */
-    public void move(Route raceRoute) {
+    public void move(Route raceRoute, int pitDuration) {
         // to recap, handling works (somewhat) like this:
         // 0 - physically incapable of turning
         // 10 - can turn on a dime, i.e. can take any corner at full speed
         // Curviness works like this:
         // 0.0 - route is effectively a straight line
         // 1.0 - route is a tight circle
+        if (pitDuration > 0) {
+            return;
+        }
         double avgDistance = getDistancePerMinute();
         double routeCurviness = raceRoute.getCurviness();
         double handling = getHandling();

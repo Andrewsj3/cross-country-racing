@@ -3,12 +3,13 @@ package seng201.team032.gui;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import seng201.team032.models.Car;
+import seng201.team032.models.Player;
 import seng201.team032.models.Race;
+import seng201.team032.models.Route;
 
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.Random;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
@@ -22,12 +23,13 @@ import static seng201.team032.MakeCars.CARS_PATH;
 public class RaceController extends WindowController {
     private final ArrayList<Car> opponents = new ArrayList<>();
     private final ArrayList<Car> opponentChoices = new ArrayList<>();
-    Random rand = new Random();
     ScheduledFuture<?> handle;
     ScheduledExecutorService scheduler;
     @FXML
     private Button buttonStop;
     private Race selectedRace;
+    private boolean shouldPit = false;
+    private int pitDuration = 0;
 
     public void init(Race race) {
         getGameApplication().getStage().setOnCloseRequest(windowEvent -> stopRace());
@@ -93,13 +95,50 @@ public class RaceController extends WindowController {
     }
 
     private void mainLoop() {
+        ArrayList<Car> carsToRemove = new ArrayList<>();
         Car playerCar = getPlayer().getActiveCar();
+        Route selected = selectedRace.getSelectedRoute();
         for (Car c : opponents) {
             System.out.printf("%s: %.0fm\n", c.name, c.getTotalDistanceTravelled());
             c.move(selectedRace.getSelectedRoute(), getGameApplication()::randDouble);
+            if (c.getTotalDistanceTravelled() >= selected.getDistance() * 1000) {
+                System.out.println("A car has finished the race");
+                carsToRemove.add(c);
+            }
+        }
+        for (Car c : carsToRemove) {
+            opponents.remove(c);
         }
         System.out.printf("%s (You): %.0fm\n", playerCar.name, playerCar.getTotalDistanceTravelled());
-        playerCar.move(selectedRace.getSelectedRoute());
+        double closestFuelStop = getClosestFuelStop(playerCar.getTotalDistanceTravelled()) * 1000;
+        playerCar.move(selectedRace.getSelectedRoute(), pitDuration--);
+        if (playerCar.getTotalDistanceTravelled() > closestFuelStop) {  // check if player crossed over a fuel stop
+            if (shouldPit) {
+                pitDuration = 3;  // dummy value, will replace with some formula later
+                System.out.println("You decided to pit");
+            } else {
+                System.out.println("You decided not to pit");
+            }
+        }
+        if (playerCar.getTotalDistanceTravelled() >= selected.getDistance() * 1000) {
+            System.out.println("You did it!");
+            stopRace();
+        }
+    }
+
+    private double getClosestFuelStop(double distanceTravelled) {
+        double distanceTravelledKm = distanceTravelled / 1000;
+        double closestStop = Double.MAX_VALUE;
+        for (double stop : selectedRace.getSelectedRoute().getFuelStops()) {
+            if (stop < distanceTravelledKm) {
+                continue;
+            }
+            double distance = stop - distanceTravelledKm;
+            if (distance < closestStop) {
+                closestStop = stop;
+            }
+        }
+        return closestStop;
     }
 
     private void countdown() {
@@ -118,7 +157,11 @@ public class RaceController extends WindowController {
 
     public void stopRace() {
         handle.cancel(true);
-        scheduler.close();
+        scheduler.shutdown();
         getGameApplication().goToMain();
+    }
+
+    public void toggleShouldPit() {
+        shouldPit = !shouldPit;
     }
 }
