@@ -169,6 +169,13 @@ public class Car implements Item, Serializable {
         return cost;
     }
 
+    public int getSellPrice() {
+        int price = Item.super.getSellPrice();
+        for (TuningPart tp : tuningParts)
+            price += tp.getSellPrice();
+        return price;
+    }
+
     /**
      * Applies each improvement from the tuning part to the current car's stats.
      *
