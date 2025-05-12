@@ -48,36 +48,6 @@ public class Player {
         return name;
     }
 
-    public boolean purchaseItem(Item item) {
-        if (item.getCost() > money.get()) {
-            return false;
-        }
-        if (item instanceof Car) {
-            cars.add((Car)item);
-            activeCar = (Car)item;
-        } else {
-            tuningParts.add((TuningPart)item);
-        }
-        items.add(item);
-        money.set(money.get() - item.getCost());
-        return true;
-    }
-
-    public void sellItem(Item item) {
-        if (item instanceof Car) {
-            if (!cars.remove((Car)item))
-                throw new IllegalArgumentException("Must own item to sell it");
-            if (activeCar == item) {
-                activeCar = cars.isEmpty() ? null : cars.getLast();
-            }
-        } else {
-            if (!tuningParts.remove((TuningPart)item))
-                throw new IllegalArgumentException("Must own item to sell it");
-        }
-        items.remove(item);
-        money.set(money.get() + item.getSellPrice());
-    }
-
     /**
      * Sets the player's name after validating it
      *
@@ -125,6 +95,15 @@ public class Player {
      */
     public int getMoney() {
         return money.get();
+    }
+
+    /**
+     * Sets the player's current balance
+     *
+     * @param val the new balance
+     */
+    public void setMoney(int val) {
+        money.set(val);
     }
 
     /**

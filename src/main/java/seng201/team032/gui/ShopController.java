@@ -7,15 +7,10 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.util.Callback;
 import seng201.team032.models.*;
+import seng201.team032.services.ShopService;
 
-import java.io.File;
 import java.text.DecimalFormat;
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Comparator;
-
-import static seng201.team032.MakeCars.CARS_PATH;
-import static seng201.team032.MakeParts.PARTS_PATH;
 
 /**
  * Controller for the shop window (shop.fxml).
@@ -23,8 +18,6 @@ import static seng201.team032.MakeParts.PARTS_PATH;
  * @author jkr81
  */
 public class ShopController extends WindowController {
-    private final ObservableList<Car> cars = FXCollections.observableArrayList();
-    private final ObservableList<TuningPart> tuningParts = FXCollections.observableArrayList();
     @FXML
     private Label labelMoney;
     @FXML
@@ -59,6 +52,7 @@ public class ShopController extends WindowController {
     private ListView<Item> listViewItems;
     @FXML
     private Tab tabParts;
+    private ShopService shop;
 
     /**
      * {@inheritDoc}
@@ -78,11 +72,14 @@ public class ShopController extends WindowController {
             }
         });
         Player player = getPlayer();
+        shop = new ShopService(player);
         for (Label label : Arrays.asList(labelMoney, labelMoney1, labelMoney2)) {
             label.textProperty().bind(Bindings.concat("Money: $", player.moneyProperty().asString("%,d")));
         }
-        populateCars();
-        populateTuningParts();
+        ObservableList<Car> cars = FXCollections.observableArrayList();
+        ObservableList<TuningPart> tuningParts = FXCollections.observableArrayList();
+        shop.populateCars(cars);
+        shop.populateTuningParts(tuningParts);
         listViewCars.setItems(cars);
         listViewCars.getSelectionModel().selectedItemProperty().addListener(((observableValue, oldCar, newCar) -> {
             setLabelsBuyCar(newCar);
@@ -138,26 +135,6 @@ public class ShopController extends WindowController {
         this.getGameApplication().goToMain();
     }
 
-    private void populateCars() {
-        File dir = new File(CARS_PATH);
-        for (File child : dir.listFiles()) {
-            String filename = child.getName();
-            Car c = Car.readFromDisk(CARS_PATH + filename);
-            cars.add(c);
-        }
-        cars.sort(Comparator.comparingInt(Car::getCost));
-    }
-
-    private void populateTuningParts() {
-        File dir = new File(PARTS_PATH);
-        for (File child : dir.listFiles()) {
-            String filename = child.getName();
-            TuningPart tp = TuningPart.readFromDisk(PARTS_PATH + filename);
-            tuningParts.add(tp);
-        }
-        tuningParts.sort(Comparator.comparingInt(TuningPart::getCost));
-    }
-
     private void setLabelsBuyCar(Item selected) {
         DecimalFormat df = new DecimalFormat("$##,###");
         itemSelectedCarController.itemProperty().set(selected);
@@ -179,7 +156,7 @@ public class ShopController extends WindowController {
     @FXML
     public void purchaseCar() {
         Car selected = listViewCars.getSelectionModel().getSelectedItem();
-        if (getPlayer().purchaseItem(selected)) {
+        if (shop.purchaseItem(selected)) {
             buttonBuyCar.setDisable(true);
             listViewItems.getSelectionModel().select(0);
         }
@@ -188,7 +165,7 @@ public class ShopController extends WindowController {
     @FXML
     public void purchasePart() {
         TuningPart selected = listViewParts.getSelectionModel().getSelectedItem();
-        getPlayer().purchaseItem(selected);
+        shop.purchaseItem(selected);
     }
 
     @FXML
@@ -202,7 +179,7 @@ public class ShopController extends WindowController {
             if (alert.showAndWait().filter(response -> response == ButtonType.CANCEL).isPresent())
                 return;
         }
-        getPlayer().sellItem(selected);
+        shop.sellItem(selected);
         Car car = listViewCars.getSelectionModel().getSelectedItem();
         if (car == selected)
             buttonBuyCar.setDisable(false);
