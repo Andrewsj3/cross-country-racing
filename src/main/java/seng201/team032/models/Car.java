@@ -27,6 +27,7 @@ public class Car implements Item, Serializable, Cloneable {
     private final CarStats maxCarStats;
     private final HashSet<TuningPart> tuningParts;
     private transient double distanceTravelledMetres = 0;
+    private transient double rangeRemaining = 0;
 
     /**
      * @param name        The name of the car
@@ -107,10 +108,12 @@ public class Car implements Item, Serializable, Cloneable {
         double routeCurviness = raceRoute.getCurviness();
         double handling = getHandling();
         double slowdownFactor = Math.sqrt(routeCurviness) * (1 - handling / 10);
+        double distanceToTravel = avgDistance - (avgDistance * slowdownFactor);
         // This formula results in no slowdown when handling is at max. When handling is 0, the slowdown factor is
         // proportional to the square root of the route's curviness. This is to make earlier routes more difficult
         // when a car has low handling
-        travel(avgDistance - (avgDistance * slowdownFactor));
+        travel(distanceToTravel);
+        rangeRemaining -= distanceToTravel;
     }
 
     /**
@@ -309,5 +312,17 @@ public class Car implements Item, Serializable, Cloneable {
     @Override
     public Object clone() throws CloneNotSupportedException {
         return super.clone();
+    }
+
+    public int getPitDuration() {
+        return 69;
+    }
+
+    public double getRangeRemaining() {
+        return rangeRemaining;
+    }
+
+    public void setRangeRemaining(double rangeRemaining) {
+        this.rangeRemaining = rangeRemaining;
     }
 }
