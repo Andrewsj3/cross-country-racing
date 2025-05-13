@@ -195,14 +195,16 @@ public class RaceController extends WindowController {
 
     private double getClosestFuelStop(Route selected, double distanceTravelled) {
         double distanceTravelledKm = distanceTravelled / 1000;
-        double closestStop = Double.MAX_VALUE;
+        double closestStop = selected.getFuelStops().getLast();
+        double minDistance = Double.MAX_VALUE;
         for (double stop : selected.getFuelStops()) {
             if (stop < distanceTravelledKm) {
                 continue;
             }
             double distance = stop - distanceTravelledKm;
-            if (distance < closestStop) {
+            if (distance < minDistance) {
                 closestStop = stop;
+                minDistance = distance;
             }
         }
         return closestStop;
