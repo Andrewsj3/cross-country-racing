@@ -50,7 +50,7 @@
                         <GridPane.margin>
                            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                         </GridPane.margin></Button>
-                      <fx:include fx:id="itemSelectedCar" source="itemdisplay.fxml" GridPane.columnIndex="1" GridPane.columnSpan="2" />
+                      <fx:include fx:id="itemSelectedCar" source="item_display.fxml" GridPane.columnIndex="1" GridPane.columnSpan="2" />
                   </children>
            </GridPane>
          </content>
@@ -72,7 +72,7 @@
                              <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                          </GridPane.margin>
                      </ListView>
-                     <fx:include fx:id="itemSelectedTuningPart" source="itemdisplay.fxml" GridPane.columnIndex="1" />
+                     <fx:include fx:id="itemSelectedTuningPart" source="item_display.fxml" GridPane.columnIndex="1" />
                  </children>
              </GridPane>
          </content>

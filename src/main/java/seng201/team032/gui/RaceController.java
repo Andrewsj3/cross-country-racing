@@ -1,5 +1,6 @@
 package seng201.team032.gui;
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import seng201.team032.models.Car;
@@ -48,6 +49,7 @@ public class RaceController extends WindowController {
         populateOpponents();
         selectOpponents();
         Car active = getPlayer().getActiveCar();
+        active.setSelectedRoute(selectedRace.getSelectedRoute());
         sortedCars.add(active);
         active.resetDistanceTravelled();
         active.setRangeRemaining(active.getMaxRange() * 1000);
@@ -94,6 +96,8 @@ public class RaceController extends WindowController {
             try {
                 Car opponent = (Car) opponentChoices.get(getGameApplication().randInt(lowerBound, upperBound)).clone();
                 sortedCars.add(opponent);
+                opponent.setSelectedRoute(selectedRace.getRoutes()
+                        .get(getGameApplication().randInt(0, selectedRace.getRoutes().size() - 1)));
             } catch (CloneNotSupportedException e) {
                 throw new RuntimeException(e);
             }
@@ -101,17 +105,19 @@ public class RaceController extends WindowController {
 
     }
 
-    private void moveOpponents(Route selected, ArrayList<Car> carsToRemove) {
+    private void moveCars(ArrayList<Car> carsToRemove) {
         System.out.println("-----------------------------");
         for (Car c : sortedCars) {
             if (c == getPlayer().getActiveCar()) {
-                System.out.printf("%s (You): %.0fm\n", c.name, c.getTotalDistanceTravelled());
-                getPlayer().getActiveCar().move(selectedRace.getSelectedRoute(), pitDuration--);
+                System.out.printf("%s (You): %.0fm / %.0fm (%.1f%%)\n", c.name, c.getTotalDistanceTravelled(),
+                        c.getSelectedRoute().getDistance() * 1000, c.getRacePercentage());
+                getPlayer().getActiveCar().move(getPlayer().getActiveCar().getSelectedRoute(), pitDuration--);
             } else {
-                System.out.printf("%s: %.0fm\n", c.name, c.getTotalDistanceTravelled());
-                c.move(selectedRace.getSelectedRoute(), getGameApplication()::randDouble);
+                System.out.printf("%s: %.0fm / %.0fm (%.1f%%)\n", c.name, c.getTotalDistanceTravelled(),
+                        c.getSelectedRoute().getDistance() * 1000, c.getRacePercentage());
+                c.move(c.getSelectedRoute(), getGameApplication()::randDouble);
             }
-            if (c.getTotalDistanceTravelled() >= selected.getDistance() * 1000) {
+            if (c.getTotalDistanceTravelled() >= c.getSelectedRoute().getDistance() * 1000) {
                 System.out.println("A car has finished the race");
                 carsToRemove.add(c);
                 carStandings.add(c);
@@ -126,9 +132,10 @@ public class RaceController extends WindowController {
         ArrayList<Car> carsToRemove = new ArrayList<>();
         Car playerCar = getPlayer().getActiveCar();
         Route selected = selectedRace.getSelectedRoute();
-        double closestFuelStop = getClosestFuelStop(playerCar.getTotalDistanceTravelled()) * 1000;
-        moveOpponents(selected, carsToRemove);
-        sortedCars.sort(Comparator.comparingDouble(Car::getTotalDistanceTravelled).reversed());
+        double closestFuelStop = getClosestFuelStop(playerCar.getSelectedRoute(),
+                playerCar.getTotalDistanceTravelled()) * 1000;
+        moveCars(carsToRemove);
+        sortedCars.sort(Comparator.comparingDouble(Car::getRacePercentage).reversed());
         if (playerCar.getTotalDistanceTravelled() > closestFuelStop) {  // check if player crossed over a fuel stop
             if (shouldPit) {
                 System.out.println("You decided to pit");
@@ -186,10 +193,10 @@ public class RaceController extends WindowController {
         return prizePool * (1 / (double) position);
     }
 
-    private double getClosestFuelStop(double distanceTravelled) {
+    private double getClosestFuelStop(Route selected, double distanceTravelled) {
         double distanceTravelledKm = distanceTravelled / 1000;
         double closestStop = Double.MAX_VALUE;
-        for (double stop : selectedRace.getSelectedRoute().getFuelStops()) {
+        for (double stop : selected.getFuelStops()) {
             if (stop < distanceTravelledKm) {
                 continue;
             }
@@ -218,7 +225,7 @@ public class RaceController extends WindowController {
     public void stopRace() {
         handle.cancel(true);
         scheduler.shutdown();
-        getGameApplication().goToMain();
+        Platform.runLater(getGameApplication()::goToMain);
     }
 
     public void toggleShouldPit() {

@@ -26,6 +26,7 @@ public class Car implements Item, Serializable, Cloneable {
     private final CarStats addedStats;
     private final CarStats maxCarStats;
     private final HashSet<TuningPart> tuningParts;
+    private transient Route selectedRoute;
     private transient double distanceTravelledMetres = 0;
     private transient double rangeRemaining = 0;
 
@@ -56,6 +57,14 @@ public class Car implements Item, Serializable, Cloneable {
         }
     }
 
+    public Route getSelectedRoute() {
+        return selectedRoute;
+    }
+
+    public void setSelectedRoute(Route selected) {
+        selectedRoute = selected;
+    }
+
     /**
      * Gets the total distance travelled for the current race
      *
@@ -63,6 +72,10 @@ public class Car implements Item, Serializable, Cloneable {
      */
     public double getTotalDistanceTravelled() {
         return distanceTravelledMetres;
+    }
+
+    public double getRacePercentage() {
+        return distanceTravelledMetres / (selectedRoute.getDistance() * 1000) * 100;
     }
 
     /**
@@ -119,8 +132,9 @@ public class Car implements Item, Serializable, Cloneable {
     /**
      * Similar to {@link #move} but alters the distance travelled by a random percentage between -3% and 6%. This is
      * used to spread out the other cars to make the race feel more realistic
+     *
      * @param raceRoute The selected route
-     * @param randFunc The function that returns the random percentage
+     * @param randFunc  The function that returns the random percentage
      */
     public void move(Route raceRoute, BiFunction<Double, Double, Double> randFunc) {
         // to recap, handling works (somewhat) like this:
