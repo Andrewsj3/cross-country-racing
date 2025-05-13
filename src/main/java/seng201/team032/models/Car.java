@@ -4,6 +4,7 @@ import java.io.*;
 import java.util.HashSet;
 import java.util.NoSuchElementException;
 import java.util.Objects;
+import java.util.function.BiFunction;
 
 /**
  * Describes a car, with <code>carStats</code> being the initial stats and <code>maxCarStats</code> being the
@@ -11,7 +12,7 @@ import java.util.Objects;
  *
  * @author jan169
  */
-public class Car implements Item, Serializable {
+public class Car implements Item, Serializable, Cloneable {
     public static final String DUPLICATE_TUNING_PART_MSG = "You can't apply the same part twice";
     public static final String MISSING_TUNING_PART_MSG = "Tuning part not found";
     public static final String IMMUTABLE_CAR_STATS_MSG = "Both base stats and max stats must be immutable";
@@ -25,6 +26,9 @@ public class Car implements Item, Serializable {
     private final CarStats addedStats;
     private final CarStats maxCarStats;
     private final HashSet<TuningPart> tuningParts;
+    private transient Route selectedRoute;
+    private transient double distanceTravelledMetres = 0;
+    private transient double rangeRemaining = 0;
 
     /**
      * @param name        The name of the car
@@ -51,6 +55,104 @@ public class Car implements Item, Serializable {
         } catch (IOException | ClassNotFoundException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public Route getSelectedRoute() {
+        return selectedRoute;
+    }
+
+    public void setSelectedRoute(Route selected) {
+        selectedRoute = selected;
+    }
+
+    /**
+     * Gets the total distance travelled for the current race
+     *
+     * @return race distance travelled
+     */
+    public double getTotalDistanceTravelled() {
+        return distanceTravelledMetres;
+    }
+
+    public double getRacePercentage() {
+        return distanceTravelledMetres / (selectedRoute.getDistance() * 1000) * 100;
+    }
+
+    /**
+     * Gets the distance in metres the car can travel in one minute
+     *
+     * @return average distance per minute
+     */
+    public double getDistancePerMinute() {
+        return getSpeed() * 1000 / 60;
+    }
+
+    /**
+     * @param metres Metres to travel
+     */
+    public void travel(double metres) {
+        distanceTravelledMetres += metres;
+    }
+
+    /**
+     * Resets the distance travelled. Should be called from RaceController before starting a race
+     */
+    public void resetDistanceTravelled() {
+        distanceTravelledMetres = 0;
+    }
+
+    /**
+     * Moves the car, taking into account the curviness of the route and the car's handling.
+     *
+     * @param raceRoute   The selected route
+     * @param pitDuration How many in-game minutes the car should pit for
+     */
+    public void move(Route raceRoute, int pitDuration) {
+        // to recap, handling works (somewhat) like this:
+        // 0 - physically incapable of turning
+        // 10 - can turn on a dime, i.e. can take any corner at full speed
+        // Curviness works like this:
+        // 0.0 - route is effectively a straight line
+        // 1.0 - route is a tight circle
+        if (pitDuration > 0) {
+            return;
+        }
+        double avgDistance = getDistancePerMinute();
+        double routeCurviness = raceRoute.getCurviness();
+        double handling = getHandling();
+        double slowdownFactor = Math.sqrt(routeCurviness) * (1 - handling / 10);
+        double distanceToTravel = avgDistance - (avgDistance * slowdownFactor);
+        // This formula results in no slowdown when handling is at max. When handling is 0, the slowdown factor is
+        // proportional to the square root of the route's curviness. This is to make earlier routes more difficult
+        // when a car has low handling
+        travel(distanceToTravel);
+        rangeRemaining -= distanceToTravel;
+    }
+
+    /**
+     * Similar to {@link #move} but alters the distance travelled by a random percentage between -3% and 6%. This is
+     * used to spread out the other cars to make the race feel more realistic
+     *
+     * @param raceRoute The selected route
+     * @param randFunc  The function that returns the random percentage
+     */
+    public void move(Route raceRoute, BiFunction<Double, Double, Double> randFunc) {
+        // to recap, handling works (somewhat) like this:
+        // 0 - physically incapable of turning
+        // 10 - can turn on a dime, i.e. can take any corner at full speed
+        // Curviness works like this:
+        // 0.0 - route is effectively a straight line
+        // 1.0 - route is a tight circle
+        double avgDistance = getDistancePerMinute();
+        double routeCurviness = raceRoute.getCurviness();
+        double handling = getHandling();
+        double slowdownFactor = Math.sqrt(routeCurviness) * (1 - handling / 10);
+        double distanceToTravel = avgDistance - (avgDistance * slowdownFactor);
+        // This formula results in no slowdown when handling is at max. When handling is 0, the slowdown factor is
+        // proportional to the square root of the route's curviness. This is to make earlier routes more difficult
+        // when a car has low handling
+        double randomPercentage = randFunc.apply(-10d, 10d) / 100;
+        travel(distanceToTravel + (randomPercentage * distanceToTravel));
     }
 
     /**
@@ -210,8 +312,7 @@ public class Car implements Item, Serializable {
         if (o == null || getClass() != o.getClass()) return false;
         Car car = (Car) o;
         return cost == car.cost && Objects.equals(name,
-                car.name) && getSpeed() == car.getSpeed() && getMaxRange() == car.getMaxRange() &&
-                getHandling() == car.getHandling();
+                car.name) && getSpeed() == car.getSpeed() && getMaxRange() == car.getMaxRange() && getHandling() == car.getHandling();
     }
 
     @Override
@@ -227,5 +328,22 @@ public class Car implements Item, Serializable {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    @Override
+    public Object clone() throws CloneNotSupportedException {
+        return super.clone();
+    }
+
+    public int getPitDuration() {
+        return 69;
+    }
+
+    public double getRangeRemaining() {
+        return rangeRemaining;
+    }
+
+    public void setRangeRemaining(double rangeRemaining) {
+        this.rangeRemaining = rangeRemaining;
     }
 }

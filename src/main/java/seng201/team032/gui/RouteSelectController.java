@@ -3,6 +3,7 @@ package seng201.team032.gui;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import seng201.team032.models.Race;
@@ -26,6 +27,8 @@ public class RouteSelectController extends WindowController {
     private Label labelFuelStopDistance;
     @FXML
     private ListView<Route> listViewRoutes;
+    @FXML
+    private Button buttonStartRace;
     private ObservableList<Route> routes;
     private Race selectedRace;
 
@@ -37,6 +40,7 @@ public class RouteSelectController extends WindowController {
         listViewRoutes.setItems(routes);
         listViewRoutes.getSelectionModel().selectedItemProperty().addListener(((observable, oldRoute, newRoute) -> {
             setLabels(newRoute);
+            selectedRace.setSelectedRoute(newRoute);
         }));
         listViewRoutes.getSelectionModel().select(0);
     }
@@ -52,5 +56,10 @@ public class RouteSelectController extends WindowController {
 
     public void goBack() {
         getGameApplication().goToRace();
+    }
+
+    @FXML
+    public void goToMainRace() {
+        getGameApplication().goToMainRace(selectedRace);
     }
 }

@@ -10,12 +10,13 @@ import java.util.ArrayList;
  */
 public class Route implements Serializable {
     @Serial
-    private static final long serialVersionUID = 616374796336887263L;
+    private static final long serialVersionUID = 8481523501723290788L;
     private final String description;
     private final String name;
     private final double distance;
     private final int difficulty;
     private final ArrayList<Double> fuelStops = new ArrayList<>();
+    private final double curviness;
 
     /**
      * Constructs a new route, with no fuel stops. Fuel stops should be added
@@ -25,11 +26,12 @@ public class Route implements Serializable {
      * @param distance    the distance in kilometres
      * @param difficulty  estimated difficulty on a scale from 1 to 5
      */
-    public Route(String name, String description, double distance, int difficulty) {
+    public Route(String name, String description, double distance, int difficulty, double curviness) {
         this.name = name;
         this.description = description;
         this.distance = distance;
         this.difficulty = difficulty;
+        this.curviness = curviness;
     }
 
     public static Route readFromDisk(String filename) {
@@ -60,6 +62,10 @@ public class Route implements Serializable {
         fuelStops.add(position);
     }
 
+
+    public double getCurviness() {
+        return curviness;
+    }
 
     /**
      * Populates the route with periodic fuel stops

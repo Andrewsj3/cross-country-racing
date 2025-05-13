@@ -59,6 +59,20 @@ public class Player {
         this.name = name;
     }
 
+    public boolean purchaseItem(Item item) {
+        if (item.getCost() > money.get()) {
+            return false;
+        }
+        if (item instanceof Car) {
+            cars.add((Car) item);
+            activeCar = (Car) item;
+        } else {
+            tuningParts.add((TuningPart) item);
+        }
+        money.set(money.get() - item.getCost());
+        return true;
+    }
+
     /**
      * Gets the player's total prize money
      *
@@ -115,6 +129,10 @@ public class Player {
         return money;
     }
 
+    public void addMoney(double money) {
+        this.money.set(getMoney() + (int) money);
+    }
+
     /**
      * Gets the player's currently owned cars
      *
@@ -144,6 +162,7 @@ public class Player {
 
     /**
      * Gets the active car
+     *
      * @return active car
      */
     public Car getActiveCar() {
@@ -152,6 +171,7 @@ public class Player {
 
     /**
      * Sets the active car; must be owned by the player
+     *
      * @param car the new active car
      */
     public void setActiveCar(Car car) {

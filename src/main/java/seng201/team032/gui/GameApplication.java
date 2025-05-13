@@ -7,9 +7,11 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import seng201.team032.models.Car;
 import seng201.team032.models.Player;
+import seng201.team032.models.Race;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.Random;
 import java.util.function.Consumer;
 
 /**
@@ -19,6 +21,7 @@ import java.util.function.Consumer;
  */
 public class GameApplication extends Application {
     private final Player player = new Player();
+    private final Random rand = new Random();
     private Stage stage;
 
     /**
@@ -87,6 +90,15 @@ public class GameApplication extends Application {
     }
 
     /**
+     * Goes to the racing display screen.
+     */
+    public void goToMainRace(Race race) {
+        setWindow(getClass().getResource("/fxml/main_race.fxml"), controller -> {
+            ((RaceController) controller).init(race);
+        });
+    }
+
+    /**
      * Goes to the upgrade screen.
      */
     public void goToUpgrade(Car car) {
@@ -118,7 +130,7 @@ public class GameApplication extends Application {
      * Goes to a specified window.
      *
      * @param fxmlUrl a URL specifying the FXML file
-     * @param init method reference so the window can be passed data
+     * @param init    method reference so the window can be passed data
      */
     private void setWindow(URL fxmlUrl, Consumer<WindowController> init) {
         try {
@@ -136,5 +148,13 @@ public class GameApplication extends Application {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public int randInt(int low, int high) {
+        return rand.nextInt((high - low) + 1) + low;
+    }
+
+    public double randDouble(double low, double high) {
+        return rand.nextDouble((high - low) + 1) + low;
     }
 }
