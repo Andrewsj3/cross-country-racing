@@ -7,6 +7,7 @@ import seng201.team032.models.Race;
 import seng201.team032.models.Route;
 
 import java.io.File;
+import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.concurrent.Executors;
@@ -22,10 +23,12 @@ import static seng201.team032.MakeCars.CARS_PATH;
 public class RaceController extends WindowController {
     private static final int REFUEL_FACTOR = 50000;  // Every 50000m travelled will cause the car to spend an extra
     // minute refuelling
-    private final ArrayList<Car> opponents = new ArrayList<>();
     private final ArrayList<Car> opponentChoices = new ArrayList<>();
+    private final ArrayList<Car> carStandings = new ArrayList<>();
+    private final ArrayList<Car> sortedCars = new ArrayList<>();
     ScheduledFuture<?> handle;
     ScheduledExecutorService scheduler;
+    private int position;
     @FXML
     private Button buttonStop;
     private Race selectedRace;
@@ -45,6 +48,7 @@ public class RaceController extends WindowController {
         populateOpponents();
         selectOpponents();
         Car active = getPlayer().getActiveCar();
+        sortedCars.add(active);
         active.resetDistanceTravelled();
         active.setRangeRemaining(active.getMaxRange() * 1000);
         handle = scheduler.scheduleAtFixedRate(task, 3, 1, TimeUnit.SECONDS);
@@ -62,7 +66,7 @@ public class RaceController extends WindowController {
     }
 
     private void selectOpponents() {
-        opponents.clear();
+        sortedCars.clear();
         int lowerBound, upperBound;
         upperBound = switch (selectedRace.getEntries()) {
             case 5 -> {
@@ -89,7 +93,7 @@ public class RaceController extends WindowController {
         for (int i = 0; i < selectedRace.getEntries(); ++i) {
             try {
                 Car opponent = (Car) opponentChoices.get(getGameApplication().randInt(lowerBound, upperBound)).clone();
-                opponents.add(opponent);
+                sortedCars.add(opponent);
             } catch (CloneNotSupportedException e) {
                 throw new RuntimeException(e);
             }
@@ -98,16 +102,23 @@ public class RaceController extends WindowController {
     }
 
     private void moveOpponents(Route selected, ArrayList<Car> carsToRemove) {
-        for (Car c : opponents) {
-            System.out.printf("%s: %.0fm\n", c.name, c.getTotalDistanceTravelled());
-            c.move(selectedRace.getSelectedRoute(), getGameApplication()::randDouble);
+        System.out.println("-----------------------------");
+        for (Car c : sortedCars) {
+            if (c == getPlayer().getActiveCar()) {
+                System.out.printf("%s (You): %.0fm\n", c.name, c.getTotalDistanceTravelled());
+                getPlayer().getActiveCar().move(selectedRace.getSelectedRoute(), pitDuration--);
+            } else {
+                System.out.printf("%s: %.0fm\n", c.name, c.getTotalDistanceTravelled());
+                c.move(selectedRace.getSelectedRoute(), getGameApplication()::randDouble);
+            }
             if (c.getTotalDistanceTravelled() >= selected.getDistance() * 1000) {
                 System.out.println("A car has finished the race");
                 carsToRemove.add(c);
+                carStandings.add(c);
             }
         }
         for (Car c : carsToRemove) {
-            opponents.remove(c);
+            sortedCars.remove(c);
         }
     }
 
@@ -115,15 +126,14 @@ public class RaceController extends WindowController {
         ArrayList<Car> carsToRemove = new ArrayList<>();
         Car playerCar = getPlayer().getActiveCar();
         Route selected = selectedRace.getSelectedRoute();
-        moveOpponents(selected, carsToRemove);
-        System.out.printf("%s (You): %.0fm\n", playerCar.name, playerCar.getTotalDistanceTravelled());
         double closestFuelStop = getClosestFuelStop(playerCar.getTotalDistanceTravelled()) * 1000;
-        playerCar.move(selectedRace.getSelectedRoute(), pitDuration--);
+        moveOpponents(selected, carsToRemove);
+        sortedCars.sort(Comparator.comparingDouble(Car::getTotalDistanceTravelled).reversed());
         if (playerCar.getTotalDistanceTravelled() > closestFuelStop) {  // check if player crossed over a fuel stop
             if (shouldPit) {
                 System.out.println("You decided to pit");
                 double rangeToRefuel = playerCar.getMaxRange() * 1000 - playerCar.getRangeRemaining();
-                pitDuration = (int)(rangeToRefuel / REFUEL_FACTOR) + 1; // ensure player pits for at least 1 minute
+                pitDuration = (int) (rangeToRefuel / REFUEL_FACTOR) + 1; // ensure player pits for at least 1 minute
                 playerCar.setRangeRemaining(playerCar.getMaxRange() * 1000);
                 System.out.printf("Pitting for %d minutes\n", pitDuration);
             } else {
@@ -131,12 +141,49 @@ public class RaceController extends WindowController {
             }
         }
         if (playerCar.getTotalDistanceTravelled() >= selected.getDistance() * 1000) {
-            System.out.println("You did it!");
+            carStandings.addAll(sortedCars);
+            printStandings();
+            DecimalFormat df = new DecimalFormat("$##,###");
+            double prizeMoney = calculatePrizeMoney(selectedRace.getPrizeMoney(), position);
+            System.out.printf("You earned %s for finishing at position %d\n", df.format(prizeMoney), position);
+            getPlayer().addMoney(prizeMoney);
             stopRace();
         } else if (playerCar.getRangeRemaining() <= 0) {
             System.out.println("You ran out of fuel :(");
             stopRace();
         }
+    }
+
+    private void printStandings() {
+        for (int i = 0; i < carStandings.size(); ++i) {
+            String position = String.valueOf(i + 1);
+            String suffix = switch (position.charAt(position.length() - 1)) {
+                case '1':
+                    yield "st";
+                case '2':
+                    yield "nd";
+                case '3':
+                    yield "rd";
+                default:
+                    yield "th";
+            };
+            if (position.length() == 2 && position.charAt(0) == '1') {  // 11th, 12th, 13th
+                suffix = "th";
+            }
+            Car c = carStandings.get(i);
+            System.out.printf("%s%s: %s\n", position, suffix,
+                    c.name + (c == getPlayer().getActiveCar() ? " (You)" : ""));
+            if (c == getPlayer().getActiveCar()) {
+                this.position = i + 1;
+            }
+        }
+    }
+
+    private double calculatePrizeMoney(double prizePool, int position) {
+        if (position <= 0) {
+            throw new IllegalArgumentException("Position must be at least 1");
+        }
+        return prizePool * (1 / (double) position);
     }
 
     private double getClosestFuelStop(double distanceTravelled) {
