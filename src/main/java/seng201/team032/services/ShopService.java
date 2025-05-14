@@ -13,13 +13,29 @@ import java.util.Comparator;
 import static seng201.team032.MakeCars.CARS_PATH;
 import static seng201.team032.MakeParts.PARTS_PATH;
 
+/**
+ * Service implementing shop behavior.
+ */
 public class ShopService {
-    Player player;
+    /**
+     * The player for the current game.
+     */
+    private final Player player;
 
+    /**
+     * Constructs a ShopService for the given Player.
+     * @param player the player wanting to buy/sell
+     */
     public ShopService(Player player) {
         this.player = player;
     }
 
+    /**
+     * Purchases an item and adds it to the player's owned items, if money
+     * is sufficient.
+     * @param item the item to purchase
+     * @return true if the item was successfully purchased
+     */
     public boolean purchaseItem(Item item) {
         if (item.getCost() > player.getMoney()) {
             return false;
@@ -35,6 +51,10 @@ public class ShopService {
         return true;
     }
 
+    /**
+     * Sells an item and removes it from the player's owned items.
+     * @param item the item to sell
+     */
     public void sellItem(Item item) {
         if (item instanceof Car) {
             ArrayList<Car> cars = player.getCars();
@@ -51,6 +71,10 @@ public class ShopService {
         player.setMoney(player.getMoney() + item.getSellPrice());
     }
 
+    /**
+     * Populates the shop's car list with everything for sale
+     * @param cars an <code>ObservableList</code>
+     */
     public void populateCars(ObservableList<Car> cars) {
         File dir = new File(CARS_PATH);
         for (File child : dir.listFiles()) {
@@ -61,6 +85,10 @@ public class ShopService {
         cars.sort(Comparator.comparingInt(Car::getCost));
     }
 
+    /**
+     * Populates the shop's tuning part list with everything for sale
+     * @param tuningParts an <code>ObservableList</code>
+     */
     public void populateTuningParts(ObservableList<TuningPart> tuningParts) {
         File dir = new File(PARTS_PATH);
         for (File child : dir.listFiles()) {

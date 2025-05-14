@@ -16,7 +16,7 @@ import java.util.Random;
 import static seng201.team032.MakeCars.CARS_PATH;
 
 /**
- * Controller responsible for simulating the chosen race. 1 second in real life = 1 minute in-game.
+ * Service responsible for simulating the chosen race. 1 second in real life = 1 minute in-game.
  */
 public class RaceService {
     private static final int REFUEL_FACTOR = 50000;  // Every 50000m travelled will cause the car to spend an extra

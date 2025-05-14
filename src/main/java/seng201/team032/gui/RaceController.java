@@ -9,7 +9,7 @@ import seng201.team032.models.Race;
 import seng201.team032.services.RaceService;
 
 /**
- * Controller responsible for simulating the chosen race. 1 second in real life = 1 minute in-game.
+ * Controller for the actual racing UI (main_race.fxml).
  */
 public class RaceController extends WindowController {
     RaceService raceService;
