@@ -22,7 +22,7 @@ public class RaceService {
     private static final int REFUEL_FACTOR = 50000;  // Every 50000m travelled will cause the car to spend an extra
     // minute refuelling
     private final ArrayList<Car> opponentChoices = new ArrayList<>();
-    private final ArrayList<Car> carStandings = new ArrayList<>();
+    public final ArrayList<Car> carStandings = new ArrayList<>();
     public final ArrayList<Car> sortedCars = new ArrayList<>();
     private int position;
     private Race selectedRace;
@@ -35,7 +35,6 @@ public class RaceService {
     private long time;
     private Runnable onFinished;
     private Runnable onUpdate;
-    private Runnable onCarFinished;
 
     public RaceService(Race race, Player player) {
         selectedRace = race;
@@ -71,10 +70,6 @@ public class RaceService {
 
     public void setOnFinished(Runnable runnable) {
         onFinished = runnable;
-    }
-
-    public void setOnCarFinished(Runnable runnable) {
-        onCarFinished = runnable;
     }
 
     private void populateOpponents() {
@@ -139,7 +134,6 @@ public class RaceService {
                 c.move(c.getSelectedRoute(), this::randDouble);
             }
             if (c.getTotalDistanceTravelled() >= c.getSelectedRoute().getDistance() * 1000) {
-                onCarFinished.run();
                 carsToRemove.add(c);
                 carStandings.add(c);
             }
