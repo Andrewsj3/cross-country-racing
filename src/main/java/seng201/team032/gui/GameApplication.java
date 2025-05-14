@@ -155,6 +155,6 @@ public class GameApplication extends Application {
     }
 
     public double randDouble(double low, double high) {
-        return rand.nextDouble((high - low) + 1) + low;
+        return rand.nextDouble(high - low) + low;
     }
 }

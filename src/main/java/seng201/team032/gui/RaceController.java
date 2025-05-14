@@ -36,8 +36,10 @@ public class RaceController extends WindowController {
     private boolean shouldPit = false;
     private int pitDuration = 0;
     private int minutesElapsed = 0;
+    private int randomDelay;
 
     public void init(Race race) {
+        randomDelay = getGameApplication().randInt(0, 30);
         getGameApplication().getStage().setOnCloseRequest(windowEvent -> stopRace());
         buttonStop.setOnAction(actionEvent -> stopRace());
         selectedRace = race;
@@ -138,10 +140,20 @@ public class RaceController extends WindowController {
         moveCars(carsToRemove);
         minutesElapsed++;
         sortedCars.sort(Comparator.comparingDouble(Car::getRacePercentage).reversed());
-        if (minutesElapsed > selectedRace.getDuration()*60) {
+        if (minutesElapsed > selectedRace.getDuration() * 60) {
             System.out.println("The time limit for this race has been exceeded");
             stopRace();
             getPlayer().completeRace();
+        }
+        if (minutesElapsed == 60 + randomDelay) {
+            for (int i = 0; i < selectedRace.getSelectedRoute().getDifficulty(); i++) {
+                if (!breakdownCheck()) {
+                    System.out.println("Your car could not handle the route and broke down");
+                    stopRace();
+                    getPlayer().completeRace();
+                    break;
+                }
+            }
         }
         if (playerCar.getTotalDistanceTravelled() > closestFuelStop) {  // check if player crossed over a fuel stop
             if (shouldPit) {
@@ -243,4 +255,9 @@ public class RaceController extends WindowController {
         shouldPit = !shouldPit;
     }
 
+    private boolean breakdownCheck() {
+        double reliabilityThreshold = getPlayer().getActiveCar().getReliability() / 100;
+        double breakdown = getGameApplication().randDouble(0, 1);
+        return breakdown < reliabilityThreshold;
+    }
 }
