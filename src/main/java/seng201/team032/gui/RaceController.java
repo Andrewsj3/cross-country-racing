@@ -20,7 +20,7 @@ public class RaceController extends WindowController {
 
     public void init(Race race) {
         raceService = new RaceService(race, getPlayer());
-        raceService.setOnFinished(getGameApplication()::goToMainRace);
+        raceService.setOnFinished(getGameApplication()::goToMain);
         raceService.setOnUpdate(() -> {
             vbox.getChildren().clear();
             for (int i = 0; i < raceService.getCarStandings().size(); i++) {
