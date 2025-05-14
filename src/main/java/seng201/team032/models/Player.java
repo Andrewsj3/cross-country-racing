@@ -59,20 +59,6 @@ public class Player {
         this.name = name;
     }
 
-    public boolean purchaseItem(Item item) {
-        if (item.getCost() > money.get()) {
-            return false;
-        }
-        if (item instanceof Car) {
-            cars.add((Car) item);
-            activeCar = (Car) item;
-        } else {
-            tuningParts.add((TuningPart) item);
-        }
-        money.set(money.get() - item.getCost());
-        return true;
-    }
-
     /**
      * Gets the player's total prize money
      *
