@@ -35,6 +35,7 @@ public class RaceController extends WindowController {
     private Race selectedRace;
     private boolean shouldPit = false;
     private int pitDuration = 0;
+    private int minutesElapsed = 0;
 
     public void init(Race race) {
         getGameApplication().getStage().setOnCloseRequest(windowEvent -> stopRace());
@@ -135,7 +136,13 @@ public class RaceController extends WindowController {
         double closestFuelStop = getClosestFuelStop(playerCar.getSelectedRoute(),
                 playerCar.getTotalDistanceTravelled()) * 1000;
         moveCars(carsToRemove);
+        minutesElapsed++;
         sortedCars.sort(Comparator.comparingDouble(Car::getRacePercentage).reversed());
+        if (minutesElapsed > selectedRace.getDuration()*60) {
+            System.out.println("The time limit for this race has been exceeded");
+            stopRace();
+            getPlayer().completeRace();
+        }
         if (playerCar.getTotalDistanceTravelled() > closestFuelStop) {  // check if player crossed over a fuel stop
             if (shouldPit) {
                 System.out.println("You decided to pit");
