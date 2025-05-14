@@ -12,6 +12,9 @@ import seng201.team032.services.ShopService;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Tests for <code>ShopService</code>.
+ */
 public class ShopServiceTest {
     private Player player;
     private ShopService shop;
@@ -22,12 +25,18 @@ public class ShopServiceTest {
     private TuningPart part =
         new TuningPart("Sports Exhaust", 1000, "", new CarStats(10, 0, 0, 0));
 
+    /**
+     * Setup before test; creates player and shop service.
+     */
     @BeforeEach
     public void setupTest() {
         player = new Player();
         shop = new ShopService(player);
     }
 
+    /**
+     * Tests populating the shop with cars and tuning parts.
+     */
     @Test
     public void testPopulate() {
         ObservableList<Car> cars = FXCollections.observableArrayList();
@@ -40,6 +49,9 @@ public class ShopServiceTest {
         assertNotNull(tuningParts.getFirst());
     }
 
+    /**
+     * Tests buying items succesfully.
+     */
     @Test
     public void testBuy() {
         player.setMoney(car.getCost() + part.getCost());
@@ -55,6 +67,9 @@ public class ShopServiceTest {
         assertTrue(player.getItems().contains(part));
     }
 
+    /**
+     * Tests attempting to buy without enough money.
+     */
     @Test
     public void testBuyNotEnoughMoney() {
         player.setMoney(1000);
@@ -68,6 +83,9 @@ public class ShopServiceTest {
         assertTrue(player.getItems().isEmpty());
     }
 
+    /**
+     * Tests selling.
+     */
     @Test
     public void testSell() {
         player.setMoney(0);
