@@ -76,7 +76,7 @@ public class UpgradeController extends WindowController {
      */
     public void accept() {
         Player player = getPlayer();
-        HashSet<TuningPart> oldParts = (HashSet<TuningPart>) car.getTuningParts().clone();
+        HashSet<TuningPart> oldParts = new HashSet<>(car.getTuningParts());
         for (TuningPart tp : oldParts) {
             car.removeTuningPart(tp);
             player.getTuningParts().add(tp);
