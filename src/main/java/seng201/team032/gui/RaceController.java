@@ -19,7 +19,9 @@ public class RaceController extends WindowController {
     private VBox vbox;
 
     public void init(Race race) {
-        raceService = new RaceService(race, getPlayer(), getGameApplication()::goToMain, () -> {
+        raceService = new RaceService(race, getPlayer());
+        raceService.setOnFinished(getGameApplication()::goToMain);
+        raceService.setOnUpdate(() -> {
             vbox.getChildren().clear();
             for (Car c : raceService.sortedCars) {
                 vbox.getChildren().add(new Label(String.format(
@@ -30,6 +32,9 @@ public class RaceController extends WindowController {
                         c.getRacePercentage()
                 )));
             }
+        });
+        raceService.setOnCarFinished(() -> {
+            vbox.getChildren().add(new Label("A car has finished the race"));
         });
         getGameApplication().getStage().setOnCloseRequest(windowEvent -> stopRace());
         buttonStop.setOnAction(actionEvent -> stopRace());

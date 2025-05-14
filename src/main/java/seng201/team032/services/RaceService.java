@@ -30,22 +30,24 @@ public class RaceService {
     private int pitDuration = 0;
     private Car playerCar;
     private final Random rand = new Random();
-    private Runnable finishedCallback, refresh;
     private Player player;
     private AnimationTimer timer;
     private long time;
+    private Runnable onFinished;
+    private Runnable onUpdate;
+    private Runnable onCarFinished;
 
-    public RaceService(Race race, Player player, Runnable finishedCallback, Runnable refresh) {
+    public RaceService(Race race, Player player) {
         selectedRace = race;
         time = 0;
         timer = new AnimationTimer() {
             @Override
             public void handle(long l) {
-                                if (l - time >= 1000000000) {
-                                        time = l;
-                                        mainLoop();
-                                    }
-                            }
+                if (l - time >= 1000000000) {
+                    time = l;
+                    mainLoop();
+                }
+            }
         };
         System.out.println("Race name: " + race.getName());
         System.out.println("Selected route: " + race.getSelectedRoute().getName());
@@ -59,10 +61,20 @@ public class RaceService {
         playerCar.resetDistanceTravelled();
         playerCar.setRangeRemaining(playerCar.getMaxRange() * 1000);
         this.player = player;
-        this.finishedCallback = finishedCallback;
-        this.refresh = refresh;
         countdown();
         timer.start();
+    }
+
+    public void setOnUpdate(Runnable runnable) {
+        onUpdate = runnable;
+    }
+
+    public void setOnFinished(Runnable runnable) {
+        onFinished = runnable;
+    }
+
+    public void setOnCarFinished(Runnable runnable) {
+        onCarFinished = runnable;
     }
 
     private void populateOpponents() {
@@ -114,7 +126,7 @@ public class RaceService {
     }
 
     private void moveCars(ArrayList<Car> carsToRemove) {
-        refresh.run();
+        onUpdate.run();
         System.out.println("-----------------------------");
         for (Car c : sortedCars) {
             if (c == playerCar) {
@@ -127,7 +139,7 @@ public class RaceService {
                 c.move(c.getSelectedRoute(), this::randDouble);
             }
             if (c.getTotalDistanceTravelled() >= c.getSelectedRoute().getDistance() * 1000) {
-                System.out.println("A car has finished the race");
+                onCarFinished.run();
                 carsToRemove.add(c);
                 carStandings.add(c);
             }
@@ -234,7 +246,7 @@ public class RaceService {
 
     public void stopRace() {
         timer.stop();
-        finishedCallback.run();
+        onFinished.run();
     }
 
     public void toggleShouldPit() {
