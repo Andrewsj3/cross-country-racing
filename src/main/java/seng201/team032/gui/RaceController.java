@@ -1,9 +1,12 @@
 package seng201.team032.gui;
 
 import javafx.fxml.FXML;
+import javafx.scene.canvas.Canvas;
+import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
 import seng201.team032.models.Car;
 import seng201.team032.models.Race;
 import seng201.team032.services.RaceService;
@@ -17,6 +20,8 @@ public class RaceController extends WindowController {
     private Button buttonStop;
     @FXML
     private VBox vbox;
+    @FXML
+    private Canvas canvas;
 
     public void init(Race race) {
         raceService = new RaceService(race, getPlayer());
@@ -37,9 +42,35 @@ public class RaceController extends WindowController {
                         c.getRacePercentage()
                 )));
             }
+            drawCars();
         });
         getGameApplication().getStage().setOnCloseRequest(windowEvent -> stopRace());
         buttonStop.setOnAction(actionEvent -> stopRace());
+    }
+
+    private void drawCars() {
+        GraphicsContext gc = canvas.getGraphicsContext2D();
+        gc.setFill(Color.BLACK);
+        gc.fillRect(0, 0, canvas.getWidth(), canvas.getHeight());
+        gc.setFill(Color.WHITE);
+        gc.setStroke(Color.WHITE);
+        int y = 5;
+        double x;
+        double w = canvas.getWidth() - 10;
+        int numCars = raceService.getCarStandings().size() + raceService.getSortedCars().size();
+        double spacing = (canvas.getHeight() - 20)/(numCars - 1);
+        for (Car c : raceService.getCarStandings()) {
+            x = 5 + (w - 10) * (c.getTotalDistanceTravelled()/(c.getSelectedRoute().getDistance()*1000));
+            gc.strokeLine(5, y + 5, w + 5, y + 5);
+            gc.fillOval(x, y, 10, 10);
+            y += spacing;
+        }
+        for (Car c : raceService.getSortedCars()) {
+            x = 5 + (w - 10) * (c.getTotalDistanceTravelled()/(c.getSelectedRoute().getDistance()*1000));
+            gc.strokeLine(5, y + 5, w + 5, y + 5);
+            gc.fillOval(x, y, 10, 10);
+            y += spacing;
+        }
     }
 
     @FXML
