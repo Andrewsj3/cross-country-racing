@@ -20,15 +20,15 @@ public class RaceController extends WindowController {
 
     public void init(Race race) {
         raceService = new RaceService(race, getPlayer());
-        raceService.setOnFinished(getGameApplication()::goToMain);
+        raceService.setOnFinished(() -> {});
         raceService.setOnUpdate(() -> {
             vbox.getChildren().clear();
-            for (int i = 0; i < raceService.carStandings.size(); i++) {
+            for (int i = 0; i < raceService.getCarStandings().size(); i++) {
                 vbox.getChildren().add(new Label(String.format(
-                        "%s: Finished at #%d", raceService.carStandings.get(i), i + 1
+                        "%s: Finished at #%d", raceService.getCarStandings().get(i), i + 1
                 )));
             }
-            for (Car c : raceService.sortedCars) {
+            for (Car c : raceService.getSortedCars()) {
                 vbox.getChildren().add(new Label(String.format(
                         "%s: %.0fm / %.0fm (%.1f%%)\n",
                         c.name + (c == getPlayer().getActiveCar() ? " (You)" : ""),

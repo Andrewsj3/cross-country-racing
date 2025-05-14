@@ -22,8 +22,8 @@ public class RaceService {
     private static final int REFUEL_FACTOR = 50000;  // Every 50000m travelled will cause the car to spend an extra
     // minute refuelling
     private final ArrayList<Car> opponentChoices = new ArrayList<>();
-    public final ArrayList<Car> carStandings = new ArrayList<>();
-    public final ArrayList<Car> sortedCars = new ArrayList<>();
+    private final ArrayList<Car> carStandings = new ArrayList<>();
+    private final ArrayList<Car> sortedCars = new ArrayList<>();
     private int position;
     private Race selectedRace;
     private boolean shouldPit = false;
@@ -118,6 +118,22 @@ public class RaceService {
             }
         }
 
+    }
+
+    /**
+     * Gets the cars that have finished the race in order
+     * @return finished cars
+     */
+    public ArrayList<Car> getCarStandings() {
+        return carStandings;
+    }
+
+    /**
+     * Gets the cars that are still in the race in order
+     * @return sorted cars
+     */
+    public ArrayList<Car> getSortedCars() {
+        return sortedCars;
     }
 
     private void moveCars(ArrayList<Car> carsToRemove) {
