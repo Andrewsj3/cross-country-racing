@@ -155,9 +155,11 @@ public class RaceController extends WindowController {
             System.out.printf("You earned %s for finishing at position %d\n", df.format(prizeMoney), position);
             getPlayer().addMoney(prizeMoney);
             stopRace();
+            getPlayer().completeRace();
         } else if (playerCar.getRangeRemaining() <= 0) {
             System.out.println("You ran out of fuel :(");
             stopRace();
+            getPlayer().completeRace();
         }
     }
 
@@ -195,7 +197,7 @@ public class RaceController extends WindowController {
 
     private double getClosestFuelStop(Route selected, double distanceTravelled) {
         double distanceTravelledKm = distanceTravelled / 1000;
-        double closestStop = selected.getFuelStops().getLast();
+        double closestStop = Double.MAX_VALUE;
         double minDistance = Double.MAX_VALUE;
         for (double stop : selected.getFuelStops()) {
             if (stop < distanceTravelledKm) {
