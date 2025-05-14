@@ -2,6 +2,9 @@ package seng201.team032.gui;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.layout.VBox;
+import seng201.team032.models.Car;
 import seng201.team032.models.Race;
 import seng201.team032.services.RaceService;
 
@@ -12,9 +15,22 @@ public class RaceController extends WindowController {
     RaceService raceService;
     @FXML
     private Button buttonStop;
+    @FXML
+    private VBox vbox;
 
     public void init(Race race) {
-        raceService = new RaceService(race, getPlayer(), getGameApplication()::goToMain);
+        raceService = new RaceService(race, getPlayer(), getGameApplication()::goToMain, () -> {
+            vbox.getChildren().clear();
+            for (Car c : raceService.sortedCars) {
+                vbox.getChildren().add(new Label(String.format(
+                        "%s: %.0fm / %.0fm (%.1f%%)\n",
+                        c.name + (c == getPlayer().getActiveCar() ? " (You)" : ""),
+                        c.getTotalDistanceTravelled(),
+                        c.getSelectedRoute().getDistance() * 1000,
+                        c.getRacePercentage()
+                )));
+            }
+        });
         getGameApplication().getStage().setOnCloseRequest(windowEvent -> stopRace());
         buttonStop.setOnAction(actionEvent -> stopRace());
     }

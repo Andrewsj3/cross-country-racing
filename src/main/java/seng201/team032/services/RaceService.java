@@ -1,5 +1,6 @@
 package seng201.team032.services;
 
+import javafx.animation.AnimationTimer;
 import javafx.application.Platform;
 import seng201.team032.models.Car;
 import seng201.team032.models.Player;
@@ -11,10 +12,6 @@ import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Random;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
 
 import static seng201.team032.MakeCars.CARS_PATH;
 
@@ -26,22 +23,30 @@ public class RaceService {
     // minute refuelling
     private final ArrayList<Car> opponentChoices = new ArrayList<>();
     private final ArrayList<Car> carStandings = new ArrayList<>();
-    private final ArrayList<Car> sortedCars = new ArrayList<>();
-    ScheduledFuture<?> handle;
-    ScheduledExecutorService scheduler;
+    public final ArrayList<Car> sortedCars = new ArrayList<>();
     private int position;
     private Race selectedRace;
     private boolean shouldPit = false;
     private int pitDuration = 0;
     private Car playerCar;
     private final Random rand = new Random();
-    private Runnable finishedCallback;
+    private Runnable finishedCallback, refresh;
     private Player player;
+    private AnimationTimer timer;
+    private long time;
 
-    public RaceService(Race race, Player player, Runnable finishedCallback) {
+    public RaceService(Race race, Player player, Runnable finishedCallback, Runnable refresh) {
         selectedRace = race;
-        scheduler = Executors.newScheduledThreadPool(1);
-        Runnable task = this::mainLoop;
+        time = 0;
+        timer = new AnimationTimer() {
+            @Override
+            public void handle(long l) {
+                                if (l - time >= 1000000000) {
+                                        time = l;
+                                        mainLoop();
+                                    }
+                            }
+        };
         System.out.println("Race name: " + race.getName());
         System.out.println("Selected route: " + race.getSelectedRoute().getName());
         System.out.println("# Opponents: " + race.getEntries());
@@ -55,8 +60,9 @@ public class RaceService {
         playerCar.setRangeRemaining(playerCar.getMaxRange() * 1000);
         this.player = player;
         this.finishedCallback = finishedCallback;
-        handle = scheduler.scheduleAtFixedRate(task, 3, 1, TimeUnit.SECONDS);
+        this.refresh = refresh;
         countdown();
+        timer.start();
     }
 
     private void populateOpponents() {
@@ -108,6 +114,7 @@ public class RaceService {
     }
 
     private void moveCars(ArrayList<Car> carsToRemove) {
+        refresh.run();
         System.out.println("-----------------------------");
         for (Car c : sortedCars) {
             if (c == playerCar) {
@@ -226,9 +233,8 @@ public class RaceService {
     }
 
     public void stopRace() {
-        handle.cancel(true);
-        scheduler.shutdown();
-        Platform.runLater(finishedCallback);
+        timer.stop();
+        finishedCallback.run();
     }
 
     public void toggleShouldPit() {
