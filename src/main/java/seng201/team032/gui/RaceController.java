@@ -24,6 +24,7 @@ import static seng201.team032.MakeCars.CARS_PATH;
 public class RaceController extends WindowController {
     private static final int REFUEL_FACTOR = 50000;  // Every 50000m travelled will cause the car to spend an extra
     // minute refuelling
+    private static final double WEATHER_EVENT_CHANCE = 0.1;
     private final ArrayList<Car> opponentChoices = new ArrayList<>();
     private final ArrayList<Car> carStandings = new ArrayList<>();
     private final ArrayList<Car> sortedCars = new ArrayList<>();
@@ -152,6 +153,19 @@ public class RaceController extends WindowController {
                     stopRace();
                     getPlayer().completeRace();
                     break;
+                }
+            }
+            if (getGameApplication().randDouble(0, 1) < WEATHER_EVENT_CHANCE) {
+                if (selectedRace.getSelectedRoute().getWeatherEvent() != null) {
+                    String eventString = String.format(
+                            "The %s route has been closed due to %s. You and %d cars have been forced to retire from" + " the race",
+                            selectedRace.getSelectedRoute().getName(),
+                            selectedRace.getSelectedRoute().getWeatherEvent(), sortedCars.stream()
+                                    .filter(car -> car.getSelectedRoute() == selectedRace.getSelectedRoute())
+                                    .count() - 1);
+                    System.out.println(eventString);
+                    stopRace();
+                    getPlayer().completeRace();
                 }
             }
         }
