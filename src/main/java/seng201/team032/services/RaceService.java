@@ -1,7 +1,6 @@
 package seng201.team032.services;
 
 import javafx.animation.AnimationTimer;
-import javafx.application.Platform;
 import seng201.team032.models.Car;
 import seng201.team032.models.Player;
 import seng201.team032.models.Race;
@@ -12,6 +11,8 @@ import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Random;
+import java.util.function.BiConsumer;
+import java.util.function.Consumer;
 
 import static seng201.team032.MakeCars.CARS_PATH;
 
@@ -21,24 +22,26 @@ import static seng201.team032.MakeCars.CARS_PATH;
 public class RaceService {
     private static final int REFUEL_FACTOR = 50000;  // Every 50000m travelled will cause the car to spend an extra
     // minute refuelling
+    private static final double TICK_NS = 1e9;
     private static final double WEATHER_EVENT_CHANCE = 0.1;
     private static final double STRANDED_TRAVELLER_CHANCE = 0.2;
     private final ArrayList<Car> opponentChoices = new ArrayList<>();
     private final ArrayList<Car> carStandings = new ArrayList<>();
     private final ArrayList<Car> sortedCars = new ArrayList<>();
+    private final Random rand = new Random();
+    private final Race selectedRace;
+    private final Car playerCar;
+    private final Player player;
+    private final AnimationTimer timer;
+    private final int randomDelay;
     private int position;
-    private Race selectedRace;
     private boolean shouldPit = false;
     private int pitDuration = 0;
-    private Car playerCar;
-    private final Random rand = new Random();
-    private Player player;
-    private AnimationTimer timer;
     private long time;
     private int minutesElapsed = 0;
-    private int randomDelay;
     private Runnable onFinished;
     private Runnable onUpdate;
+    private BiConsumer<String, Consumer<Boolean>> onEvent;
 
     public RaceService(Race race, Player player) {
         randomDelay = randInt(0, 30);
@@ -47,7 +50,7 @@ public class RaceService {
         timer = new AnimationTimer() {
             @Override
             public void handle(long l) {
-                if (l - time >= 1000000000) {
+                if (l - time >= TICK_NS) {
                     time = l;
                     mainLoop();
                 }
@@ -65,12 +68,16 @@ public class RaceService {
         playerCar.resetDistanceTravelled();
         playerCar.setRangeRemaining(playerCar.getMaxRange() * 1000);
         this.player = player;
-        countdown();
+//        countdown();
         timer.start();
     }
 
     public void setOnUpdate(Runnable runnable) {
         onUpdate = runnable;
+    }
+
+    public void setOnEvent(BiConsumer<String, Consumer<Boolean>> event) {
+        onEvent = event;
     }
 
     public void setOnFinished(Runnable runnable) {
@@ -116,8 +123,8 @@ public class RaceService {
             try {
                 Car opponent = (Car) opponentChoices.get(randInt(lowerBound, upperBound)).clone();
                 sortedCars.add(opponent);
-                opponent.setSelectedRoute(selectedRace.getRoutes()
-                        .get(randInt(0, selectedRace.getRoutes().size() - 1)));
+                opponent.setSelectedRoute(
+                        selectedRace.getRoutes().get(randInt(0, selectedRace.getRoutes().size() - 1)));
             } catch (CloneNotSupportedException e) {
                 throw new RuntimeException(e);
             }
@@ -127,6 +134,7 @@ public class RaceService {
 
     /**
      * Gets the cars that have finished the race in order
+     *
      * @return finished cars
      */
     public ArrayList<Car> getCarStandings() {
@@ -135,10 +143,15 @@ public class RaceService {
 
     /**
      * Gets the cars that are still in the race in order
+     *
      * @return sorted cars
      */
     public ArrayList<Car> getSortedCars() {
         return sortedCars;
+    }
+
+    public AnimationTimer getTimer() {
+        return timer;
     }
 
     private void moveCars(ArrayList<Car> carsToRemove) {
@@ -173,39 +186,56 @@ public class RaceService {
         minutesElapsed++;
         sortedCars.sort(Comparator.comparingDouble(Car::getRacePercentage).reversed());
         if (minutesElapsed > selectedRace.getDuration() * 60) {
-            System.out.println("The time limit for this race has been exceeded");
+            onEvent.accept("The time limit for this race has been exceeded", null);
             stopRace();
-            player.completeRace();
         }
         if (minutesElapsed == 60 + randomDelay) {
+            boolean breakdownOccurred = false;
             for (int i = 0; i < selectedRace.getSelectedRoute().getDifficulty(); i++) {
                 if (!breakdownCheck()) {
-                    System.out.println("Your car could not handle the route and broke down");
-                    stopRace();
-                    player.completeRace();
+                    breakdownOccurred = true;
+                    if (player.getMoney() < 500) {
+                        onEvent.accept(
+                                "Your car could not handle the route and broke down. Unfortunately, you do not have " + "enough money for repairs, so you have been forced to retire from the race.",
+                                null);
+                        stopRace();
+                    } else {
+                        onEvent.accept(
+                                "Your car could not handle the route and broke down. However, you can pay $500 and " + "lose 10 minutes for repairs",
+                                (accept) -> {
+                                    if (accept) {
+                                        player.setMoney(player.getMoney() - 500);
+                                        pitDuration = 10;
+                                    } else {
+                                        stopRace();
+                                    }
+                                });
+                    }
                     break;
                 }
             }
-            if (randDouble(0, 1) < WEATHER_EVENT_CHANCE) {
+            if (!breakdownOccurred && randDouble(0, 1) < WEATHER_EVENT_CHANCE) {
                 if (selectedRace.getSelectedRoute().getWeatherEvent() != null) {
                     String eventString = String.format(
-                            "The %s route has been closed due to %s. You and %d cars have been forced to retire from" + " the race",
+                            "The %s route has been closed due to %s. You and %d cars have been forced to retire from "
+                                    + " the race",
                             selectedRace.getSelectedRoute().getName(),
                             selectedRace.getSelectedRoute().getWeatherEvent(), sortedCars.stream()
                                     .filter(car -> car.getSelectedRoute() == selectedRace.getSelectedRoute())
                                     .count() - 1);
-                    System.out.println(eventString);
+//                    System.out.println(eventString);
+                    onEvent.accept(eventString, null);
                     stopRace();
-                    player.completeRace();
+                    return;
                 }
             } else if (randDouble(0, 1) < STRANDED_TRAVELLER_CHANCE) {
-                System.out.println(
-                        "You see someone waving at you on the side of the road. Do you stop and pick them up?");
-                // I would use an alert here, but it does not want to work with the current setup
-                // Hopefully when this is integrated with the main branch I'll find a way
-                // The main problem is alerts belong on the JavaFX application thread, but then they won't block the
-                // current thread like we need them to. If we put them on this thread instead, they block execution
-                // but don't actually show up
+                onEvent.accept("You see someone waving at you on the side of the road. Do you stop and pick them up?",
+                        (accept) -> {
+                            if (accept) {
+                                player.setMoney(player.getMoney() + 750);
+                                pitDuration = 5;
+                            }
+                        });
             }
         }
         if (playerCar.getTotalDistanceTravelled() > closestFuelStop) {  // check if player crossed over a fuel stop
@@ -227,11 +257,9 @@ public class RaceService {
             System.out.printf("You earned %s for finishing at position %d\n", df.format(prizeMoney), position);
             player.addMoney(prizeMoney);
             stopRace();
-            player.completeRace();
         } else if (playerCar.getRangeRemaining() <= 0) {
-            System.out.println("You ran out of fuel :(");
+            onEvent.accept("You ran out of fuel and had to retire from the race", null);
             stopRace();
-            player.completeRace();
         }
     }
 
@@ -252,8 +280,7 @@ public class RaceService {
                 suffix = "th";
             }
             Car c = carStandings.get(i);
-            System.out.printf("%s%s: %s\n", position, suffix,
-                    c.name + (c == playerCar ? " (You)" : ""));
+            System.out.printf("%s%s: %s\n", position, suffix, c.name + (c == playerCar ? " (You)" : ""));
             if (c == playerCar) {
                 this.position = i + 1;
             }
@@ -305,6 +332,7 @@ public class RaceService {
     }
 
     public void stopRace() {
+        player.completeRace();
         timer.stop();
         onFinished.run();
     }
@@ -318,6 +346,6 @@ public class RaceService {
     }
 
     private double randDouble(double low, double high) {
-        return rand.nextDouble((high - low) + 1) + low;
+        return rand.nextDouble(high - low) + low;
     }
 }
