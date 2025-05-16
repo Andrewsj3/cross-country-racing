@@ -21,6 +21,8 @@ import static seng201.team032.MakeCars.CARS_PATH;
 public class RaceService {
     private static final int REFUEL_FACTOR = 50000;  // Every 50000m travelled will cause the car to spend an extra
     // minute refuelling
+    private static final double WEATHER_EVENT_CHANCE = 0.1;
+    private static final double STRANDED_TRAVELLER_CHANCE = 0.2;
     private final ArrayList<Car> opponentChoices = new ArrayList<>();
     private final ArrayList<Car> carStandings = new ArrayList<>();
     private final ArrayList<Car> sortedCars = new ArrayList<>();
@@ -33,10 +35,13 @@ public class RaceService {
     private Player player;
     private AnimationTimer timer;
     private long time;
+    private int minutesElapsed = 0;
+    private int randomDelay;
     private Runnable onFinished;
     private Runnable onUpdate;
 
     public RaceService(Race race, Player player) {
+        randomDelay = randInt(0, 30);
         selectedRace = race;
         time = 0;
         timer = new AnimationTimer() {
@@ -165,7 +170,44 @@ public class RaceService {
         double closestFuelStop = getClosestFuelStop(playerCar.getSelectedRoute(),
                 playerCar.getTotalDistanceTravelled()) * 1000;
         moveCars(carsToRemove);
+        minutesElapsed++;
         sortedCars.sort(Comparator.comparingDouble(Car::getRacePercentage).reversed());
+        if (minutesElapsed > selectedRace.getDuration() * 60) {
+            System.out.println("The time limit for this race has been exceeded");
+            stopRace();
+            player.completeRace();
+        }
+        if (minutesElapsed == 60 + randomDelay) {
+            for (int i = 0; i < selectedRace.getSelectedRoute().getDifficulty(); i++) {
+                if (!breakdownCheck()) {
+                    System.out.println("Your car could not handle the route and broke down");
+                    stopRace();
+                    player.completeRace();
+                    break;
+                }
+            }
+            if (randDouble(0, 1) < WEATHER_EVENT_CHANCE) {
+                if (selectedRace.getSelectedRoute().getWeatherEvent() != null) {
+                    String eventString = String.format(
+                            "The %s route has been closed due to %s. You and %d cars have been forced to retire from" + " the race",
+                            selectedRace.getSelectedRoute().getName(),
+                            selectedRace.getSelectedRoute().getWeatherEvent(), sortedCars.stream()
+                                    .filter(car -> car.getSelectedRoute() == selectedRace.getSelectedRoute())
+                                    .count() - 1);
+                    System.out.println(eventString);
+                    stopRace();
+                    player.completeRace();
+                }
+            } else if (randDouble(0, 1) < STRANDED_TRAVELLER_CHANCE) {
+                System.out.println(
+                        "You see someone waving at you on the side of the road. Do you stop and pick them up?");
+                // I would use an alert here, but it does not want to work with the current setup
+                // Hopefully when this is integrated with the main branch I'll find a way
+                // The main problem is alerts belong on the JavaFX application thread, but then they won't block the
+                // current thread like we need them to. If we put them on this thread instead, they block execution
+                // but don't actually show up
+            }
+        }
         if (playerCar.getTotalDistanceTravelled() > closestFuelStop) {  // check if player crossed over a fuel stop
             if (shouldPit) {
                 System.out.println("You decided to pit");
@@ -185,9 +227,11 @@ public class RaceService {
             System.out.printf("You earned %s for finishing at position %d\n", df.format(prizeMoney), position);
             player.addMoney(prizeMoney);
             stopRace();
+            player.completeRace();
         } else if (playerCar.getRangeRemaining() <= 0) {
             System.out.println("You ran out of fuel :(");
             stopRace();
+            player.completeRace();
         }
     }
 
@@ -225,7 +269,7 @@ public class RaceService {
 
     private double getClosestFuelStop(Route selected, double distanceTravelled) {
         double distanceTravelledKm = distanceTravelled / 1000;
-        double closestStop = selected.getFuelStops().getLast();
+        double closestStop = Double.MAX_VALUE;
         double minDistance = Double.MAX_VALUE;
         for (double stop : selected.getFuelStops()) {
             if (stop < distanceTravelledKm) {
@@ -238,6 +282,12 @@ public class RaceService {
             }
         }
         return closestStop;
+    }
+
+    private boolean breakdownCheck() {
+        double reliabilityThreshold = playerCar.getReliability() / 100;
+        double breakdown = randDouble(0, 1);
+        return breakdown < reliabilityThreshold;
     }
 
     private void countdown() {

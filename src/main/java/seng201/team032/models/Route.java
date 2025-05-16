@@ -10,9 +10,10 @@ import java.util.ArrayList;
  */
 public class Route implements Serializable {
     @Serial
-    private static final long serialVersionUID = 8481523501723290788L;
+    private static final long serialVersionUID = 4787652197191630079L;
     private final String description;
     private final String name;
+    private final String weatherEvent;
     private final double distance;
     private final int difficulty;
     private final ArrayList<Double> fuelStops = new ArrayList<>();
@@ -26,9 +27,10 @@ public class Route implements Serializable {
      * @param distance    the distance in kilometres
      * @param difficulty  estimated difficulty on a scale from 1 to 5
      */
-    public Route(String name, String description, double distance, int difficulty, double curviness) {
+    public Route(String name, String description, String weatherEvent, double distance, int difficulty, double curviness) {
         this.name = name;
         this.description = description;
+        this.weatherEvent = weatherEvent;
         this.distance = distance;
         this.difficulty = difficulty;
         this.curviness = curviness;
@@ -62,6 +64,9 @@ public class Route implements Serializable {
         fuelStops.add(position);
     }
 
+    public String getWeatherEvent() {
+        return weatherEvent;
+    }
 
     public double getCurviness() {
         return curviness;

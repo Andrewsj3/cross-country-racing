@@ -24,6 +24,7 @@ public class Player {
     private Car activeCar;
     private String name;
     private int seasonLength;
+    private int raceNumber = 1;
     private Race selectedRace;
 
     /**
@@ -46,6 +47,14 @@ public class Player {
      */
     public String getName() {
         return name;
+    }
+
+    public int getRaceNumber() {
+        return raceNumber;
+    }
+
+    public void completeRace() {
+        ++raceNumber;
     }
 
     /**

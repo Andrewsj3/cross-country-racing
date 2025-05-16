@@ -1,7 +1,10 @@
 package seng201.team032.gui;
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import seng201.team032.models.Car;
 import seng201.team032.models.Player;
@@ -27,13 +30,28 @@ public class MainController extends WindowController {
     public void init() {
         Player player = getPlayer();
         Car car = player.getActiveCar();
-        labelStatus.setText(
-                player.getName()
-                + "\n$" + String.format("%,d", player.getMoney())
-                + "\n" + (car != null ? car.name : "No car")
-        );
-        labelRaceCount.setText("Race 1/" + player.getSeasonLength());
+        labelStatus.setText(player.getName() + "\n$" + String.format("%,d",
+                player.getMoney()) + "\n" + (car != null ? car.name : "No car"));
+        labelRaceCount.setText(String.format("Race %d/%d", player.getRaceNumber(), player.getSeasonLength()));
         buttonRace.setDisable(car == null);
+        if (player.getRaceNumber() > player.getSeasonLength()) {  // > instead of >= since raceNumber starts at 1
+            Platform.runLater(this::endGame);  // we also need to wait for main UI to load otherwise this doesn't work
+        }
+    }
+
+    private void endGame() {
+        Player player = getPlayer();
+        String alertString = String.format("""
+                        You have completed Cross Country Racing!
+                        Name: %s
+                        Season length: %d
+                        Races completed: %d/%d
+                        Total prize money: %d""", player.getName(), player.getSeasonLength(),
+                player.getRaceNumber()-1,
+                player.getSeasonLength(), player.getTotalPrizeMoney());
+        Alert alert = new Alert(Alert.AlertType.INFORMATION, alertString, ButtonType.OK);
+        alert.showAndWait();
+        quitApplication();
     }
 
     /**

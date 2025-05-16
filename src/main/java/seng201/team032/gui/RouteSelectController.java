@@ -49,7 +49,7 @@ public class RouteSelectController extends WindowController {
         labelRouteName.setText("Selected Route: " + selected.getName());
         labelDescription.setText("Description: " + selected.getDescription());
         labelDistance.setText("Distance: " + selected.getDistance() + "km");
-        labelDifficulty.setText("Difficulty: " + selected.getDifficulty() + "/5");
+        labelDifficulty.setText("Difficulty: " + selected.getDifficulty() + "/3");
         labelNumFuelStops.setText("# Fuel Stops: " + selected.getFuelStops().size());
         labelFuelStopDistance.setText("Fuel Stop Distance: " + selected.getFuelStopDistance() + "km");
     }
