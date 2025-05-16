@@ -25,6 +25,7 @@ public class RaceController extends WindowController {
     private static final int REFUEL_FACTOR = 50000;  // Every 50000m travelled will cause the car to spend an extra
     // minute refuelling
     private static final double WEATHER_EVENT_CHANCE = 0.1;
+    private static final double STRANDED_TRAVELLER_CHANCE = 0.2;
     private final ArrayList<Car> opponentChoices = new ArrayList<>();
     private final ArrayList<Car> carStandings = new ArrayList<>();
     private final ArrayList<Car> sortedCars = new ArrayList<>();
@@ -167,6 +168,14 @@ public class RaceController extends WindowController {
                     stopRace();
                     getPlayer().completeRace();
                 }
+            } else if (getGameApplication().randDouble(0, 1) < STRANDED_TRAVELLER_CHANCE) {
+                System.out.println(
+                        "You see someone waving at you on the side of the road. Do you stop and pick them up?");
+                // I would use an alert here, but it does not want to work with the current setup
+                // Hopefully when this is integrated with the main branch I'll find a way
+                // The main problem is alerts belong on the JavaFX application thread, but then they won't block the
+                // current thread like we need them to. If we put them on this thread instead, they block execution
+                // but don't actually show up
             }
         }
         if (playerCar.getTotalDistanceTravelled() > closestFuelStop) {  // check if player crossed over a fuel stop
