@@ -28,7 +28,7 @@ public class RaceController extends WindowController {
     @FXML
     private ListView<String> listView;
 
-    private Image pitStop = new Image(getClass().getResourceAsStream("/sprites/pitstop.png"));
+    private Image spriteFuelStop = new Image(getClass().getResourceAsStream("/sprites/fuelstop.png"));
 
     public void init(Race race) {
         this.race = race;
@@ -56,7 +56,7 @@ public class RaceController extends WindowController {
             gc.setLineWidth(1);
             gc.strokeLine(left + 5, y + 5, left + 5 + w, y + 5);
             for (double fuelStop : route.getFuelStops()) {
-                gc.drawImage(pitStop, left + 5 + (w - 8) * fuelStop / route.getDistance() - 4, y - 4);
+                gc.drawImage(spriteFuelStop, left + 5 + (w - 8) * fuelStop / route.getDistance() - 4, y - 4);
             }
             y += spacing;
         }
