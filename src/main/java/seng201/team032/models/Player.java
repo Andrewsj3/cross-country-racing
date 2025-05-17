@@ -63,12 +63,16 @@ public class Player {
     /**
      * Get the current race of the season, i.e. 1st race, 2nd race, etc.
      *
-     * @return
+     * @return The current race of the season
      */
     public int getRaceNumber() {
         return raceNumber;
     }
 
+    /**
+     * Gets the 'net worth' of the player - how much money they have + value of all owned cars and tuning parts
+     * @return Player's 'net worth'
+     */
     public int getNetWorth() {
         int netWorth = getMoney();
         for (Item item: items) {
