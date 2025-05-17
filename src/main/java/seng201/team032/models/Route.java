@@ -27,7 +27,8 @@ public class Route implements Serializable {
      * @param distance    the distance in kilometres
      * @param difficulty  estimated difficulty on a scale from 1 to 5
      */
-    public Route(String name, String description, String weatherEvent, double distance, int difficulty, double curviness) {
+    public Route(String name, String description, String weatherEvent, double distance, int difficulty,
+                 double curviness) {
         this.name = name;
         this.description = description;
         this.weatherEvent = weatherEvent;
@@ -36,6 +37,12 @@ public class Route implements Serializable {
         this.curviness = curviness;
     }
 
+    /**
+     * Reads a route from disk
+     *
+     * @param filename the file to read from
+     * @return A new route
+     */
     public static Route readFromDisk(String filename) {
         try (FileInputStream fstream = new FileInputStream(
                 filename); ObjectInputStream objReader = new ObjectInputStream(fstream)) {
@@ -64,16 +71,36 @@ public class Route implements Serializable {
         fuelStops.add(position);
     }
 
+    /**
+     * Gets the string used for weather events if applicable, returns null otherwise
+     *
+     * @return The weather event associated with this route
+     */
     public String getWeatherEvent() {
         return weatherEvent;
     }
 
+    /**
+     * Gets the curviness of the route, which affects the car's speed based on its handling
+     *
+     * @return The curviness of the route
+     */
     public double getCurviness() {
         return curviness;
     }
 
     /**
+     * Gets the distance between fuel stops, which are equally spaced
+     *
+     * @return Distance between fuel stops
+     */
+    public double getFuelStopDistance() {
+        return fuelStops.getFirst();
+    }
+
+    /**
      * Populates the route with periodic fuel stops
+     *
      * @param kmSeparation Separation between fuel stops in kilometres
      */
     public void setFuelStopDistance(double kmSeparation) {
@@ -81,10 +108,6 @@ public class Route implements Serializable {
         for (double i = kmSeparation; /*Avoid adding a fuel stop right away*/ i < this.distance; i += kmSeparation) {
             addFuelStop(i);
         }
-    }
-
-    public double getFuelStopDistance() {
-        return fuelStops.getFirst();
     }
 
     /**
@@ -123,7 +146,11 @@ public class Route implements Serializable {
         return name;
     }
 
-
+    /**
+     * Writes the current object to disk
+     *
+     * @param filename The file to write to
+     */
     public void writeToDisk(String filename) {
         try (FileOutputStream fstream = new FileOutputStream(
                 filename); ObjectOutputStream ostream = new ObjectOutputStream(fstream)) {
