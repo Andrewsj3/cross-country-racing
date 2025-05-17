@@ -16,7 +16,7 @@ import java.util.regex.Pattern;
  * @author jan169
  */
 public class Player {
-    private final int totalPrizeMoney;
+    private int totalPrizeMoney;
     private final IntegerProperty money;
     private final ArrayList<Car> cars;
     private final ArrayList<TuningPart> tuningParts;
@@ -67,6 +67,14 @@ public class Player {
      */
     public int getRaceNumber() {
         return raceNumber;
+    }
+
+    public int getNetWorth() {
+        int netWorth = getMoney();
+        for (Item item: items) {
+            netWorth += item.getSellPrice();
+        }
+        return netWorth;
     }
 
     /**
@@ -121,6 +129,10 @@ public class Player {
      */
     public void setMoney(int val) {
         money.set(val);
+    }
+
+    public void addTotalPrizeMoney(int money) {
+        totalPrizeMoney += money;
     }
 
     /**

@@ -9,6 +9,8 @@ import javafx.scene.control.Label;
 import seng201.team032.models.Car;
 import seng201.team032.models.Player;
 
+import java.text.DecimalFormat;
+
 /**
  * Controller for the main.fxml window
  *
@@ -34,7 +36,9 @@ public class MainController extends WindowController {
                 player.getMoney()) + "\n" + (car != null ? car.name : "No car"));
         labelRaceCount.setText(String.format("Race %d/%d", player.getRaceNumber(), player.getSeasonLength()));
         buttonRace.setDisable(car == null);
-        if (player.getRaceNumber() > player.getSeasonLength()) {  // > instead of >= since raceNumber starts at 1
+        if (player.getRaceNumber() > player.getSeasonLength() || player.getNetWorth() < 3000) {
+            // > instead of >= since raceNumber starts at 1
+            // 3000 is the cost of the cheapest car in the shop
             Platform.runLater(this::endGame);  // we also need to wait for main UI to load otherwise this doesn't work
         }
     }
@@ -42,16 +46,18 @@ public class MainController extends WindowController {
     /**
      * When the game ends, display an Alert that summarizes the player's achievements
      */
-    private void endGame() {
+    @FXML
+    public void endGame() {
         Player player = getPlayer();
+        DecimalFormat df = new DecimalFormat("$##,###");
         String alertString = String.format("""
                         You have completed Cross Country Racing!
                         Name: %s
                         Season length: %d
                         Races completed: %d/%d
-                        Total prize money: %d""", player.getName(), player.getSeasonLength(),
-                player.getRaceNumber()-1,
-                player.getSeasonLength(), player.getTotalPrizeMoney());
+                        Total prize money: %s""", player.getName(), player.getSeasonLength(),
+                player.getRaceNumber() - 1,
+                player.getSeasonLength(), df.format(player.getTotalPrizeMoney()));
         Alert alert = new Alert(Alert.AlertType.INFORMATION, alertString, ButtonType.OK);
         alert.showAndWait();
         quitApplication();
@@ -76,7 +82,6 @@ public class MainController extends WindowController {
     /**
      * Exits the application.
      */
-    @FXML
     public void quitApplication() {
         this.getGameApplication().getStage().close();
     }

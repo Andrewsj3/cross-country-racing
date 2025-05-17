@@ -297,9 +297,10 @@ public class RaceService {
             carStandings.addAll(sortedCars);
             printStandings();
             DecimalFormat df = new DecimalFormat("$##,###");
-            double prizeMoney = calculatePrizeMoney(selectedRace.getPrizeMoney(), position);
+            int prizeMoney = calculatePrizeMoney(selectedRace.getPrizeMoney(), position);
             System.out.printf("You earned %s for finishing at position %d\n", df.format(prizeMoney), position);
             player.addMoney(prizeMoney);
+            player.addTotalPrizeMoney(prizeMoney);
             stopRace();
         } else if (playerCar.getRangeRemaining() <= 0) {
             onEvent.accept("You ran out of fuel and had to retire from the race", null);
@@ -374,11 +375,11 @@ public class RaceService {
      * @param position  The position the player finished in
      * @return How much prize money the player should receive
      */
-    private double calculatePrizeMoney(double prizePool, int position) {
+    private int calculatePrizeMoney(double prizePool, int position) {
         if (position <= 0) {
             throw new IllegalArgumentException("Position must be at least 1");
         }
-        return prizePool * (1 / (double) position);
+        return (int)(prizePool * (1 / (double) position));
     }
 
     /**
