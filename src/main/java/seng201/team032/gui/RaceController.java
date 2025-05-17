@@ -4,46 +4,64 @@ import javafx.fxml.FXML;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Button;
+import javafx.scene.control.ListView;
+import javafx.scene.image.Image;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import seng201.team032.models.Car;
 import seng201.team032.models.Race;
+import seng201.team032.models.Route;
 import seng201.team032.services.RaceService;
 
 /**
  * Controller for the actual racing UI (main_race.fxml).
  */
 public class RaceController extends WindowController {
-    RaceService raceService;
+    private RaceService raceService;
+    private Race race;
     @FXML
     private Button buttonStop;
     @FXML
     private VBox vbox;
     @FXML
     private Canvas canvas;
+    @FXML
+    private ListView<String> listView;
+
+    private Image pitStop = new Image(getClass().getResourceAsStream("/sprites/pitstop.png"));
 
     public void init(Race race) {
+        this.race = race;
         raceService = new RaceService(race, getPlayer());
         raceService.setOnFinished(getGameApplication()::goToMain);
-        raceService.setOnUpdate(() -> {
-            drawCars();
-        });
+        raceService.setOnUpdate(this::update);
         getGameApplication().getStage().setOnCloseRequest(windowEvent -> stopRace());
         buttonStop.setOnAction(actionEvent -> stopRace());
     }
 
-    private void drawCars() {
+    private void update() {
+        listView.getItems().clear();
         GraphicsContext gc = canvas.getGraphicsContext2D();
         gc.clearRect(0, 0, canvas.getWidth(), canvas.getHeight());
         gc.setFill(Color.BLACK);
         gc.setStroke(Color.BLACK);
+        double spacing = (canvas.getHeight() - 20) / race.getRoutes().size();
+        double left = 0.4 * canvas.getWidth();
+        double w = canvas.getWidth() - left - 10;
         double y = 5;
         double x;
-        double left = 0.5 * canvas.getWidth();
-        double w = canvas.getWidth() - left - 10;
+        for (Route route : race.getRoutes()) {
+            gc.setLineWidth(0.5);
+            gc.strokeText(route.getName(), 5, y + 8);
+            gc.setLineWidth(1);
+            gc.strokeLine(left + 5, y + 5, left + 5 + w, y + 5);
+            for (double fuelStop : route.getFuelStops()) {
+                gc.drawImage(pitStop, left + 5 + (w - 8) * fuelStop / route.getDistance() - 4, y - 4);
+            }
+            y += spacing;
+        }
         int finished = raceService.getCarStandings().size();
         int numCars = finished + raceService.getSortedCars().size();
-        double spacing = (canvas.getHeight() - 20)/(numCars - 1);
         for (int i = 0; i < numCars; i++) {
             Car car;
             String text;
@@ -62,13 +80,10 @@ public class RaceController extends WindowController {
                         car.getRacePercentage()
                 );
             }
-            gc.setLineWidth(0.5);
-            gc.strokeText(text, 5, y + 8);
-            x = left + 5 + (w - 10) * (car.getTotalDistanceTravelled()/(car.getSelectedRoute().getDistance()*1000));
-            gc.setLineWidth(1);
-            gc.strokeLine(left + 5, y + 5, left + 5 + w, y + 5);
+            y = 5 + spacing * race.getRoutes().indexOf(car.getSelectedRoute());
+            x = left + 5 + (w - 10) * (car.getTotalDistanceTravelled() / (car.getSelectedRoute().getDistance() * 1000));
             gc.fillOval(x, y, 10, 10);
-            y += spacing;
+            listView.getItems().add(text);
         }
     }
 
