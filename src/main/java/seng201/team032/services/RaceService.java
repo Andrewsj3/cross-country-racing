@@ -206,6 +206,105 @@ public class RaceService {
     }
 
     /**
+     * Checks if the car should break down. Likelihood increases with route difficulty
+     *
+     * @return Whether the car should break down
+     */
+    private boolean checkBreakDownEvent() {
+        boolean breakdownOccurred = false;
+        for (int i = 0; i < selectedRace.getSelectedRoute().getDifficulty(); i++) {
+            if (!breakdownCheck()) {
+                breakdownOccurred = true;
+                if (player.getMoney() < 500) {
+                    onEvent.accept(
+                            "Your car could not handle the route and broke down. Unfortunately, you do not have " +
+                                    "enough money for repairs, so you have been forced to retire from the race.",
+                            null);
+                    stopRace();
+                } else {
+                    onEvent.accept(
+                            "Your car could not handle the route and broke down. However, you can pay $500 and " +
+                                    "lose 10 minutes for repairs",
+                            (accept) -> {
+                                if (accept) {
+                                    player.setMoney(player.getMoney() - 500);
+                                    pitDuration = 10;
+                                } else {
+                                    stopRace();
+                                }
+                            });
+                }
+                break;
+            }
+        }
+        return breakdownOccurred;
+    }
+
+    /**
+     * Creates a weather event if the selected route supports it, otherwise does nothing
+     */
+    private void weatherEvent(Route selected) {
+        if (selected.getWeatherEvent() != null) {
+            String eventString = String.format(
+                    "The %s route has been closed due to %s. You and %d cars have been forced to retire from the race",
+                    selected.getName(), selected.getWeatherEvent(),
+                    sortedCars.stream()
+                            .filter(car -> car.getSelectedRoute() == selected)
+                            .count() - 1);
+            onEvent.accept(eventString, null);
+            stopRace();
+        }
+    }
+
+    /**
+     * Creates a traveller event
+     */
+    private void travellerEvent() {
+        onEvent.accept("You see someone waving at you on the side of the road. Do you stop and pick them up?",
+                (accept) -> {
+                    if (accept) {
+                        player.setMoney(player.getMoney() + 750);
+                        pitDuration = 5;
+                    }
+                });
+    }
+
+    /**
+     * Refuels the car if the player decided to pit
+     */
+    private void checkShouldPit() {
+        if (shouldPit) {
+            System.out.println("You decided to pit");
+            double rangeToRefuel = playerCar.getMaxRange() * 1000 - playerCar.getRangeRemaining();
+            pitDuration = (int) (rangeToRefuel / REFUEL_FACTOR) + 1; // ensure player pits for at least 1 minute
+            playerCar.setRangeRemaining(playerCar.getMaxRange() * 1000);
+            System.out.printf("Pitting for %d minutes\n", pitDuration);
+        } else {
+            System.out.println("You decided not to pit");
+        }
+    }
+
+    /**
+     * Checks whether the player completed the race or ran out of fuel
+     * @param selected The selecter route
+     */
+    private void checkRaceCompletion(Route selected) {
+        if (playerCar.getTotalDistanceTravelled() >= selected.getDistance() * 1000) {
+            carStandings.addAll(sortedCars);
+            printStandings();
+            DecimalFormat df = new DecimalFormat("$##,###");
+            double prizeMoney = calculatePrizeMoney(selectedRace.getPrizeMoney(), position);
+            System.out.printf("You earned %s for finishing at position %d\n", df.format(prizeMoney), position);
+            player.addMoney(prizeMoney);
+            stopRace();
+        } else if (playerCar.getRangeRemaining() <= 0) {
+            onEvent.accept("You ran out of fuel and had to retire from the race", null);
+            stopRace();
+        }
+
+    }
+
+    /**
      * Function that gets called every tick and is responsible for simulating the race
      */
     private void mainLoop() {
@@ -221,77 +320,17 @@ public class RaceService {
             stopRace();
         }
         if (minutesElapsed == 60 + randomDelay) {
-            boolean breakdownOccurred = false;
-            for (int i = 0; i < selectedRace.getSelectedRoute().getDifficulty(); i++) {
-                if (!breakdownCheck()) {
-                    breakdownOccurred = true;
-                    if (player.getMoney() < 500) {
-                        onEvent.accept(
-                                "Your car could not handle the route and broke down. Unfortunately, you do not have " + "enough money for repairs, so you have been forced to retire from the race.",
-                                null);
-                        stopRace();
-                    } else {
-                        onEvent.accept(
-                                "Your car could not handle the route and broke down. However, you can pay $500 and " + "lose 10 minutes for repairs",
-                                (accept) -> {
-                                    if (accept) {
-                                        player.setMoney(player.getMoney() - 500);
-                                        pitDuration = 10;
-                                    } else {
-                                        stopRace();
-                                    }
-                                });
-                    }
-                    break;
-                }
-            }
+            boolean breakdownOccurred = checkBreakDownEvent();
             if (!breakdownOccurred && randDouble(0, 1) < WEATHER_EVENT_CHANCE) {
-                if (selectedRace.getSelectedRoute().getWeatherEvent() != null) {
-                    String eventString = String.format(
-                            "The %s route has been closed due to %s. You and %d cars have been forced to retire from "
-                                    + " the race",
-                            selectedRace.getSelectedRoute().getName(),
-                            selectedRace.getSelectedRoute().getWeatherEvent(), sortedCars.stream()
-                                    .filter(car -> car.getSelectedRoute() == selectedRace.getSelectedRoute())
-                                    .count() - 1);
-//                    System.out.println(eventString);
-                    onEvent.accept(eventString, null);
-                    stopRace();
-                    return;
-                }
+                weatherEvent(selected);
             } else if (randDouble(0, 1) < STRANDED_TRAVELLER_CHANCE) {
-                onEvent.accept("You see someone waving at you on the side of the road. Do you stop and pick them up?",
-                        (accept) -> {
-                            if (accept) {
-                                player.setMoney(player.getMoney() + 750);
-                                pitDuration = 5;
-                            }
-                        });
+                travellerEvent();
             }
         }
         if (playerCar.getTotalDistanceTravelled() > closestFuelStop) {  // check if player crossed over a fuel stop
-            if (shouldPit) {
-                System.out.println("You decided to pit");
-                double rangeToRefuel = playerCar.getMaxRange() * 1000 - playerCar.getRangeRemaining();
-                pitDuration = (int) (rangeToRefuel / REFUEL_FACTOR) + 1; // ensure player pits for at least 1 minute
-                playerCar.setRangeRemaining(playerCar.getMaxRange() * 1000);
-                System.out.printf("Pitting for %d minutes\n", pitDuration);
-            } else {
-                System.out.println("You decided not to pit");
-            }
+            checkShouldPit();
         }
-        if (playerCar.getTotalDistanceTravelled() >= selected.getDistance() * 1000) {
-            carStandings.addAll(sortedCars);
-            printStandings();
-            DecimalFormat df = new DecimalFormat("$##,###");
-            double prizeMoney = calculatePrizeMoney(selectedRace.getPrizeMoney(), position);
-            System.out.printf("You earned %s for finishing at position %d\n", df.format(prizeMoney), position);
-            player.addMoney(prizeMoney);
-            stopRace();
-        } else if (playerCar.getRangeRemaining() <= 0) {
-            onEvent.accept("You ran out of fuel and had to retire from the race", null);
-            stopRace();
-        }
+        checkRaceCompletion(selected);
     }
 
     /**
