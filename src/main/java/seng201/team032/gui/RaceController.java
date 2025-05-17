@@ -97,6 +97,11 @@ public class RaceController extends WindowController {
         for (Car car : raceService.getSortedCars()) {
             y = 5 + spacing * race.getRoutes().indexOf(car.getSelectedRoute());
             x = left + 5 + (w - 10) * (car.getTotalDistanceTravelled() / (car.getSelectedRoute().getDistance() * 1000));
+            if (car == getPlayer().getActiveCar()) {
+                gc.setFill(Color.BLUE);
+            } else {
+                gc.setFill(Color.BLACK);
+            }
             gc.fillOval(x, y, 10, 10);
         }
     }

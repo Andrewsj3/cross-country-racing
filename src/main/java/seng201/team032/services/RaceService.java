@@ -268,6 +268,7 @@ public class RaceService {
                 (accept) -> {
                     if (accept) {
                         player.setMoney(player.getMoney() + 750);
+                        player.addTotalPrizeMoney(750);
                         pitDuration = 5;
                     }
                 });
@@ -290,7 +291,7 @@ public class RaceService {
 
     /**
      * Checks whether the player completed the race or ran out of fuel
-     * @param selected The selecter route
+     * @param selected The selected route
      */
     private void checkRaceCompletion(Route selected) {
         if (playerCar.getTotalDistanceTravelled() >= selected.getDistance() * 1000) {
