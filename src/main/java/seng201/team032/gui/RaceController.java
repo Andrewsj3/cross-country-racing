@@ -55,9 +55,26 @@ public class RaceController extends WindowController {
         int mins = time % 60;
         labelTime.setText(String.format("Time: %02d:%02d", hours, mins));
         labelRange.setText(String.format("Range: %.0f km", getPlayer().getActiveCar().getRangeRemaining() / 1000));
-
+        drawCars();
         listView.getItems().clear();
+        int i = 1;
+        for (Car car : raceService.getCarStandings()) {
+            String text = String.format("%s: Finished at #%d", car.name, i + 1);
+            listView.getItems().add(text);
+            i++;
+        }
+        for (Car car : raceService.getSortedCars()) {
+            String text = String.format("%s: %.0fm / %.0fm (%.1f%%)\n",
+                        car.name + (car == getPlayer().getActiveCar() ? " (You)" : ""), car.getTotalDistanceTravelled(),
+                        car.getSelectedRoute().getDistance() * 1000, car.getRacePercentage());
+            listView.getItems().add(text);
+        }
+    }
 
+    /**
+     * Visually displays the current progress of each car still racing
+     */
+    private void drawCars() {
         GraphicsContext gc = canvas.getGraphicsContext2D();
         gc.clearRect(0, 0, canvas.getWidth(), canvas.getHeight());
         gc.setFill(Color.BLACK);
@@ -77,24 +94,10 @@ public class RaceController extends WindowController {
             }
             y += spacing;
         }
-        int finished = raceService.getCarStandings().size();
-        int numCars = finished + raceService.getSortedCars().size();
-        for (int i = 0; i < numCars; i++) {
-            Car car;
-            String text;
-            if (i < finished) {
-                car = raceService.getCarStandings().get(i);
-                text = String.format("%s: Finished at #%d", car.name, i + 1);
-            } else {
-                car = raceService.getSortedCars().get(i - finished);
-                text = String.format("%s: %.0fm / %.0fm (%.1f%%)\n",
-                        car.name + (car == getPlayer().getActiveCar() ? " (You)" : ""), car.getTotalDistanceTravelled(),
-                        car.getSelectedRoute().getDistance() * 1000, car.getRacePercentage());
-            }
+        for (Car car : raceService.getSortedCars()) {
             y = 5 + spacing * race.getRoutes().indexOf(car.getSelectedRoute());
             x = left + 5 + (w - 10) * (car.getTotalDistanceTravelled() / (car.getSelectedRoute().getDistance() * 1000));
             gc.fillOval(x, y, 10, 10);
-            listView.getItems().add(text);
         }
     }
 
