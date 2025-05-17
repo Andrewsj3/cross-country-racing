@@ -11,10 +11,12 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
+/**
+ * Controller responsible for letting the player select the desired race
+ */
 public class PreRaceController extends WindowController {
     private static final int NUM_RACES = 6;
     private static final String RACES_PATH = "src/main/resources/races/";
-    private Race selected;
     private final ArrayList<Race> races = new ArrayList<>();
     private List<Label> names;
     private List<Label> distances;
@@ -122,6 +124,9 @@ public class PreRaceController extends WindowController {
         }
     }
 
+    /**
+     * Reads races stored on disk and stores them for future use
+     */
     private void populateRaces() {
         File dir = new File(RACES_PATH);
         for (File child : dir.listFiles()) {
@@ -132,10 +137,16 @@ public class PreRaceController extends WindowController {
         races.sort(Comparator.comparingInt(Race::getPrizeMoney));
     }
 
+    /**
+     * Goes to the route selection screen after player picks a race
+     */
     public void goToRouteSelect() {
         getGameApplication().goToRouteSelect();
     }
 
+    /**
+     * Goes back to the main screen
+     */
     public void goBack() {
         getGameApplication().goToMain();
     }

@@ -92,6 +92,9 @@ public class GarageController extends WindowController {
         listViewCars.refresh();
     }
 
+    /**
+     * Gets the currently active car and goes to the upgrade screen
+     */
     public void upgrade() {
         Car car = listViewCars.getSelectionModel().getSelectedItem();
         if (car != null)

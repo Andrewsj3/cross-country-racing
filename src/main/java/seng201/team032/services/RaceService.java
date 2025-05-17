@@ -1,6 +1,7 @@
 package seng201.team032.services;
 
 import javafx.animation.AnimationTimer;
+import seng201.team032.gui.RaceController;
 import seng201.team032.models.Car;
 import seng201.team032.models.Player;
 import seng201.team032.models.Race;
@@ -43,6 +44,12 @@ public class RaceService {
     private Runnable onUpdate;
     private BiConsumer<String, Consumer<Boolean>> onEvent;
 
+    /**
+     * Creates a new RaceService with the selected race and a reference to the player
+     *
+     * @param race   The selected race
+     * @param player A reference to the player
+     */
     public RaceService(Race race, Player player) {
         randomDelay = randInt(0, 30);
         selectedRace = race;
@@ -72,18 +79,36 @@ public class RaceService {
         timer.start();
     }
 
+    /**
+     * Sets the method to be called when an update is requested
+     *
+     * @param runnable The method to be run
+     */
     public void setOnUpdate(Runnable runnable) {
         onUpdate = runnable;
     }
 
+    /**
+     * Sets the method to be called when a special event happens
+     *
+     * @param event The method to be run
+     */
     public void setOnEvent(BiConsumer<String, Consumer<Boolean>> event) {
         onEvent = event;
     }
 
+    /**
+     * Sets the method to be called when the race has completed
+     *
+     * @param runnable The method to be run
+     */
     public void setOnFinished(Runnable runnable) {
         onFinished = runnable;
     }
 
+    /**
+     * Reads cars from disk for future use
+     */
     private void populateOpponents() {
         File dir = new File(CARS_PATH);
         for (File child : dir.listFiles()) {
@@ -94,6 +119,9 @@ public class RaceService {
         opponentChoices.sort(Comparator.comparingInt(Car::getCost));
     }
 
+    /**
+     * Selects amount and type of opponents depending on selected race
+     */
     private void selectOpponents() {
         sortedCars.clear();
         int lowerBound, upperBound;
@@ -177,6 +205,9 @@ public class RaceService {
         }
     }
 
+    /**
+     * Function that gets called every tick and is responsible for simulating the race
+     */
     private void mainLoop() {
         ArrayList<Car> carsToRemove = new ArrayList<>();
         Route selected = selectedRace.getSelectedRoute();
@@ -263,6 +294,12 @@ public class RaceService {
         }
     }
 
+    /**
+     * Prints the final race standings to the console, this and related functions will be removed later
+     *
+     * @deprecated
+     */
+    @Deprecated
     private void printStandings() {
         for (int i = 0; i < carStandings.size(); ++i) {
             String position = String.valueOf(i + 1);
@@ -287,6 +324,13 @@ public class RaceService {
         }
     }
 
+    /**
+     * Calculates how much prize money the player should win based on their finishing position
+     *
+     * @param prizePool How much prize money this race awards
+     * @param position  The position the player finished in
+     * @return How much prize money the player should receive
+     */
     private double calculatePrizeMoney(double prizePool, int position) {
         if (position <= 0) {
             throw new IllegalArgumentException("Position must be at least 1");
@@ -294,6 +338,13 @@ public class RaceService {
         return prizePool * (1 / (double) position);
     }
 
+    /**
+     * Gets the closest fuel stop that the player has not already passed
+     *
+     * @param selected          The selected route
+     * @param distanceTravelled How far the player has travelled
+     * @return The position of the closest fuel stop
+     */
     private double getClosestFuelStop(Route selected, double distanceTravelled) {
         double distanceTravelledKm = distanceTravelled / 1000;
         double closestStop = Double.MAX_VALUE;
@@ -311,40 +362,51 @@ public class RaceService {
         return closestStop;
     }
 
+    /**
+     * Checks if the player should suffer a breakdown. Chance is inversely proportional to the car's reliability
+     *
+     * @return Whether the car should break down
+     */
     private boolean breakdownCheck() {
         double reliabilityThreshold = playerCar.getReliability() / 100;
         double breakdown = randDouble(0, 1);
         return breakdown < reliabilityThreshold;
     }
 
-    private void countdown() {
-        try {
-            System.out.println("3...");
-            Thread.sleep(1000);
-            System.out.println("2...");
-            Thread.sleep(1000);
-            System.out.println("1...");
-            Thread.sleep(1000);
-            System.out.println("Go!");
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
+    /**
+     * Stops the race immediately
+     */
     public void stopRace() {
         player.completeRace();
         timer.stop();
         onFinished.run();
     }
 
+    /**
+     * @see RaceController#toggleShouldPit()
+     */
     public void toggleShouldPit() {
         shouldPit = !shouldPit;
     }
 
+    /**
+     * Returns random integer between <code>low</code> and <code>high</code> inclusive
+     *
+     * @param low  Lower bound
+     * @param high Upper bound
+     * @return Random integer
+     */
     private int randInt(int low, int high) {
         return rand.nextInt((high - low) + 1) + low;
     }
 
+    /**
+     * Returns random double between <code>low</code> and <code>high</code> inclusive
+     *
+     * @param low  Lower bound
+     * @param high Upper bound
+     * @return Random integer
+     */
     private double randDouble(double low, double high) {
         return rand.nextDouble(high - low) + low;
     }

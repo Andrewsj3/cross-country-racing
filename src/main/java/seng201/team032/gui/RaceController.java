@@ -22,10 +22,12 @@ public class RaceController extends WindowController {
     @FXML
     private Button buttonStop;
     @FXML
-    private VBox vbox;
-    @FXML
     private Canvas canvas;
 
+    /**
+     * Creates and configures a new RaceService
+     * @param race The race selected by the player
+     */
     public void init(Race race) {
         raceService = new RaceService(race, getPlayer());
         raceService.setOnFinished(getGameApplication()::goToMain);
@@ -37,6 +39,9 @@ public class RaceController extends WindowController {
         buttonStop.setOnAction(actionEvent -> stopRace());
     }
 
+    /**
+     * Displays the current progress of each car, with both text and graphics
+     */
     private void drawCars() {
         GraphicsContext gc = canvas.getGraphicsContext2D();
         gc.clearRect(0, 0, canvas.getWidth(), canvas.getHeight());
@@ -90,11 +95,17 @@ public class RaceController extends WindowController {
         alert.show();
     }
 
+    /**
+     * Stops the race immediately
+     */
     @FXML
     public void stopRace() {
         raceService.stopRace();
     }
 
+    /**
+     * Method called when the radio button is pressed to toggle whether the player will pit at the next fuel stop
+     */
     @FXML
     public void toggleShouldPit() {
         raceService.toggleShouldPit();
