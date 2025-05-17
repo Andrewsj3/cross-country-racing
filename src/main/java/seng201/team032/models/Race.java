@@ -33,6 +33,12 @@ public class Race implements Serializable {
         this.prizeMoney = prizeMoney;
     }
 
+    /**
+     * Reads a race from disk
+     *
+     * @param filename the file where the races are stored
+     * @return A race
+     */
     public static Race readFromDisk(String filename) {
         try (FileInputStream fstream = new FileInputStream(
                 filename); ObjectInputStream objReader = new ObjectInputStream(fstream)) {
@@ -42,10 +48,21 @@ public class Race implements Serializable {
         }
     }
 
+    /**
+     * Gets the selected route
+     *
+     * @return The selected route
+     */
     public Route getSelectedRoute() {
         return selectedRoute;
     }
 
+    /**
+     * Sets the selected route, checking that it's in the list of routes available for this race
+     *
+     * @param newRoute the route to select
+     * @return Whether the operation was successful
+     */
     public boolean setSelectedRoute(Route newRoute) {
         if (routes.contains(newRoute)) {
             selectedRoute = newRoute;
@@ -108,6 +125,11 @@ public class Race implements Serializable {
         return name;
     }
 
+    /**
+     * Given a filename, writes the current object to disk
+     *
+     * @param filename the file to write to
+     */
     public void writeToDisk(String filename) {
         try (FileOutputStream fstream = new FileOutputStream(
                 filename); ObjectOutputStream ostream = new ObjectOutputStream(fstream)) {

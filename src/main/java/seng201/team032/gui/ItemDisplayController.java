@@ -46,6 +46,9 @@ public class ItemDisplayController {
         display();
     }
 
+    /**
+     * Displays the selected item's stats, whether it's a Car or TuningPart
+     */
     private void display() {
         if (item.get() instanceof Car) {
             labelName.setText(((Car) item.get()).name);
@@ -62,6 +65,13 @@ public class ItemDisplayController {
         displayStat(labelMaxRange, "%.0f km", Car::getMaxRange, CarStats::getMaxRange);
     }
 
+    /**
+     * Helper function for {@link #display()}
+     * @param label The label to set text for
+     * @param format How the text should be formatted
+     * @param carGetter The method of Car that gets the relevant stat
+     * @param carStatsGetter The method of CarStats that gets the relevant stat
+     */
     private void displayStat(Label label, String format,
                              Function<Car, Double> carGetter,
                              Function<CarStats, Double> carStatsGetter) {

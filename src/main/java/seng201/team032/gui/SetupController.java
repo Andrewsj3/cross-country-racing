@@ -9,6 +9,7 @@ import seng201.team032.models.Player;
 
 /**
  * Controller for the setup window (setup.fxml)
+ *
  * @author jan169
  */
 public class SetupController extends WindowController {
@@ -29,16 +30,12 @@ public class SetupController extends WindowController {
         try {
             Player player = getPlayer();
             player.setName(textName.getText());
-            player.setSeasonLength((int)sliderSeasonLength.getValue());
+            player.setSeasonLength((int) sliderSeasonLength.getValue());
             getGameApplication().goToMain();
         } catch (NameException e) {
             labelNameError.setText(e.getMessage());
         } catch (IllegalArgumentException e) {
             throw new RuntimeException("Player.setSeasonLength should not be able to throw an error here");
         }
-    }
-
-    public void initialize() {
-        System.out.println("Hello from setup window");
     }
 }

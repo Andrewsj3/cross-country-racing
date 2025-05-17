@@ -183,15 +183,6 @@ public class Car implements Item, Serializable, Cloneable {
     }
 
     /**
-     * Gets the additional stats from applying tuning parts
-     *
-     * @return The added stats of the car
-     */
-    public CarStats getAddedStats() {
-        return addedStats;
-    }
-
-    /**
      * Gets the car's top speed, capped at {@code maxSpeed}
      *
      * @return The car's top speed in km/h
@@ -267,10 +258,21 @@ public class Car implements Item, Serializable, Cloneable {
 
     }
 
+    /**
+     * Gets the cost of the car
+     *
+     * @return The car's cost
+     */
     public int getCost() {
         return cost;
     }
 
+    /**
+     * Gets the sell price of the car. If the car has tuning parts equipped, then the sell price of those parts are
+     * included as well
+     *
+     * @return The sell price
+     */
     public int getSellPrice() {
         int price = Item.super.getSellPrice();
         for (TuningPart tp : tuningParts)
@@ -302,11 +304,17 @@ public class Car implements Item, Serializable, Cloneable {
         addedStats.subMaxRange(tp.improvements().getMaxRange());
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public String toString() {
         return this.name;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
@@ -315,11 +323,11 @@ public class Car implements Item, Serializable, Cloneable {
                 car.name) && getSpeed() == car.getSpeed() && getMaxRange() == car.getMaxRange() && getHandling() == car.getHandling();
     }
 
-    @Override
-    public int hashCode() {
-        return Objects.hash(name, cost, baseStats, addedStats, maxCarStats, tuningParts);
-    }
-
+    /**
+     * Writes the current object to disk
+     *
+     * @param filename The file to write to
+     */
     public void writeToDisk(String filename) {
         try (FileOutputStream fstream = new FileOutputStream(
                 filename); ObjectOutputStream ostream = new ObjectOutputStream(fstream)) {
@@ -330,19 +338,28 @@ public class Car implements Item, Serializable, Cloneable {
         }
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public Object clone() throws CloneNotSupportedException {
         return super.clone();
     }
 
-    public int getPitDuration() {
-        return 69;
-    }
-
+    /**
+     * Gets the distance the car can travel before having to refuel
+     *
+     * @return The car's current range
+     */
     public double getRangeRemaining() {
         return rangeRemaining;
     }
 
+    /**
+     * Sets the car's range, used after refuelling the car
+     *
+     * @param rangeRemaining The car's new range
+     */
     public void setRangeRemaining(double rangeRemaining) {
         this.rangeRemaining = rangeRemaining;
     }

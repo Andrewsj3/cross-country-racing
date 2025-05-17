@@ -50,7 +50,7 @@ public class ShopServiceTest {
     }
 
     /**
-     * Tests buying items succesfully.
+     * Tests buying items successfully.
      */
     @Test
     public void testBuy() {

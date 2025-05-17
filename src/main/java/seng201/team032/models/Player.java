@@ -49,14 +49,6 @@ public class Player {
         return name;
     }
 
-    public int getRaceNumber() {
-        return raceNumber;
-    }
-
-    public void completeRace() {
-        ++raceNumber;
-    }
-
     /**
      * Sets the player's name after validating it
      *
@@ -66,6 +58,22 @@ public class Player {
     public void setName(String name) throws NameException {
         validateName(name);
         this.name = name;
+    }
+
+    /**
+     * Get the current race of the season, i.e. 1st race, 2nd race, etc.
+     *
+     * @return
+     */
+    public int getRaceNumber() {
+        return raceNumber;
+    }
+
+    /**
+     * Increments the race counter when a race is completed
+     */
+    public void completeRace() {
+        ++raceNumber;
     }
 
     /**
@@ -180,13 +188,13 @@ public class Player {
     /**
      * Returns <code>true</code> if the player owns a car of the same model
      * as the given car.
+     *
      * @param car car to be checked
      * @return <code>true</code> if owned
      */
     public boolean ownsCar(Car car) {
         for (Car ownedCar : cars) {
-            if (ownedCar.name.equals(car.name))
-                return true;
+            if (ownedCar.name.equals(car.name)) return true;
         }
         return false;
     }
@@ -220,10 +228,20 @@ public class Player {
         }
     }
 
+    /**
+     * Gets the selected race
+     *
+     * @return the selected race
+     */
     public Race getSelectedRace() {
         return selectedRace;
     }
 
+    /**
+     * Sets the selected race
+     *
+     * @param r the chosen race
+     */
     public void setSelectedRace(Race r) {
         selectedRace = r;
     }

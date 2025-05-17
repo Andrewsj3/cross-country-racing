@@ -9,7 +9,9 @@ import javafx.scene.control.ListView;
 import seng201.team032.models.Race;
 import seng201.team032.models.Route;
 
-
+/**
+ * Controller responsible for letting the player choose a route before racing
+ */
 public class RouteSelectController extends WindowController {
     @FXML
     private Label labelRaceName;
@@ -27,11 +29,12 @@ public class RouteSelectController extends WindowController {
     private Label labelFuelStopDistance;
     @FXML
     private ListView<Route> listViewRoutes;
-    @FXML
-    private Button buttonStartRace;
     private ObservableList<Route> routes;
     private Race selectedRace;
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void init() {
         selectedRace = getPlayer().getSelectedRace();
@@ -45,6 +48,11 @@ public class RouteSelectController extends WindowController {
         listViewRoutes.getSelectionModel().select(0);
     }
 
+    /**
+     * Displays information for the selected route
+     *
+     * @param selected The selected route
+     */
     private void setLabels(Route selected) {
         labelRouteName.setText("Selected Route: " + selected.getName());
         labelDescription.setText("Description: " + selected.getDescription());
@@ -54,10 +62,17 @@ public class RouteSelectController extends WindowController {
         labelFuelStopDistance.setText("Fuel Stop Distance: " + selected.getFuelStopDistance() + "km");
     }
 
+    /**
+     * Goes back to the race selection screen
+     */
+    @FXML
     public void goBack() {
         getGameApplication().goToRace();
     }
 
+    /**
+     * Proceeds to the main race
+     */
     @FXML
     public void goToMainRace() {
         getGameApplication().goToMainRace(selectedRace);

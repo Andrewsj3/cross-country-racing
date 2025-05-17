@@ -39,6 +39,9 @@ public class MainController extends WindowController {
         }
     }
 
+    /**
+     * When the game ends, display an Alert that summarizes the player's achievements
+     */
     private void endGame() {
         Player player = getPlayer();
         String alertString = String.format("""

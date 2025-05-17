@@ -153,6 +153,9 @@ public class ShopController extends WindowController {
         labelSellPrice.setText("Sell price: " + (selected == null ? "N/A" : df.format(selected.getSellPrice())));
     }
 
+    /**
+     * Attempts to purchase a car from the shop. If successful, the car cannot be bought again unless it is sold
+     */
     @FXML
     public void purchaseCar() {
         Car selected = listViewCars.getSelectionModel().getSelectedItem();
@@ -162,12 +165,18 @@ public class ShopController extends WindowController {
         }
     }
 
+    /**
+     * Attempts to purchase a tuning part from the shop. Will do nothing if the player doesn't have enough money
+     */
     @FXML
     public void purchasePart() {
         TuningPart selected = listViewParts.getSelectionModel().getSelectedItem();
         shop.purchaseItem(selected);
     }
 
+    /**
+     * Sells the selected item. If the item is a car, check to see if it has tuning parts and warn if so.
+     */
     @FXML
     public void sellItem() {
         Item selected = listViewItems.getSelectionModel().getSelectedItem();

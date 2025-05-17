@@ -33,6 +33,11 @@ public record TuningPart(String name, int cost, String description,
         }
     }
 
+    /**
+     * Reads a tuning part from disk
+     * @param filename The file to read from
+     * @return A new tuning part
+     */
     public static TuningPart readFromDisk(String filename) {
         try (FileInputStream fstream = new FileInputStream(
                 filename); ObjectInputStream objReader = new ObjectInputStream(fstream)) {
@@ -42,15 +47,26 @@ public record TuningPart(String name, int cost, String description,
         }
     }
 
+    /**
+     * Gets the cost of the tuning part
+     * @return The tuning part's cost
+     */
     public int getCost() {
         return cost;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public String toString() {
         return this.name;
     }
 
+    /**
+     * Writes the current object to disk
+     * @param filename The file to save the object to
+     */
     public void writeToDisk(String filename) {
         try (FileOutputStream fstream = new FileOutputStream(
                 filename); ObjectOutputStream ostream = new ObjectOutputStream(fstream)) {
