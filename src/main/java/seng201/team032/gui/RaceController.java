@@ -3,12 +3,8 @@ package seng201.team032.gui;
 import javafx.fxml.FXML;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
-import javafx.scene.control.ListView;
+import javafx.scene.control.*;
 import javafx.scene.image.Image;
-import javafx.scene.control.ButtonType;
-import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import seng201.team032.models.Car;
 import seng201.team032.models.Race;
@@ -29,6 +25,10 @@ public class RaceController extends WindowController {
     private Canvas canvas;
     @FXML
     private ListView<String> listView;
+    @FXML
+    private Label labelTime;
+    @FXML
+    private Label labelRange;
 
     private Image spriteFuelStop = new Image(getClass().getResourceAsStream("/sprites/fuelstop.png"));
 
@@ -50,7 +50,14 @@ public class RaceController extends WindowController {
      * Displays the current progress of each car, with both text and graphics
      */
     private void update() {
+        int time = raceService.getMinutesElapsed();
+        int hours = time / 60;
+        int mins = time % 60;
+        labelTime.setText(String.format("Time: %02d:%02d", hours, mins));
+        labelRange.setText(String.format("Range: %.0f km", getPlayer().getActiveCar().getRangeRemaining() / 1000));
+
         listView.getItems().clear();
+
         GraphicsContext gc = canvas.getGraphicsContext2D();
         gc.clearRect(0, 0, canvas.getWidth(), canvas.getHeight());
         gc.setFill(Color.BLACK);

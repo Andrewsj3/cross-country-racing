@@ -182,6 +182,10 @@ public class RaceService {
         return timer;
     }
 
+    public int getMinutesElapsed() {
+        return minutesElapsed;
+    }
+
     private void moveCars(ArrayList<Car> carsToRemove) {
         onUpdate.run();
         System.out.println("-----------------------------");

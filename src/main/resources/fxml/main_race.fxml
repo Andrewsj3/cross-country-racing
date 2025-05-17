@@ -21,7 +21,14 @@
             <Insets bottom="10.0" left="20.0" right="20.0" top="20.0" />
          </GridPane.margin></ListView>
       <Button fx:id="buttonStop" mnemonicParsing="false" onAction="#stopRace" text="Stop Race (dev)" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
-      <RadioButton fx:id="buttonPit" mnemonicParsing="false" onAction="#toggleShouldPit" text="Pit at next fuel stop" GridPane.columnIndex="1" GridPane.halignment="CENTER" />
       <Canvas fx:id="canvas" height="180.0" width="580.0" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
+      <VBox prefHeight="200.0" prefWidth="100.0" spacing="10" GridPane.columnIndex="1">
+          <Label fx:id="labelTime" text="Time: " />
+          <Label fx:id="labelRange" text="Range: " />
+          <RadioButton fx:id="buttonPit" mnemonicParsing="false" onAction="#toggleShouldPit" text="Pit at next fuel stop" />
+         <GridPane.margin>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+         </GridPane.margin>
+      </VBox>
    </children>
 </GridPane>
