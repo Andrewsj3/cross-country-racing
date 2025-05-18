@@ -1,5 +1,7 @@
 package seng201.team032.models;
 
+import seng201.team032.services.RaceService;
+
 import java.io.*;
 import java.util.ArrayList;
 
@@ -11,12 +13,34 @@ import java.util.ArrayList;
 public class Route implements Serializable {
     @Serial
     private static final long serialVersionUID = 4787652197191630079L;
+    /**
+     * A short one-sentence description of what this route is like
+     */
     private final String description;
+    /**
+     * The name of this route
+     */
     private final String name;
+    /**
+     * If a weather event happens, this string details the cause. e.g. Mountains route closed due to blizzard
+     */
     private final String weatherEvent;
+    /**
+     * The length of this route in km
+     */
     private final double distance;
+    /**
+     * The difficulty of this route on a scale of 1-3. This is also used for the breakdown event in that it controls
+     * how many times {@link RaceService#breakdownCheck()} should run
+     */
     private final int difficulty;
+    /**
+     * An array of fuel stop positions
+     */
     private final ArrayList<Double> fuelStops = new ArrayList<>();
+    /**
+     * A measure of how 'curvy' the route is from 0-1. Higher values of curviness slow down cars more.
+     */
     private final double curviness;
 
     /**

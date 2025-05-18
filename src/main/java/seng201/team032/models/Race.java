@@ -11,11 +11,30 @@ import java.util.ArrayList;
 public class Race implements Serializable {
     @Serial
     private static final long serialVersionUID = 1329359866721376664L;
+    /**
+     * The name of this race
+     */
     private final String name;
+    /**
+     * The duration of this race in hours, also serves as the time limit for the race
+     */
+    // ignore the fact that each race has a duration of 2 hours, that's a coincidence
     private final double duration;
+    /**
+     * How many opponents this race features
+     */
     private final int entries;
+    /**
+     * The prize money awarded for coming in 1st place, prize money for lower positions decreases drastically
+     */
     private final int prizeMoney;
+    /**
+     * The routes available for this race
+     */
     private final ArrayList<Route> routes = new ArrayList<>();
+    /**
+     * The route the player will take for this race
+     */
     private Route selectedRoute;
 
     /**

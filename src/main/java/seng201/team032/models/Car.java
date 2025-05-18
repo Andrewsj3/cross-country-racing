@@ -13,21 +13,60 @@ import java.util.function.BiFunction;
  * @author jan169
  */
 public class Car implements Item, Serializable, Cloneable {
+    /**
+     * Message for when a car tries to apply two of the same tuning part
+     */
     public static final String DUPLICATE_TUNING_PART_MSG = "You can't apply the same part twice";
+    /**
+     * Message for when the car tries to remove a tuning part that is not equipped
+     */
     public static final String MISSING_TUNING_PART_MSG = "Tuning part not found";
+    /**
+     * Message for when a car is created without {@link #baseStats} and {@link  #maxCarStats} being immutable
+     */
     public static final String IMMUTABLE_CAR_STATS_MSG = "Both base stats and max stats must be immutable";
+    // Yet none of these messages get used outside of tests
     @Serial
     private static final long serialVersionUID = -1351284581979684038L;
+    /**
+     * The name of the car
+     */
     public final String name;
+    /**
+     * The cost of the car in dollars
+     */
     public final int cost;
     // These above attributes are public because they have no internal state and are declared final, so there is no need
     // for getters or setters
+    /**
+     * The base stats of the car, i.e. this is how the car performs with no tuning parts
+     */
     private final CarStats baseStats;
+    /**
+     * Stats added by tuning parts. This is the only CarStat that is allowed to be mutable;
+     */
     private final CarStats addedStats;
+    /**
+     * The maximum stats of the car which define a limit for each stat. Trying to upgrade beyond this has no effect
+     */
     private final CarStats maxCarStats;
+    /**
+     * A set of tuning parts installed on the car
+     */
     private final HashSet<TuningPart> tuningParts;
+    /**
+     * The route selected by this car. This is here because opponent cars choose routes at random, so when we create
+     * them, they have to be able to choose which route they take
+     */
     private transient Route selectedRoute;
+    /**
+     * The distance in metres the car has travelled so far this race
+     */
     private transient double distanceTravelledMetres = 0;
+    /**
+     * The distance in metres the car can travel until it runs out of fuel. Equivalent to {@link #getMaxRange()}
+     * - {@link #distanceTravelledMetres}
+     */
     private transient double rangeRemaining = 0;
 
     /**
@@ -50,6 +89,7 @@ public class Car implements Item, Serializable, Cloneable {
 
     /**
      * Reads a car from disk
+     *
      * @param filename The file to read from
      * @return A new car
      */
@@ -64,6 +104,7 @@ public class Car implements Item, Serializable, Cloneable {
 
     /**
      * Gets the selected route
+     *
      * @return The selected route
      */
     public Route getSelectedRoute() {
@@ -72,6 +113,7 @@ public class Car implements Item, Serializable, Cloneable {
 
     /**
      * Sets the selected route
+     *
      * @param selected The route to select
      */
     public void setSelectedRoute(Route selected) {
@@ -89,6 +131,7 @@ public class Car implements Item, Serializable, Cloneable {
 
     /**
      * Gets the percentage of the race the car has completed
+     *
      * @return Race completion percentage
      */
     public double getRacePercentage() {

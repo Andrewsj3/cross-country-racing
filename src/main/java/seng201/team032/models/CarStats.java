@@ -10,15 +10,39 @@ import java.io.Serializable;
  * @author jan169
  */
 public class CarStats implements Serializable {
+    /**
+     * Message for when an immutable instance of this class tries to modify an attribute
+     */
+    public static final String MODIFY_IMMUTABLE_MSG = "Cannot alter state of immutable CarStats instance";
+    /**
+     * The maximum handling value possible
+     */
+    public static final double HANDLING_MAX = 10;
+    /**
+     * The maximum reliability value possible
+     */
+    public static final double RELIABILITY_MAX = 100;
     @Serial
     private static final long serialVersionUID = 5831492270665339104L;
-    public static final String MODIFY_IMMUTABLE_MSG = "Cannot alter state of immutable CarStats instance";
-    public static final double HANDLING_MAX = 10;
-    public static final double RELIABILITY_MAX = 100;
+    /**
+     * Boolean that controls whether this instance is modifiable. Easier than creating two versions of the class
+     */
     public final boolean isModifiable;
+    /**
+     * The speed in km/h
+     */
     private double speed;
+    /**
+     * The handling from 0/10
+     */
     private double handling;
+    /**
+     * The reliability from 0/100
+     */
     private double reliability;
+    /**
+     * The maximum range in km
+     */
     private double maxRange;  // changed name from fuel economy as this better reflects what was meant by the stat
 
     /**

@@ -16,15 +16,45 @@ import java.util.regex.Pattern;
  * @author jan169
  */
 public class Player {
-    private int totalPrizeMoney;
+    /**
+     * How much money the player currently has
+     */
     private final IntegerProperty money;
+    /**
+     * The cars the player currently owns
+     */
     private final ArrayList<Car> cars;
+    /**
+     * The tuning parts the player currently owns
+     */
     private final ArrayList<TuningPart> tuningParts;
+    /**
+     * A combined list of cars and tuning parts, used in places like {@link #getNetWorth()}
+     */
     private final ObservableList<Item> items;
+    /**
+     * The total money earned over the course of the game from races as well as rewards from rescuing travellers
+     */
+    private int totalPrizeMoney;
+    /**
+     * The car the player is currently using
+     */
     private Car activeCar;
+    /**
+     * The player's display name
+     */
     private String name;
+    /**
+     * How many races the game will last for
+     */
     private int seasonLength;
+    /**
+     * Serves as a counter for the current race. Obviously, it starts at the 1st race
+     */
     private int raceNumber = 1;
+    /**
+     * The race the player has selected
+     */
     private Race selectedRace;
 
     /**
@@ -71,11 +101,12 @@ public class Player {
 
     /**
      * Gets the 'net worth' of the player - how much money they have + value of all owned cars and tuning parts
+     *
      * @return Player's 'net worth'
      */
     public int getNetWorth() {
         int netWorth = getMoney();
-        for (Item item: items) {
+        for (Item item : items) {
             netWorth += item.getSellPrice();
         }
         return netWorth;
