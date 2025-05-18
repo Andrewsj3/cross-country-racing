@@ -21,27 +21,87 @@ import static seng201.team032.MakeCars.CARS_PATH;
  * Service responsible for simulating the chosen race. 1 second in real life = 1 minute in-game.
  */
 public class RaceService {
-    private static final int REFUEL_FACTOR = 50000;  // Every 50000m travelled will cause the car to spend an extra
-    // minute refuelling
+    /**
+     * The extra range that spending one minute refuelling will give a car
+     */
+    private static final int REFUEL_FACTOR = 50000;
+    /**
+     * How many nanoseconds are between ticks
+     */
     private static final double TICK_NS = 1e9;
+    /**
+     * The chance for a weather event to occur during the race (10%)
+     */
     private static final double WEATHER_EVENT_CHANCE = 0.1;
+    /**
+     * The chance for a stranded traveller event to occur during the race (10%)
+     */
     private static final double STRANDED_TRAVELLER_CHANCE = 0.2;
+    /**
+     * A list of opponent cars that are suitable for this race
+     */
     private final ArrayList<Car> opponentChoices = new ArrayList<>();
+    /**
+     * A list of all cars in the race sorted by their final position
+     */
     private final ArrayList<Car> carStandings = new ArrayList<>();
+    /**
+     * A list of all cars in the race sorted by their current position
+     */
     private final ArrayList<Car> sortedCars = new ArrayList<>();
+    /**
+     * A random number generator
+     */
     private final Random rand = new Random();
+    /**
+     * The race selected by the player
+     */
     private final Race selectedRace;
+    /**
+     * The player's currently selected car
+     */
     private final Car playerCar;
+    /**
+     * A reference to the player
+     */
     private final Player player;
+    /**
+     * The timer that controls how often the game 'ticks', see {@link #mainLoop()}
+     */
     private final AnimationTimer timer;
+    /**
+     * A random number that controls when random events might happen. Guaranteed to be between 60-90 seconds from race
+     * start
+     */
     private final int randomDelay;
-    private int position;
+    /**
+     * Determines if the car should refuel at the next pit stop
+     */
     private boolean shouldPit = false;
+    /**
+     * Determines how long the player should pit for. Generally speaking, this controls how many minutes a player
+     * should stop, and is used in other situations as well
+     */
     private int pitDuration = 0;
+    /**
+     * Keeps track of how much time has passed
+     */
     private long time;
+    /**
+     * Counts how many ticks have passed, each tick represents one minute in-game
+     */
     private int minutesElapsed = 0;
+    /**
+     * Function to run when the race has finished
+     */
     private Runnable onFinished;
+    /**
+     * Function to run every tick, used by {@link RaceController} to draw the UI
+     */
     private Runnable onUpdate;
+    /**
+     * Function that runs whenever events happen, including race finish, breakdowns, or other random events
+     */
     private BiConsumer<String, Consumer<Boolean>> onEvent;
 
     /**
@@ -193,6 +253,7 @@ public class RaceService {
 
     /**
      * Moves all cars forward simultaneously
+     *
      * @param carsToRemove Array for cars that cross the finish line and should no longer be moved
      */
     private void moveCars(ArrayList<Car> carsToRemove) {
@@ -296,7 +357,7 @@ public class RaceService {
     private void checkRaceCompletion(Route selected) {
         if (playerCar.getTotalDistanceTravelled() >= selected.getDistance() * 1000) {
             carStandings.addAll(sortedCars);
-            position = carStandings.indexOf(playerCar) + 1;
+            int position = carStandings.indexOf(playerCar) + 1;
             int prizeMoney = calculatePrizeMoney(selectedRace.getPrizeMoney(), position);
             player.addMoney(prizeMoney);
             player.addTotalPrizeMoney(prizeMoney);

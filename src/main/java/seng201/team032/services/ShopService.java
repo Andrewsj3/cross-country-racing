@@ -14,7 +14,7 @@ import static seng201.team032.MakeCars.CARS_PATH;
 import static seng201.team032.MakeParts.PARTS_PATH;
 
 /**
- * Service implementing shop behavior.
+ * Service implementing shop behaviour.
  */
 public class ShopService {
     /**
