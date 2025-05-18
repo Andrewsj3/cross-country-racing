@@ -289,7 +289,6 @@ public class RaceService {
                             "Your car could not handle the route and broke down. Unfortunately, you do not have " +
                                     "enough money for repairs, so you have been forced to retire from the race.",
                             null);
-                    stopRace();
                 } else {
                     onEvent.accept(
                             "Your car could not handle the route and broke down. However, you can pay $500 and " +
@@ -321,7 +320,6 @@ public class RaceService {
                 selected.getName(), selected.getWeatherEvent(),
                 sortedCars.stream().filter(car -> car.getSelectedRoute() == selected).count() - 1);
         onEvent.accept(eventString, null);
-        stopRace();
     }
 
     /**
@@ -364,10 +362,8 @@ public class RaceService {
             DecimalFormat df = new DecimalFormat("$##,###");
             onEvent.accept(String.format("You earned %s for finishing in position %d", df.format(prizeMoney), position),
                     null);
-            stopRace();
         } else if (playerCar.getRangeRemaining() <= 0) {
             onEvent.accept("You ran out of fuel and had to retire from the race", null);
-            stopRace();
         }
 
     }
@@ -385,7 +381,6 @@ public class RaceService {
         sortedCars.sort(Comparator.comparingDouble(Car::getRacePercentage).reversed());
         if (minutesElapsed > selectedRace.getDuration() * 60) {
             onEvent.accept("The time limit for this race has been exceeded", null);
-            stopRace();
         }
         if (minutesElapsed == 60 + randomDelay) {
             boolean breakdownOccurred = checkBreakDownEvent();

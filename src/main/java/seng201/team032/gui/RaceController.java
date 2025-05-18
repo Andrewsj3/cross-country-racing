@@ -120,6 +120,8 @@ public class RaceController extends WindowController {
             if (onChoiceMade != null) {
                 onChoiceMade.accept(result == ButtonType.YES);
                 raceService.getTimer().start();  // only resume race if event isn't fatal
+            } else {
+                raceService.stopRace();
             }
         });
         alert.show();
