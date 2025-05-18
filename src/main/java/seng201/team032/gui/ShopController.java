@@ -11,6 +11,7 @@ import seng201.team032.services.ShopService;
 
 import java.text.DecimalFormat;
 import java.util.Arrays;
+import java.util.function.Predicate;
 
 /**
  * Controller for the shop window (shop.fxml).
@@ -34,6 +35,8 @@ public class ShopController extends WindowController {
     private Label labelCarCost;
     @FXML
     private Label labelPartCost;
+    @FXML
+    private Label labelPartQty;
     @FXML
     private Label labelSellPrice;
     @FXML
@@ -145,6 +148,12 @@ public class ShopController extends WindowController {
         DecimalFormat df = new DecimalFormat("$##,###");
         itemSelectedTuningPartController.itemProperty().set(selected);
         labelPartCost.setText("Cost: " + df.format(selected.getCost()));
+        Predicate<Item> same = item -> (item instanceof TuningPart
+                && ((TuningPart)item).name().equals(((TuningPart)selected).name()));
+        labelPartQty.textProperty()
+                .bind(Bindings.concat(
+                        "Inventory: ",
+                        Bindings.size(getPlayer().getItems().filtered(same))));
     }
 
     private void setLabelsSell(Item selected) {
