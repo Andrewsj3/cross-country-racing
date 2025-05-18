@@ -355,7 +355,12 @@ public class RaceService {
     private void checkRaceCompletion(Route selected) {
         if (playerCar.getTotalDistanceTravelled() >= selected.getDistance() * 1000) {
             carStandings.addAll(sortedCars);
-            int position = carStandings.indexOf(playerCar) + 1;
+            int position = 0;
+            for (int i = 0; i < carStandings.size(); ++i) {
+                if (carStandings.get(i) == playerCar) {
+                    position = i+1;
+                }
+            }
             int prizeMoney = calculatePrizeMoney(selectedRace.getPrizeMoney(), position);
             player.addMoney(prizeMoney);
             player.addTotalPrizeMoney(prizeMoney);

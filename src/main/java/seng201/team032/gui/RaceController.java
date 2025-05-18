@@ -57,7 +57,7 @@ public class RaceController extends WindowController {
         labelRange.setText(String.format("Range: %.0f km", getPlayer().getActiveCar().getRangeRemaining() / 1000));
         drawCars();
         listView.getItems().clear();
-        int i = 1;
+        int i = 0;
         for (Car car : raceService.getCarStandings()) {
             String text = String.format("%s: Finished at #%d", car.name, i + 1);
             listView.getItems().add(text);
