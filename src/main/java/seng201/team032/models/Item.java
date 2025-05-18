@@ -1,7 +1,7 @@
 package seng201.team032.models;
 
 /*
- * Subject to change
+ * Interface for cars and tuning parts, mainly for the purpose for being able to buy and sell both easily
  */
 public interface Item {
     double SELL_RATIO = 0.85;

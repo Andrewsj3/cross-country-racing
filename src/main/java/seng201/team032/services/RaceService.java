@@ -63,10 +63,6 @@ public class RaceService {
                 }
             }
         };
-        System.out.println("Race name: " + race.getName());
-        System.out.println("Selected route: " + race.getSelectedRoute().getName());
-        System.out.println("# Opponents: " + race.getEntries());
-        System.out.println("Prize money: " + race.getPrizeMoney());
         populateOpponents();
         selectOpponents();
         playerCar = player.getActiveCar();
@@ -75,7 +71,6 @@ public class RaceService {
         playerCar.resetDistanceTravelled();
         playerCar.setRangeRemaining(playerCar.getMaxRange() * 1000);
         this.player = player;
-//        countdown();
         timer.start();
     }
 
@@ -178,25 +173,34 @@ public class RaceService {
         return sortedCars;
     }
 
+    /**
+     * Gets the animation timer so other classes can control it
+     *
+     * @return The race timer
+     */
     public AnimationTimer getTimer() {
         return timer;
     }
 
+    /**
+     * Gets how many minutes have elapsed in the race
+     *
+     * @return Time elapsed
+     */
     public int getMinutesElapsed() {
         return minutesElapsed;
     }
 
+    /**
+     * Moves all cars forward simultaneously
+     * @param carsToRemove Array for cars that cross the finish line and should no longer be moved
+     */
     private void moveCars(ArrayList<Car> carsToRemove) {
         onUpdate.run();
-        System.out.println("-----------------------------");
         for (Car c : sortedCars) {
             if (c == playerCar) {
-                System.out.printf("%s (You): %.0fm / %.0fm (%.1f%%)\n", c.name, c.getTotalDistanceTravelled(),
-                        c.getSelectedRoute().getDistance() * 1000, c.getRacePercentage());
                 playerCar.move(playerCar.getSelectedRoute(), pitDuration--);
             } else {
-                System.out.printf("%s: %.0fm / %.0fm (%.1f%%)\n", c.name, c.getTotalDistanceTravelled(),
-                        c.getSelectedRoute().getDistance() * 1000, c.getRacePercentage());
                 c.move(c.getSelectedRoute(), this::randDouble);
             }
             if (c.getTotalDistanceTravelled() >= c.getSelectedRoute().getDistance() * 1000) {
@@ -248,16 +252,15 @@ public class RaceService {
      * Creates a weather event if the selected route supports it, otherwise does nothing
      */
     private void weatherEvent(Route selected) {
-        if (selected.getWeatherEvent() != null) {
-            String eventString = String.format(
-                    "The %s route has been closed due to %s. You and %d cars have been forced to retire from the race",
-                    selected.getName(), selected.getWeatherEvent(),
-                    sortedCars.stream()
-                            .filter(car -> car.getSelectedRoute() == selected)
-                            .count() - 1);
-            onEvent.accept(eventString, null);
-            stopRace();
+        if (selected.getWeatherEvent() == null) {
+            return;
         }
+        String eventString = String.format(
+                "The %s route has been closed due to %s. You and %d cars have been forced to retire from the race",
+                selected.getName(), selected.getWeatherEvent(),
+                sortedCars.stream().filter(car -> car.getSelectedRoute() == selected).count() - 1);
+        onEvent.accept(eventString, null);
+        stopRace();
     }
 
     /**
@@ -279,29 +282,27 @@ public class RaceService {
      */
     private void checkShouldPit() {
         if (shouldPit) {
-            System.out.println("You decided to pit");
             double rangeToRefuel = playerCar.getMaxRange() * 1000 - playerCar.getRangeRemaining();
             pitDuration = (int) (rangeToRefuel / REFUEL_FACTOR) + 1; // ensure player pits for at least 1 minute
             playerCar.setRangeRemaining(playerCar.getMaxRange() * 1000);
-            System.out.printf("Pitting for %d minutes\n", pitDuration);
-        } else {
-            System.out.println("You decided not to pit");
         }
     }
 
     /**
      * Checks whether the player completed the race or ran out of fuel
+     *
      * @param selected The selected route
      */
     private void checkRaceCompletion(Route selected) {
         if (playerCar.getTotalDistanceTravelled() >= selected.getDistance() * 1000) {
             carStandings.addAll(sortedCars);
-            printStandings();
-            DecimalFormat df = new DecimalFormat("$##,###");
+            position = carStandings.indexOf(playerCar) + 1;
             int prizeMoney = calculatePrizeMoney(selectedRace.getPrizeMoney(), position);
-            System.out.printf("You earned %s for finishing at position %d\n", df.format(prizeMoney), position);
             player.addMoney(prizeMoney);
             player.addTotalPrizeMoney(prizeMoney);
+            DecimalFormat df = new DecimalFormat("$##,###");
+            onEvent.accept(String.format("You earned %s for finishing in position %d", df.format(prizeMoney), position),
+                    null);
             stopRace();
         } else if (playerCar.getRangeRemaining() <= 0) {
             onEvent.accept("You ran out of fuel and had to retire from the race", null);
@@ -340,36 +341,6 @@ public class RaceService {
     }
 
     /**
-     * Prints the final race standings to the console, this and related functions will be removed later
-     *
-     * @deprecated
-     */
-    @Deprecated
-    private void printStandings() {
-        for (int i = 0; i < carStandings.size(); ++i) {
-            String position = String.valueOf(i + 1);
-            String suffix = switch (position.charAt(position.length() - 1)) {
-                case '1':
-                    yield "st";
-                case '2':
-                    yield "nd";
-                case '3':
-                    yield "rd";
-                default:
-                    yield "th";
-            };
-            if (position.length() == 2 && position.charAt(0) == '1') {  // 11th, 12th, 13th
-                suffix = "th";
-            }
-            Car c = carStandings.get(i);
-            System.out.printf("%s%s: %s\n", position, suffix, c.name + (c == playerCar ? " (You)" : ""));
-            if (c == playerCar) {
-                this.position = i + 1;
-            }
-        }
-    }
-
-    /**
      * Calculates how much prize money the player should win based on their finishing position
      *
      * @param prizePool How much prize money this race awards
@@ -380,7 +351,7 @@ public class RaceService {
         if (position <= 0) {
             throw new IllegalArgumentException("Position must be at least 1");
         }
-        return (int)(prizePool * (1 / (double) position));
+        return (int) (prizePool * (1 / (double) position));
     }
 
     /**

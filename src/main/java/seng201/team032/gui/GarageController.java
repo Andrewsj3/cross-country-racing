@@ -40,7 +40,7 @@ public class GarageController extends WindowController {
         listViewTuningParts.setItems(FXCollections.observableList(getPlayer().getTuningParts()));
         itemSelectedCarController.itemProperty().bind(listViewCars.getSelectionModel().selectedItemProperty());
         itemSelectedTuningPartController.itemProperty().bind(listViewTuningParts.getSelectionModel().selectedItemProperty());
-        listViewCars.setCellFactory(new Callback<ListView<Car>, ListCell<Car>>() {
+        listViewCars.setCellFactory(new Callback<>() {
             @Override
             public ListCell<Car> call(ListView<Car> carListView) {
                 return new ListCell<>() {

@@ -19,8 +19,8 @@ import java.util.function.Function;
  * @author jkr81
  */
 public class ItemDisplayController {
-    private ObjectProperty<Item> item;
-    private ObjectProperty<Item> newItem;
+    private final ObjectProperty<Item> item;
+    private final ObjectProperty<Item> newItem;
 
     @FXML
     private Label labelName;

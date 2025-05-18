@@ -30,7 +30,7 @@ public class RaceController extends WindowController {
     @FXML
     private Label labelRange;
 
-    private Image spriteFuelStop = new Image(getClass().getResourceAsStream("/sprites/fuelstop.png"));
+    private final Image spriteFuelStop = new Image(getClass().getResourceAsStream("/sprites/fuelstop.png"));
 
     /**
      * Creates and configures a new RaceService

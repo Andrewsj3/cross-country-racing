@@ -48,6 +48,11 @@ public class Car implements Item, Serializable, Cloneable {
         }
     }
 
+    /**
+     * Reads a car from disk
+     * @param filename The file to read from
+     * @return A new car
+     */
     public static Car readFromDisk(String filename) {
         try (FileInputStream fstream = new FileInputStream(
                 filename); ObjectInputStream objReader = new ObjectInputStream(fstream)) {
@@ -57,10 +62,18 @@ public class Car implements Item, Serializable, Cloneable {
         }
     }
 
+    /**
+     * Gets the selected route
+     * @return The selected route
+     */
     public Route getSelectedRoute() {
         return selectedRoute;
     }
 
+    /**
+     * Sets the selected route
+     * @param selected The route to select
+     */
     public void setSelectedRoute(Route selected) {
         selectedRoute = selected;
     }
@@ -74,6 +87,10 @@ public class Car implements Item, Serializable, Cloneable {
         return distanceTravelledMetres;
     }
 
+    /**
+     * Gets the percentage of the race the car has completed
+     * @return Race completion percentage
+     */
     public double getRacePercentage() {
         return distanceTravelledMetres / (selectedRoute.getDistance() * 1000) * 100;
     }
