@@ -20,8 +20,6 @@ public class RaceController extends WindowController {
     private RaceService raceService;
     private Race race;
     @FXML
-    private Button buttonStop;
-    @FXML
     private Canvas canvas;
     @FXML
     private ListView<String> listView;
@@ -43,7 +41,6 @@ public class RaceController extends WindowController {
         raceService.setOnUpdate(this::update);
         raceService.setOnEvent(this::onEvent);
         getGameApplication().getStage().setOnCloseRequest(windowEvent -> stopRace());
-        buttonStop.setOnAction(actionEvent -> stopRace());
     }
 
     /**

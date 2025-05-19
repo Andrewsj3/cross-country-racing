@@ -257,7 +257,6 @@ public class RaceService {
      * @param carsToRemove Array for cars that cross the finish line and should no longer be moved
      */
     private void moveCars(ArrayList<Car> carsToRemove) {
-        onUpdate.run();
         for (Car c : sortedCars) {
             if (c == playerCar) {
                 playerCar.move(playerCar.getSelectedRoute(), pitDuration--);
@@ -272,6 +271,8 @@ public class RaceService {
         for (Car c : carsToRemove) {
             sortedCars.remove(c);
         }
+        onUpdate.run(); // Race completion window was popping up before the UI reflected it, so now the UI updates after
+        // the cars are moved
     }
 
     /**
@@ -358,7 +359,7 @@ public class RaceService {
             int position = 0;
             for (int i = 0; i < carStandings.size(); ++i) {
                 if (carStandings.get(i) == playerCar) {
-                    position = i+1;
+                    position = i + 1;
                 }
             }
             int prizeMoney = calculatePrizeMoney(selectedRace.getPrizeMoney(), position);
