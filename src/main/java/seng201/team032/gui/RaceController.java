@@ -3,7 +3,10 @@ package seng201.team032.gui;
 import javafx.fxml.FXML;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.control.*;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
 import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
 import seng201.team032.models.Car;
@@ -17,6 +20,7 @@ import java.util.function.Consumer;
  * Controller for the actual racing UI (main_race.fxml).
  */
 public class RaceController extends WindowController {
+    private final Image spriteFuelStop = new Image(getClass().getResourceAsStream("/sprites/fuelstop.png"));
     private RaceService raceService;
     private Race race;
     @FXML
@@ -28,10 +32,9 @@ public class RaceController extends WindowController {
     @FXML
     private Label labelRange;
 
-    private final Image spriteFuelStop = new Image(getClass().getResourceAsStream("/sprites/fuelstop.png"));
-
     /**
      * Creates and configures a new RaceService
+     *
      * @param race The race selected by the player
      */
     public void init(Race race) {
@@ -61,9 +64,10 @@ public class RaceController extends WindowController {
             i++;
         }
         for (Car car : raceService.getSortedCars()) {
-            String text = String.format("%s: %.0fm / %.0fm (%.1f%%)\n",
-                        car.name + (car == getPlayer().getActiveCar() ? " (You)" : ""), car.getTotalDistanceTravelled(),
-                        car.getSelectedRoute().getDistance() * 1000, car.getRacePercentage());
+            String text = String.format("%s: %.1fkm / %.0fkm (%.1f%%)\n",
+                    car.name + (car == getPlayer().getActiveCar() ? " (You)" : ""),
+                    car.getTotalDistanceTravelled() / 1000, car.getSelectedRoute().getDistance(),
+                    car.getRacePercentage());
             listView.getItems().add(text);
         }
     }
@@ -105,7 +109,8 @@ public class RaceController extends WindowController {
 
     /**
      * Creates an Alert whenever an event occurs in-game
-     * @param text text to be displayed in Alert window
+     *
+     * @param text         text to be displayed in Alert window
      * @param onChoiceMade null if event is fatal, otherwise the event that happens after player has made a choice
      */
     private void onEvent(String text, Consumer<Boolean> onChoiceMade) {
