@@ -95,7 +95,8 @@ public class RaceController extends WindowController {
             }
             y += spacing;
         }
-        for (Car car : raceService.getSortedCars()) {
+        for (int i = raceService.getSortedCars().size() - 1; i >= 0; i--) {
+            Car car = raceService.getSortedCars().get(i);
             y = 5 + spacing * race.getRoutes().indexOf(car.getSelectedRoute());
             x = left + 5 + (w - 10) * (car.getTotalDistanceTravelled() / (car.getSelectedRoute().getDistance() * 1000));
             if (car == getPlayer().getActiveCar()) {
