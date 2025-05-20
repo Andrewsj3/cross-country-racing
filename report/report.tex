@@ -18,11 +18,13 @@
 \textbf{Application structure}
 
 Excluding controller classes, the majority of classes were in the \code{models} package, with only two classes
-in the \code{services} package, namely, \code{RaceService} and \code{ShopService}. (We felt?) Most classes
-could stand on their own without needing any additional handling. \code{RaceService} was created because that
-was the most complex part of the program, and putting that additional logic into \code{Race} would have made
-it overly complicated. As for the shop, since its only purpose was to provide interaction between the player and
-the cars and tuning parts, it made more sense to group it in the \code{services} package.
+in the \code{services} package, namely, \code{RaceService} and \code{ShopService}. Development basically
+followed an organic bottom-up path from the models. This made \code{Player} an important class, containing the
+whole state of the game ignoring the GUI (a player has money, cars etc.). We felt most classes could stand on
+their own without needing any additional handling. \code{RaceService} was created because that was the most
+complex part of the program, and putting that additional logic into \code{Race} would have made it overly
+complicated. As for the shop, since its only purpose was to provide interaction between the player and the cars
+and tuning parts, it made more sense to group it in the \code{services} package.
 
 As for interfaces, there is only one custom interface, \code{Item}. Its use is somewhat limited; it allows
 polymorphic code for buying and selling cars and tuning parts, and for displaying statistics for both as
@@ -37,10 +39,8 @@ We opted not to use inheritance for classes such as \code{Car}, \code{TuningPart
 and would allow ease of scalability, as opposed to using subclasses for each possible variant. One of the more
 interesting design decisions we made was making the above four classes implement \code{Serializable}, so we
 could store the instances we wanted on disk and then retrieve them when running the program. Thus we do not
-need to have any code that creates these instances in our final program and we can also add or change instances
-very easily. Another decision we made was to use JavaFX \code{Alerts} for race events, such as race completion,
-breaking down, and random events such as severe weather. The exception to this was refuelling, which we handled
-with a radio button as using an alert here would disrupt gameplay flow.
+need to have any code that creates these instances in our final program, and we can also add or change
+instances very easily.
 
 Our unit test coverage was lower than we hoped for. One of the main reasons for this is that we wrote some of
 the unit tests fairly early on in development, and then added methods to the class that did not get tested.
@@ -68,7 +68,6 @@ Jeandre: xx hours
 Percentage contribution: 50/50
 
 \textbf{Generative AI statement}
-
 
 While AI was used to generate design ideas, other approaches were favoured, so there was no AI generated
 content in the final program.
