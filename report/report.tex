@@ -2,7 +2,7 @@
 \usepackage[margin=0.5in]{geometry}
 \usepackage{setspace}
 \newcommand{\code}[1]{\texttt{#1}}
-\title{SENG201 Project - Cross Country Racing}
+\title{SENG201 Project -- Cross Country Racing}
 \onehalfspacing
 \author{
 	Jack Andrews \\
@@ -15,7 +15,7 @@
 \begin{document}
 \maketitle
 \raggedright
-Application structure:
+\textbf{Application structure}
 
 Excluding controller classes, the majority of classes were in the \code{models} package, with only two classes
 in the \code{services} package, namely, \code{RaceService} and \code{ShopService}. (We felt?) Most classes
@@ -24,22 +24,23 @@ was the most complex part of the program, and putting that additional logic into
 it overly complicated. As for the shop, since its only purpose was to provide interaction between the player and
 the cars and tuning parts, it made more sense to group it in the \code{services} package.
 
-As for interfaces, there is only one custom interface, \code{Item}. Its use is limited though, in that it
-only deals with buying and selling cars and tuning parts. Other standard interfaces were used, however. There
-are only two instances of inheritance, both involving the \code{gui} classes. We used a \code{WindowController}
-class as the base of our controller classes which provided a few useful methods, including one that gets a
-reference to the player. Our \code{GameApplication} class also extended the JavaFX \code{Application} class
-and mainly provided methods that allowed navigation to each screen.
+As for interfaces, there is only one custom interface, \code{Item}. Its use is somewhat limited; it allows
+polymorphic code for buying and selling cars and tuning parts, and for displaying statistics for both as
+well. Other standard interfaces were used, however. There are only two instances of inheritance (aside from a
+few anonymous classes), both involving the \code{gui} classes. We used a \code{WindowController} class as the
+base of our controller classes which provided a few useful methods, including one that gets a reference to the
+player. Our \code{GameApplication} class also extended the JavaFX \code{Application} class and mainly provided
+methods that allowed navigation to each screen.
 
 We opted not to use inheritance for classes such as \code{Car}, \code{TuningPart}, \code{Race}, and
 \code{Route}. Instead, we decided that using parameters gave us more fine-grained control over their properties
 and would allow ease of scalability, as opposed to using subclasses for each possible variant. One of the more
 interesting design decisions we made was making the above four classes implement \code{Serializable}, so we
-could store the instances we wanted on disk and then retrieve them when running the program. This has the added
-benefit that we do not need to have any code that creates these instances in our final program and that we can
-also add or change instances very easily. Another decision we made was to use JavaFX \code{Alerts} for race
-events, such as race completion, breaking down, and random events such as severe weather. The exception to
-this was refuelling, which we handled with a radio button as using an alert here would disrupt gameplay flow.
+could store the instances we wanted on disk and then retrieve them when running the program. Thus we do not
+need to have any code that creates these instances in our final program and we can also add or change instances
+very easily. Another decision we made was to use JavaFX \code{Alerts} for race events, such as race completion,
+breaking down, and random events such as severe weather. The exception to this was refuelling, which we handled
+with a radio button as using an alert here would disrupt gameplay flow.
 
 Our unit test coverage was lower than we hoped for. One of the main reasons for this is that we wrote some of
 the unit tests fairly early on in development, and then added methods to the class that did not get tested.
@@ -52,13 +53,13 @@ was when they were integrated into the main game.
 % something else shorter. If you disagree with any of this, feel free to change it
 \pagebreak \\
 % Begin page 2
-Thoughts on the project:
+\textbf{Thoughts on the project}
 
 Jack:
 
 Jeandre:
 
-Effort spent on the project:
+\textbf{Effort spent on the project}
 
 Jack: xx hours
 
@@ -66,6 +67,9 @@ Jeandre: xx hours
 
 Percentage contribution: 50/50
 
-Generative AI: While AI was used to generate design ideas, other approaches were favoured, so there was no AI
-generated content in the final program.
+\textbf{Generative AI statement}
+
+
+While AI was used to generate design ideas, other approaches were favoured, so there was no AI generated
+content in the final program.
 \end{document}
