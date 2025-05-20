@@ -33,8 +33,8 @@ public class MakeParts {
         tp6.writeToDisk(PARTS_PATH + "sports-tyres.ser");
 
         CarStats imp7 = new CarStats(10, 0, 0, 10);
-        TuningPart tp7 = new TuningPart("Weight Reduction I", 2000, "Replaces parts of the car's body with carbon " +
-                "fibre components", imp7);
+        TuningPart tp7 = new TuningPart("Weight Reduction I", 2000,
+                "Replaces parts of the car's body with carbon fibre components", imp7);
         tp7.writeToDisk(PARTS_PATH + "weight-reduction1.ser");
 
         CarStats imp8 = new CarStats(25, 0, 0, -5);
@@ -66,12 +66,12 @@ public class MakeParts {
         tp14.writeToDisk(PARTS_PATH + "weight-reduction2.ser");
 
         CarStats imp15 = new CarStats(15, .5, 5, 15);
-        TuningPart tp15 = new TuningPart("Sports Modification", 5000, "Provides all-round improvements for amateur " +
-                "racing", imp15);
+        TuningPart tp15 = new TuningPart("Sports Modification", 5000,
+                "Provides all-round improvements for amateur racing", imp15);
         tp15.writeToDisk(PARTS_PATH + "sports-modification.ser");
         CarStats imp16 = new CarStats(30, 1, 10, 30);
-        TuningPart tp16 = new TuningPart("Racing Modification", 10000, "Provides all-round improvements for " +
-                "professional racing", imp16);
+        TuningPart tp16 = new TuningPart("Racing Modification", 10000,
+                "Provides all-round improvements for professional racing", imp16);
         tp16.writeToDisk(PARTS_PATH + "racing-modification.ser");
     }
 }

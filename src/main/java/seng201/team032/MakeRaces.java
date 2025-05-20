@@ -2,6 +2,7 @@ package seng201.team032;
 
 import seng201.team032.models.Race;
 import seng201.team032.models.Route;
+import seng201.team032.services.DiskService;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -61,7 +62,7 @@ public class MakeRaces {
     static void populateRouteCategories() {
         for (File child : dir.listFiles()) {
             String filename = child.getName();
-            Route r = Route.readFromDisk(ROUTES_PATH + filename);
+            Route r = (Route) DiskService.readFromDisk(ROUTES_PATH + filename);
             if (filename.contains("short")) {
                 shortRoutes.add(r);
             } else if (filename.contains("medium")) {

@@ -4,6 +4,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import seng201.team032.models.Race;
+import seng201.team032.services.DiskService;
 
 import java.io.File;
 import java.text.DecimalFormat;
@@ -120,7 +121,10 @@ public class PreRaceController extends WindowController {
             opponents.get(i).setText("Opponents: " + r.getEntries());
             prizes.get(i).setText("Prize Money: " + df.format(r.getPrizeMoney()));
             routes.get(i).setText("Available Routes: " + r.getRoutes().size());
-            buttons.get(i).setOnAction((e) -> {getPlayer().setSelectedRace(r); goToRouteSelect();});
+            buttons.get(i).setOnAction((e) -> {
+                getPlayer().setSelectedRace(r);
+                goToRouteSelect();
+            });
         }
     }
 
@@ -131,7 +135,7 @@ public class PreRaceController extends WindowController {
         File dir = new File(RACES_PATH);
         for (File child : dir.listFiles()) {
             String filename = child.getName();
-            Race r = Race.readFromDisk(RACES_PATH + filename);
+            Race r = (Race) DiskService.readFromDisk(RACES_PATH + filename);
             races.add(r);
         }
         races.sort(Comparator.comparingInt(Race::getPrizeMoney));

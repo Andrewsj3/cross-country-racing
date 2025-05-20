@@ -1,5 +1,6 @@
 package seng201.team032.models;
 
+import seng201.team032.services.DiskService;
 import seng201.team032.services.RaceService;
 
 import java.io.*;
@@ -10,7 +11,7 @@ import java.util.ArrayList;
  *
  * @author jkr81
  */
-public class Route implements Serializable {
+public class Route extends DiskService implements Serializable {
     @Serial
     private static final long serialVersionUID = 4787652197191630079L;
     /**
@@ -59,21 +60,6 @@ public class Route implements Serializable {
         this.distance = distance;
         this.difficulty = difficulty;
         this.curviness = curviness;
-    }
-
-    /**
-     * Reads a route from disk
-     *
-     * @param filename the file to read from
-     * @return A new route
-     */
-    public static Route readFromDisk(String filename) {
-        try (FileInputStream fstream = new FileInputStream(
-                filename); ObjectInputStream objReader = new ObjectInputStream(fstream)) {
-            return (Route) objReader.readObject();
-        } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
-        }
     }
 
     /**
@@ -168,21 +154,6 @@ public class Route implements Serializable {
      */
     public String getName() {
         return name;
-    }
-
-    /**
-     * Writes the current object to disk
-     *
-     * @param filename The file to write to
-     */
-    public void writeToDisk(String filename) {
-        try (FileOutputStream fstream = new FileOutputStream(
-                filename); ObjectOutputStream ostream = new ObjectOutputStream(fstream)) {
-            ostream.writeObject(this);
-            ostream.flush();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
     }
 
     /**

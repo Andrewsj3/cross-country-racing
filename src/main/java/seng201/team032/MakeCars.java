@@ -8,6 +8,7 @@ import seng201.team032.models.CarStats;
  */
 public class MakeCars {
     public static final String CARS_PATH = "src/main/resources/cars/";
+
     public static void main(String[] args) {
         // For races 1 and 2
         CarStats car1Base = new CarStats(180, 6.5, 70, 130);
@@ -36,7 +37,7 @@ public class MakeCars {
         CarStats car5Max = new CarStats(320, 10, 100, 270);
         Car car5 = new Car("Supercar", 15000, car5Base, car5Max);
         car5.writeToDisk(CARS_PATH + "car5.ser");
-        
+
         CarStats car6Base = new CarStats(340, 9.3, 95, 280);
         CarStats car6Max = new CarStats(380, 10, 100, 350);
         Car car6 = new Car("LMP", 20000, car6Base, car6Max);
