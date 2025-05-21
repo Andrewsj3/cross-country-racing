@@ -6,7 +6,6 @@ import seng201.team032.models.Item;
 import seng201.team032.models.Player;
 import seng201.team032.models.TuningPart;
 
-import java.io.File;
 import java.util.ArrayList;
 import java.util.Comparator;
 
@@ -79,12 +78,7 @@ public class ShopService {
      * @param cars an <code>ObservableList</code>
      */
     public void populateCars(ObservableList<Car> cars) {
-        File dir = new File(CARS_PATH);
-        for (File child : dir.listFiles()) {
-            String filename = child.getName();
-            Car c = (Car) DiskService.readFromDisk(CARS_PATH + filename);
-            cars.add(c);
-        }
+        cars.addAll(DiskService.<ArrayList<Car>>readFromDisk(CARS_PATH));
         cars.sort(Comparator.comparingInt(Car::cost));
     }
 
@@ -94,12 +88,7 @@ public class ShopService {
      * @param tuningParts an <code>ObservableList</code>
      */
     public void populateTuningParts(ObservableList<TuningPart> tuningParts) {
-        File dir = new File(PARTS_PATH);
-        for (File child : dir.listFiles()) {
-            String filename = child.getName();
-            TuningPart tp = (TuningPart) DiskService.readFromDisk(PARTS_PATH + filename);
-            tuningParts.add(tp);
-        }
+        tuningParts.addAll(DiskService.<ArrayList<TuningPart>>readFromDisk(PARTS_PATH));
         tuningParts.sort(Comparator.comparingInt(TuningPart::cost));
     }
 }

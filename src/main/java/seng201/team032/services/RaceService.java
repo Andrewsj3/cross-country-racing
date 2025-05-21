@@ -40,7 +40,7 @@ public class RaceService {
     /**
      * A list of opponent cars that are suitable for this race
      */
-    private final ArrayList<Car> opponentChoices = new ArrayList<>();
+    private ArrayList<Car> opponentChoices;
     /**
      * A list of all cars in the race sorted by their final position
      */
@@ -165,12 +165,7 @@ public class RaceService {
      * Reads cars from disk for future use
      */
     private void populateOpponents() {
-        File dir = new File(CARS_PATH);
-        for (File child : dir.listFiles()) {
-            String filename = child.getName();
-            Car c = (Car) DiskService.readFromDisk(CARS_PATH + filename);
-            opponentChoices.add(c);
-        }
+        opponentChoices = DiskService.readFromDisk(CARS_PATH);
         opponentChoices.sort(Comparator.comparingInt(Car::cost));
     }
 

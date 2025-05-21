@@ -11,10 +11,11 @@ public class DiskService {
      * @param filename The path to read the object from
      * @return The deserialized object
      */
-    public static Object readFromDisk(String filename) {
+    @SuppressWarnings("unchecked")
+    public static <T> T readFromDisk(String filename) {
         try (FileInputStream fstream = new FileInputStream(
                 filename); ObjectInputStream objReader = new ObjectInputStream(fstream)) {
-            return objReader.readObject();
+            return (T)objReader.readObject();
         } catch (IOException | ClassNotFoundException e) {
             throw new RuntimeException(e);
         }
