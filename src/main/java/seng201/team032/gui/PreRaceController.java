@@ -6,7 +6,6 @@ import javafx.scene.control.Label;
 import seng201.team032.models.Race;
 import seng201.team032.services.DiskService;
 
-import java.io.File;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -17,8 +16,7 @@ import java.util.List;
  */
 public class PreRaceController extends WindowController {
     private static final int NUM_RACES = 6;
-    private static final String RACES_PATH = "src/main/resources/races/";
-    private final ArrayList<Race> races = new ArrayList<>();
+    private ArrayList<Race> races;
     private List<Label> names;
     private List<Label> distances;
     private List<Label> opponents;
@@ -132,12 +130,7 @@ public class PreRaceController extends WindowController {
      * Reads races stored on disk and stores them for future use
      */
     private void populateRaces() {
-        File dir = new File(RACES_PATH);
-        for (File child : dir.listFiles()) {
-            String filename = child.getName();
-            Race r = (Race) DiskService.readFromDisk(RACES_PATH + filename);
-            races.add(r);
-        }
+        races = DiskService.readFromResource("/races.ser"); 
         races.sort(Comparator.comparingInt(Race::getPrizeMoney));
     }
 

@@ -1,0 +1,38 @@
+plugins {
+  id 'java'
+  id 'application'
+}
+
+def javaVersion = '21'
+def javafxVersion = '21.0.2'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation project(':')
+
+    // https://mvnrepository.com/artifact/org.openjfx/javafx-controls
+    implementation "org.openjfx:javafx-controls:${javafxVersion}"
+
+    // https://mvnrepository.com/artifact/org.openjfx/javafx-fxml
+    implementation "org.openjfx:javafx-fxml:${javafxVersion}"
+}
+
+application {
+    mainClass = "seng201.team032.MakeAll"
+}
+
+jar {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+
+    manifest {
+        attributes 'Main-Class': "seng201.team032.MakeAll"
+    }
+    from {
+        configurations.runtimeClasspath.collect {it.isDirectory()?it:zipTree(it)}
+    }
+}
+
+run.workingDir = '..'
