@@ -9,9 +9,6 @@ import seng201.team032.models.TuningPart;
 import java.util.ArrayList;
 import java.util.Comparator;
 
-import static seng201.team032.MakeCars.CARS_PATH;
-import static seng201.team032.MakeParts.PARTS_PATH;
-
 /**
  * Service implementing shop behaviour.
  */
@@ -78,7 +75,7 @@ public class ShopService {
      * @param cars an <code>ObservableList</code>
      */
     public void populateCars(ObservableList<Car> cars) {
-        cars.addAll(DiskService.<ArrayList<Car>>readFromDisk(CARS_PATH));
+        cars.addAll(DiskService.<ArrayList<Car>>readFromResource("/cars.ser"));
         cars.sort(Comparator.comparingInt(Car::cost));
     }
 
@@ -88,7 +85,7 @@ public class ShopService {
      * @param tuningParts an <code>ObservableList</code>
      */
     public void populateTuningParts(ObservableList<TuningPart> tuningParts) {
-        tuningParts.addAll(DiskService.<ArrayList<TuningPart>>readFromDisk(PARTS_PATH));
+        tuningParts.addAll(DiskService.<ArrayList<TuningPart>>readFromResource("/parts.ser"));
         tuningParts.sort(Comparator.comparingInt(TuningPart::cost));
     }
 }

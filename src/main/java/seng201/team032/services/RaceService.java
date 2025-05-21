@@ -7,15 +7,12 @@ import seng201.team032.models.Player;
 import seng201.team032.models.Race;
 import seng201.team032.models.Route;
 
-import java.io.File;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Random;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
-
-import static seng201.team032.MakeCars.CARS_PATH;
 
 /**
  * Service responsible for simulating the chosen race. 1 second in real life = 1 minute in-game.
@@ -165,7 +162,7 @@ public class RaceService {
      * Reads cars from disk for future use
      */
     private void populateOpponents() {
-        opponentChoices = DiskService.readFromDisk(CARS_PATH);
+        opponentChoices = DiskService.readFromResource("/cars.ser");
         opponentChoices.sort(Comparator.comparingInt(Car::cost));
     }
 
