@@ -39,7 +39,7 @@ public class ShopService {
      * @return true if the item was successfully purchased
      */
     public boolean purchaseItem(Item item) {
-        if (item.getCost() > player.getMoney()) {
+        if (item.cost() > player.getMoney()) {
             return false;
         }
         if (item instanceof Car) {
@@ -49,7 +49,7 @@ public class ShopService {
             player.getTuningParts().add((TuningPart) item);
         }
         player.getItems().add(item);
-        player.setMoney(player.getMoney() - item.getCost());
+        player.setMoney(player.getMoney() - item.cost());
         return true;
     }
 
@@ -85,7 +85,7 @@ public class ShopService {
             Car c = (Car) DiskService.readFromDisk(CARS_PATH + filename);
             cars.add(c);
         }
-        cars.sort(Comparator.comparingInt(Car::getCost));
+        cars.sort(Comparator.comparingInt(Car::cost));
     }
 
     /**
@@ -100,6 +100,6 @@ public class ShopService {
             TuningPart tp = (TuningPart) DiskService.readFromDisk(PARTS_PATH + filename);
             tuningParts.add(tp);
         }
-        tuningParts.sort(Comparator.comparingInt(TuningPart::getCost));
+        tuningParts.sort(Comparator.comparingInt(TuningPart::cost));
     }
 }

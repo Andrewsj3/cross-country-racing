@@ -171,7 +171,7 @@ public class RaceService {
             Car c = (Car) DiskService.readFromDisk(CARS_PATH + filename);
             opponentChoices.add(c);
         }
-        opponentChoices.sort(Comparator.comparingInt(Car::getCost));
+        opponentChoices.sort(Comparator.comparingInt(Car::cost));
     }
 
     /**

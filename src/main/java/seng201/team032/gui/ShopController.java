@@ -141,13 +141,13 @@ public class ShopController extends WindowController {
     private void setLabelsBuyCar(Item selected) {
         DecimalFormat df = new DecimalFormat("$##,###");
         itemSelectedCarController.itemProperty().set(selected);
-        labelCarCost.setText("Cost: " + df.format(selected.getCost()));
+        labelCarCost.setText("Cost: " + df.format(selected.cost()));
     }
 
     private void setLabelsBuyPart(Item selected) {
         DecimalFormat df = new DecimalFormat("$##,###");
         itemSelectedTuningPartController.itemProperty().set(selected);
-        labelPartCost.setText("Cost: " + df.format(selected.getCost()));
+        labelPartCost.setText("Cost: " + df.format(selected.cost()));
         Predicate<Item> same = item -> (item instanceof TuningPart
                 && ((TuningPart)item).name().equals(((TuningPart)selected).name()));
         labelPartQty.textProperty()

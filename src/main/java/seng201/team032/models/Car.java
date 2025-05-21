@@ -1,7 +1,5 @@
 package seng201.team032.models;
 
-import seng201.team032.services.DiskService;
-
 import java.io.*;
 import java.util.HashSet;
 import java.util.NoSuchElementException;
@@ -14,7 +12,7 @@ import java.util.function.BiFunction;
  *
  * @author jan169
  */
-public class Car extends DiskService implements Item, Serializable, Cloneable {
+public class Car implements Item, Serializable, Cloneable {
     /**
      * Message for when a car tries to apply two of the same tuning part
      */
@@ -310,7 +308,7 @@ public class Car extends DiskService implements Item, Serializable, Cloneable {
      *
      * @return The car's cost
      */
-    public int getCost() {
+    public int cost() {
         return cost;
     }
 

@@ -1,7 +1,5 @@
 package seng201.team032.models;
 
-import seng201.team032.services.DiskService;
-
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -11,7 +9,7 @@ import java.util.ArrayList;
  *
  * @author jkr81
  */
-public class Race extends DiskService implements Serializable {
+public class Race implements Serializable {
     @Serial
     private static final long serialVersionUID = 1329359866721376664L;
     /**

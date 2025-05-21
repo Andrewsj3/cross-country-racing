@@ -54,7 +54,7 @@ public class ShopServiceTest {
      */
     @Test
     public void testBuy() {
-        player.setMoney(car.getCost() + part.getCost());
+        player.setMoney(car.cost() + part.cost());
 
         assertTrue(shop.purchaseItem(car));
         assertTrue(shop.purchaseItem(part));
