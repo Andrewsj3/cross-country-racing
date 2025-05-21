@@ -11,7 +11,7 @@ import java.util.ArrayList;
  * for races 1 and 2, 'medium' for 3 and 4, and 'long' for 5 and 6.
  */
 public class MakeRoutes {
-    public static final String ROUTES_DIR_PATH = "src/main/resources/routes/";
+    public static final String ROUTES_DIR_PATH = "../src/main/resources/routes/";
 
     public static void main(String[] args) {
         ArrayList<Route> shortRoutes = new ArrayList<>();

@@ -7,7 +7,7 @@ import seng201.team032.services.DiskService;
 import java.util.ArrayList;
 
 public class MakeParts {
-    private static final String PARTS_PATH = "src/main/resources/parts.ser";
+    private static final String PARTS_PATH = "../src/main/resources/parts.ser";
 
     public static void main(String[] args) {
         ArrayList<TuningPart> parts = new ArrayList<>();

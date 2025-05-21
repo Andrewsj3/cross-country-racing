@@ -10,7 +10,7 @@ import java.util.ArrayList;
  * Utility class for creating cars. Note that cars (should be) ordered from worst to best performance.
  */
 public class MakeCars {
-    private static final String CARS_PATH = "src/main/resources/cars.ser";
+    private static final String CARS_PATH = "../src/main/resources/cars.ser";
     public static void main(String[] args) {
         ArrayList<Car> cars = new ArrayList<>();
 

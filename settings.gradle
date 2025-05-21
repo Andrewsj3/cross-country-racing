@@ -4,4 +4,4 @@ plugins {
 }
 
 rootProject.name = 'seng201-team032-project'
-include('app')
+include('app', 'make-data')
