@@ -6,9 +6,9 @@ package seng201.team032.models;
 public interface Item {
     double SELL_RATIO = 0.85;
 
-    int getCost();
+    int cost();
 
     default int getSellPrice() {
-        return (int)(SELL_RATIO * getCost());
+        return (int)(SELL_RATIO * cost());
     }
 }

@@ -62,21 +62,6 @@ public class Route implements Serializable {
     }
 
     /**
-     * Reads a route from disk
-     *
-     * @param filename the file to read from
-     * @return A new route
-     */
-    public static Route readFromDisk(String filename) {
-        try (FileInputStream fstream = new FileInputStream(
-                filename); ObjectInputStream objReader = new ObjectInputStream(fstream)) {
-            return (Route) objReader.readObject();
-        } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    /**
      * Gets the fuel stop positions from the start of the route.
      *
      * @return an array of the fuel stop positions in kilometres
@@ -168,21 +153,6 @@ public class Route implements Serializable {
      */
     public String getName() {
         return name;
-    }
-
-    /**
-     * Writes the current object to disk
-     *
-     * @param filename The file to write to
-     */
-    public void writeToDisk(String filename) {
-        try (FileOutputStream fstream = new FileOutputStream(
-                filename); ObjectOutputStream ostream = new ObjectOutputStream(fstream)) {
-            ostream.writeObject(this);
-            ostream.flush();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
     }
 
     /**

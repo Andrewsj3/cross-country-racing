@@ -1,15 +1,23 @@
 package seng201.team032.models;
 
-import java.io.*;
+import java.io.Serial;
+import java.io.Serializable;
 
 /**
  * Used to alter a car's stats, although it cannot exceed the car's maximum stats and the same type of tuning part
  * cannot be applied twice.
  *
+ * @param name         The name of the tuning part
+ * @param cost         The cost of the tuning part
+ * @param description  A sentence describing what the tuning part does
+ * @param improvements The improvements this tuning part adds to a car
  * @author jan169
  */
 public record TuningPart(String name, int cost, String description,
                          CarStats improvements) implements Item, Serializable {
+    /**
+     * Message for when a tuning part is created without {@link #improvements} being immutable
+     */
     public static final String TUNING_PART_IMMUTABLE_MSG = "Tuning parts must be immutable";
     @Serial
     private static final long serialVersionUID = 8245284677502414239L;
@@ -34,24 +42,12 @@ public record TuningPart(String name, int cost, String description,
     }
 
     /**
-     * Reads a tuning part from disk
-     * @param filename The file to read from
-     * @return A new tuning part
-     */
-    public static TuningPart readFromDisk(String filename) {
-        try (FileInputStream fstream = new FileInputStream(
-                filename); ObjectInputStream objReader = new ObjectInputStream(fstream)) {
-            return (TuningPart) objReader.readObject();
-        } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    /**
      * Gets the cost of the tuning part
+     *
      * @return The tuning part's cost
      */
-    public int getCost() {
+    @Override
+    public int cost() {
         return cost;
     }
 
@@ -63,17 +59,4 @@ public record TuningPart(String name, int cost, String description,
         return this.name;
     }
 
-    /**
-     * Writes the current object to disk
-     * @param filename The file to save the object to
-     */
-    public void writeToDisk(String filename) {
-        try (FileOutputStream fstream = new FileOutputStream(
-                filename); ObjectOutputStream ostream = new ObjectOutputStream(fstream)) {
-            ostream.writeObject(this);
-            ostream.flush();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
 }

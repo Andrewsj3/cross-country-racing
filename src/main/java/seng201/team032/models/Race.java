@@ -1,6 +1,7 @@
 package seng201.team032.models;
 
-import java.io.*;
+import java.io.Serial;
+import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
@@ -50,21 +51,6 @@ public class Race implements Serializable {
         this.duration = duration;
         this.entries = entries;
         this.prizeMoney = prizeMoney;
-    }
-
-    /**
-     * Reads a race from disk
-     *
-     * @param filename the file where the races are stored
-     * @return A race
-     */
-    public static Race readFromDisk(String filename) {
-        try (FileInputStream fstream = new FileInputStream(
-                filename); ObjectInputStream objReader = new ObjectInputStream(fstream)) {
-            return (Race) objReader.readObject();
-        } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
-        }
     }
 
     /**
@@ -142,20 +128,5 @@ public class Race implements Serializable {
      */
     public String getName() {
         return name;
-    }
-
-    /**
-     * Given a filename, writes the current object to disk
-     *
-     * @param filename the file to write to
-     */
-    public void writeToDisk(String filename) {
-        try (FileOutputStream fstream = new FileOutputStream(
-                filename); ObjectOutputStream ostream = new ObjectOutputStream(fstream)) {
-            ostream.writeObject(this);
-            ostream.flush();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
     }
 }

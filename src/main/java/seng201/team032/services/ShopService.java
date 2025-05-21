@@ -24,6 +24,7 @@ public class ShopService {
 
     /**
      * Constructs a ShopService for the given Player.
+     *
      * @param player the player wanting to buy/sell
      */
     public ShopService(Player player) {
@@ -33,26 +34,28 @@ public class ShopService {
     /**
      * Purchases an item and adds it to the player's owned items, if money
      * is sufficient.
+     *
      * @param item the item to purchase
      * @return true if the item was successfully purchased
      */
     public boolean purchaseItem(Item item) {
-        if (item.getCost() > player.getMoney()) {
+        if (item.cost() > player.getMoney()) {
             return false;
         }
         if (item instanceof Car) {
-            player.getCars().add((Car)item);
-            player.setActiveCar((Car)item);
+            player.getCars().add((Car) item);
+            player.setActiveCar((Car) item);
         } else {
-            player.getTuningParts().add((TuningPart)item);
+            player.getTuningParts().add((TuningPart) item);
         }
         player.getItems().add(item);
-        player.setMoney(player.getMoney() - item.getCost());
+        player.setMoney(player.getMoney() - item.cost());
         return true;
     }
 
     /**
      * Sells an item and removes it from the player's owned items.
+     *
      * @param item the item to sell
      */
     public void sellItem(Item item) {
@@ -61,10 +64,9 @@ public class ShopService {
             if (player.getActiveCar() == item) {
                 player.setActiveCar(cars.size() > 1 ? cars.get(cars.size() - 2) : null);
             }
-            if (!cars.remove((Car)item))
-                throw new IllegalArgumentException("Must own item to sell it");
+            if (!cars.remove((Car) item)) throw new IllegalArgumentException("Must own item to sell it");
         } else {
-            if (!player.getTuningParts().remove((TuningPart)item))
+            if (!player.getTuningParts().remove((TuningPart) item))
                 throw new IllegalArgumentException("Must own item to sell it");
         }
         player.getItems().remove(item);
@@ -73,29 +75,31 @@ public class ShopService {
 
     /**
      * Populates the shop's car list with everything for sale
+     *
      * @param cars an <code>ObservableList</code>
      */
     public void populateCars(ObservableList<Car> cars) {
         File dir = new File(CARS_PATH);
         for (File child : dir.listFiles()) {
             String filename = child.getName();
-            Car c = Car.readFromDisk(CARS_PATH + filename);
+            Car c = (Car) DiskService.readFromDisk(CARS_PATH + filename);
             cars.add(c);
         }
-        cars.sort(Comparator.comparingInt(Car::getCost));
+        cars.sort(Comparator.comparingInt(Car::cost));
     }
 
     /**
      * Populates the shop's tuning part list with everything for sale
+     *
      * @param tuningParts an <code>ObservableList</code>
      */
     public void populateTuningParts(ObservableList<TuningPart> tuningParts) {
         File dir = new File(PARTS_PATH);
         for (File child : dir.listFiles()) {
             String filename = child.getName();
-            TuningPart tp = TuningPart.readFromDisk(PARTS_PATH + filename);
+            TuningPart tp = (TuningPart) DiskService.readFromDisk(PARTS_PATH + filename);
             tuningParts.add(tp);
         }
-        tuningParts.sort(Comparator.comparingInt(TuningPart::getCost));
+        tuningParts.sort(Comparator.comparingInt(TuningPart::cost));
     }
 }

@@ -88,21 +88,6 @@ public class Car implements Item, Serializable, Cloneable {
     }
 
     /**
-     * Reads a car from disk
-     *
-     * @param filename The file to read from
-     * @return A new car
-     */
-    public static Car readFromDisk(String filename) {
-        try (FileInputStream fstream = new FileInputStream(
-                filename); ObjectInputStream objReader = new ObjectInputStream(fstream)) {
-            return (Car) objReader.readObject();
-        } catch (IOException | ClassNotFoundException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    /**
      * Gets the selected route
      *
      * @return The selected route
@@ -323,7 +308,7 @@ public class Car implements Item, Serializable, Cloneable {
      *
      * @return The car's cost
      */
-    public int getCost() {
+    public int cost() {
         return cost;
     }
 
@@ -381,21 +366,6 @@ public class Car implements Item, Serializable, Cloneable {
         Car car = (Car) o;
         return cost == car.cost && Objects.equals(name,
                 car.name) && getSpeed() == car.getSpeed() && getMaxRange() == car.getMaxRange() && getHandling() == car.getHandling();
-    }
-
-    /**
-     * Writes the current object to disk
-     *
-     * @param filename The file to write to
-     */
-    public void writeToDisk(String filename) {
-        try (FileOutputStream fstream = new FileOutputStream(
-                filename); ObjectOutputStream ostream = new ObjectOutputStream(fstream)) {
-            ostream.writeObject(this);
-            ostream.flush();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
     }
 
     /**

@@ -168,10 +168,10 @@ public class RaceService {
         File dir = new File(CARS_PATH);
         for (File child : dir.listFiles()) {
             String filename = child.getName();
-            Car c = Car.readFromDisk(CARS_PATH + filename);
+            Car c = (Car) DiskService.readFromDisk(CARS_PATH + filename);
             opponentChoices.add(c);
         }
-        opponentChoices.sort(Comparator.comparingInt(Car::getCost));
+        opponentChoices.sort(Comparator.comparingInt(Car::cost));
     }
 
     /**
