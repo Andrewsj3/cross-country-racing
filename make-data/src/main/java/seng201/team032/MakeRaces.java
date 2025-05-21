@@ -13,7 +13,7 @@ import static seng201.team032.MakeRoutes.ROUTES_DIR_PATH;
  * Utility class to create races which are stored in src/main/resources/races.ser
  */
 public class MakeRaces {
-    private static final String RACES_PATH = "../src/main/resources/races.ser";
+    private static final String RACES_PATH = "src/main/resources/races.ser";
     private static ArrayList<Route> shortRoutes;
     private static ArrayList<Route> mediumRoutes;
     private static ArrayList<Route> longRoutes;
