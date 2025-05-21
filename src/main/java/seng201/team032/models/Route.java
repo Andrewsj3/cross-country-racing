@@ -42,6 +42,10 @@ public class Route implements Serializable {
      * A measure of how 'curvy' the route is from 0-1. Higher values of curviness slow down cars more.
      */
     private final double curviness;
+    /**
+     * Whether stranded travellers are allowed. For a real route in the game this will always be true.
+     */
+    private boolean encounterTravellers = true;
 
     /**
      * Constructs a new route, with no fuel stops. Fuel stops should be added
@@ -144,6 +148,25 @@ public class Route implements Serializable {
      */
     public int getDifficulty() {
         return difficulty;
+    }
+
+    /**
+     * Sets whether stranded travellers are allowed. For a real route in the
+     * game this will always be true.
+     *
+     * @param val whether travellers are encountered
+     */
+    public void setEncounterTravellers(boolean val) {
+        encounterTravellers = val;
+    }
+
+    /**
+     * Gets whether stranded travellers are allowed.
+     *
+     * @return whether travellers are encountered
+     */
+    public boolean getEncounterTravellers() {
+        return encounterTravellers;
     }
 
     /**

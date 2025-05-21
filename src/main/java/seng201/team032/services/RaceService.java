@@ -25,7 +25,7 @@ public class RaceService {
     /**
      * How many nanoseconds are between ticks
      */
-    private static final double TICK_NS = 1e9;
+    public static final double TICK_NS = 1e9;
     /**
      * The chance for a weather event to occur during the race (10%)
      */
@@ -63,10 +63,6 @@ public class RaceService {
      */
     private final Player player;
     /**
-     * The timer that controls how often the game 'ticks', see {@link #mainLoop()}
-     */
-    private final AnimationTimer timer;
-    /**
      * A random number that controls when random events might happen. Guaranteed to be between 60-90 seconds from race
      * start
      */
@@ -80,10 +76,6 @@ public class RaceService {
      * should stop, and is used in other situations as well
      */
     private int pitDuration = 0;
-    /**
-     * Keeps track of how much time has passed
-     */
-    private long time;
     /**
      * Counts how many ticks have passed, each tick represents one minute in-game
      */
@@ -110,16 +102,6 @@ public class RaceService {
     public RaceService(Race race, Player player) {
         randomDelay = randInt(0, 30);
         selectedRace = race;
-        time = 0;
-        timer = new AnimationTimer() {
-            @Override
-            public void handle(long l) {
-                if (l - time >= TICK_NS) {
-                    time = l;
-                    mainLoop();
-                }
-            }
-        };
         populateOpponents();
         selectOpponents();
         playerCar = player.getActiveCar();
@@ -128,7 +110,6 @@ public class RaceService {
         playerCar.resetDistanceTravelled();
         playerCar.setRangeRemaining(playerCar.getMaxRange() * 1000);
         this.player = player;
-        timer.start();
     }
 
     /**
@@ -226,15 +207,6 @@ public class RaceService {
     }
 
     /**
-     * Gets the animation timer so other classes can control it
-     *
-     * @return The race timer
-     */
-    public AnimationTimer getTimer() {
-        return timer;
-    }
-
-    /**
      * Gets how many minutes have elapsed in the race
      *
      * @return Time elapsed
@@ -302,12 +274,9 @@ public class RaceService {
     }
 
     /**
-     * Creates a weather event if the selected route supports it, otherwise does nothing
+     * Creates a weather event
      */
     private void weatherEvent(Route selected) {
-        if (selected.getWeatherEvent() == null) {
-            return;
-        }
         String eventString = String.format(
                 "The %s route has been closed due to %s. You and %d cars have been forced to retire from the race",
                 selected.getName(), selected.getWeatherEvent(),
@@ -369,7 +338,7 @@ public class RaceService {
     /**
      * Function that gets called every tick and is responsible for simulating the race
      */
-    private void mainLoop() {
+    public void mainLoop() {
         ArrayList<Car> carsToRemove = new ArrayList<>();
         Route selected = selectedRace.getSelectedRoute();
         double closestFuelStop = getClosestFuelStop(playerCar.getSelectedRoute(),
@@ -382,10 +351,11 @@ public class RaceService {
         }
         if (minutesElapsed == 60 + randomDelay) {
             boolean breakdownOccurred = checkBreakDownEvent();
-            if (!breakdownOccurred && randDouble(0, 1) < WEATHER_EVENT_CHANCE) {
-                weatherEvent(selected);
-            } else if (randDouble(0, 1) < STRANDED_TRAVELLER_CHANCE) {
-                travellerEvent();
+            if (!breakdownOccurred) {
+                if (selected.getWeatherEvent() != null && randDouble(0, 1) < WEATHER_EVENT_CHANCE)
+                    weatherEvent(selected);
+                else if (selected.getEncounterTravellers() && randDouble(0, 1) < STRANDED_TRAVELLER_CHANCE)
+                    travellerEvent();
             }
         }
         if (playerCar.getTotalDistanceTravelled() > closestFuelStop) {  // check if player crossed over a fuel stop
@@ -448,7 +418,6 @@ public class RaceService {
      */
     public void stopRace() {
         player.completeRace();
-        timer.stop();
         onFinished.run();
     }
 

@@ -95,12 +95,15 @@ public class ShopServiceTest {
 
         player.getCars().add(car);
         player.getItems().add(car);
+        player.setActiveCar(car);
 
         shop.sellItem(car);
         assertEquals(car.getSellPrice(), player.getMoney());
+        assertNull(player.getActiveCar());
         assertTrue(player.getCars().isEmpty());
         assertTrue(player.getItems().isEmpty());
 
+        assertThrows(IllegalArgumentException.class, () -> shop.sellItem(car));
         assertThrows(IllegalArgumentException.class, () -> shop.sellItem(part));
     }
 }

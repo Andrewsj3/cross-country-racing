@@ -1,5 +1,6 @@
 package seng201.team032.gui;
 
+import javafx.animation.AnimationTimer;
 import javafx.fxml.FXML;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
@@ -20,9 +21,26 @@ import java.util.function.Consumer;
  * Controller for the actual racing UI (main_race.fxml).
  */
 public class RaceController extends WindowController {
-    private final Image spriteFuelStop = new Image(getClass().getResourceAsStream("/sprites/fuelstop.png"));
+    /**
+     * All game logic gets delegated here.
+     */
     private RaceService raceService;
+
+    /**
+     * The selected race.
+     */
     private Race race;
+
+    /**
+     * Keeps track of how much time has passed.
+     */
+    private long time;
+
+    /**
+     * The timer that controls how often the game 'ticks'.
+     */
+    private AnimationTimer timer;
+
     @FXML
     private Canvas canvas;
     @FXML
@@ -32,6 +50,8 @@ public class RaceController extends WindowController {
     @FXML
     private Label labelRange;
 
+    private final Image spriteFuelStop = new Image(getClass().getResourceAsStream("/sprites/fuelstop.png"));
+
     /**
      * Creates and configures a new RaceService
      *
@@ -40,10 +60,23 @@ public class RaceController extends WindowController {
     public void init(Race race) {
         this.race = race;
         raceService = new RaceService(race, getPlayer());
-        raceService.setOnFinished(getGameApplication()::goToMain);
+        raceService.setOnFinished(() -> {
+            timer.stop();
+            getGameApplication().goToMain();
+        });
         raceService.setOnUpdate(this::update);
         raceService.setOnEvent(this::onEvent);
         getGameApplication().getStage().setOnCloseRequest(windowEvent -> stopRace());
+        timer = new AnimationTimer() {
+            @Override
+            public void handle(long now) {
+                if (now - time >= RaceService.TICK_NS) {
+                    time = now;
+                    raceService.mainLoop();
+                }
+            }
+        };
+        timer.start();
     }
 
     /**
@@ -117,12 +150,12 @@ public class RaceController extends WindowController {
     private void onEvent(String text, Consumer<Boolean> onChoiceMade) {
         Alert alert = onChoiceMade == null ? new Alert(Alert.AlertType.INFORMATION, text, ButtonType.OK) : new Alert(
                 Alert.AlertType.INFORMATION, text, ButtonType.YES, ButtonType.NO);
-        raceService.getTimer().stop();
+        timer.stop();
         alert.setOnHidden(dialogEvent -> {
             ButtonType result = alert.getResult();
             if (onChoiceMade != null) {
                 onChoiceMade.accept(result == ButtonType.YES);
-                raceService.getTimer().start();  // only resume race if event isn't fatal
+                timer.start();  // only resume race if event isn't fatal
             } else {
                 raceService.stopRace();
             }
