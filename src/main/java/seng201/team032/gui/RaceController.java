@@ -87,7 +87,9 @@ public class RaceController extends WindowController {
         int hours = time / 60;
         int mins = time % 60;
         labelTime.setText(String.format("Time: %02d:%02d", hours, mins));
-        labelRange.setText(String.format("Range: %.0f km", getPlayer().getActiveCar().getRangeRemaining() / 1000));
+        double rangeRemaining = Math.max(getPlayer().getActiveCar().getRangeRemaining() / 1000, 0);
+        // Fix visual bug where range would display as negative when car runs out of fuel
+        labelRange.setText(String.format("Range: %.0f km", rangeRemaining));
         drawCars();
         listView.getItems().clear();
         int i = 0;
