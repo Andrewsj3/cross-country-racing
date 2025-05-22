@@ -182,9 +182,9 @@ public class Car implements Item, Serializable, Cloneable {
      * used to spread out the other cars to make the race feel more realistic
      *
      * @param raceRoute The selected route
-     * @param randFunc  The function that returns the random percentage
+     * @param randomPercentage Varies how much the car should move
      */
-    public void move(Route raceRoute, BiFunction<Double, Double, Double> randFunc) {
+    public void move(Route raceRoute, double randomPercentage) {
         // to recap, handling works (somewhat) like this:
         // 0 - physically incapable of turning
         // 10 - can turn on a dime, i.e. can take any corner at full speed
@@ -199,8 +199,7 @@ public class Car implements Item, Serializable, Cloneable {
         // This formula results in no slowdown when handling is at max. When handling is 0, the slowdown factor is
         // proportional to the square root of the route's curviness. This is to make earlier routes more difficult
         // when a car has low handling
-        double randomPercentage = randFunc.apply(-10d, 10d) / 100;
-        travel(distanceToTravel + (randomPercentage * distanceToTravel));
+        travel(distanceToTravel + (randomPercentage/100 * distanceToTravel));
     }
 
     /**
