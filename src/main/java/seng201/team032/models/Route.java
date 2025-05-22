@@ -2,7 +2,8 @@ package seng201.team032.models;
 
 import seng201.team032.services.RaceService;
 
-import java.io.*;
+import java.io.Serial;
+import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
@@ -51,9 +52,12 @@ public class Route implements Serializable {
      * Constructs a new route, with no fuel stops. Fuel stops should be added
      * to the route after it is made.
      *
-     * @param description the description; should explain terrain, etc.
-     * @param distance    the distance in kilometres
-     * @param difficulty  estimated difficulty on a scale from 1 to 5
+     * @param name         the name of the route
+     * @param description  the description; should explain terrain, etc.
+     * @param weatherEvent when a weather event occurs, print this as the cause
+     * @param distance     the distance in kilometres
+     * @param difficulty   estimated difficulty on a scale from 1 to 5
+     * @param curviness    how much this route affects handling
      */
     public Route(String name, String description, String weatherEvent, double distance, int difficulty,
                  double curviness) {
@@ -151,6 +155,15 @@ public class Route implements Serializable {
     }
 
     /**
+     * Gets whether stranded travellers are allowed.
+     *
+     * @return whether travellers are encountered
+     */
+    public boolean getEncounterTravellers() {
+        return encounterTravellers;
+    }
+
+    /**
      * Sets whether stranded travellers are allowed. For a real route in the
      * game this will always be true.
      *
@@ -158,15 +171,6 @@ public class Route implements Serializable {
      */
     public void setEncounterTravellers(boolean val) {
         encounterTravellers = val;
-    }
-
-    /**
-     * Gets whether stranded travellers are allowed.
-     *
-     * @return whether travellers are encountered
-     */
-    public boolean getEncounterTravellers() {
-        return encounterTravellers;
     }
 
     /**

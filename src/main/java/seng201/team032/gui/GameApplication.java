@@ -89,6 +89,8 @@ public class GameApplication extends Application {
 
     /**
      * Goes to the racing display screen.
+     *
+     * @param race The selected race
      */
     public void goToMainRace(Race race) {
         setWindow(getClass().getResource("/fxml/main_race.fxml"), controller -> {
@@ -98,6 +100,8 @@ public class GameApplication extends Application {
 
     /**
      * Goes to the upgrade screen.
+     *
+     * @param car The selected car
      */
     public void goToUpgrade(Car car) {
         setWindow(getClass().getResource("/fxml/upgrade.fxml"), controller -> {

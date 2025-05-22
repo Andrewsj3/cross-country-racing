@@ -1,6 +1,7 @@
 package seng201.team032.models;
 
-import java.io.*;
+import java.io.Serial;
+import java.io.Serializable;
 import java.util.HashSet;
 import java.util.NoSuchElementException;
 import java.util.Objects;
@@ -133,6 +134,8 @@ public class Car implements Item, Serializable, Cloneable {
     }
 
     /**
+     * Travels a certain distance
+     *
      * @param metres Metres to travel
      */
     public void travel(double metres) {
@@ -175,7 +178,7 @@ public class Car implements Item, Serializable, Cloneable {
     }
 
     /**
-     * Similar to {@link #move} but alters the distance travelled by a random percentage between -3% and 6%. This is
+     * Similar to {@link #move} but alters the distance travelled by a random percentage between -10% and 10%. This is
      * used to spread out the other cars to make the race feel more realistic
      *
      * @param raceRoute The selected route

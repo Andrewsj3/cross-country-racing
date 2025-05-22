@@ -42,6 +42,7 @@ public class Race implements Serializable {
      * Constructs a new race, with no routes. Routes that can be taken to
      * complete the race should be added to it after it is made.
      *
+     * @param name       the name of the route
      * @param duration   the duration in hours
      * @param entries    the number of cars in the race
      * @param prizeMoney the prize money up for grabs

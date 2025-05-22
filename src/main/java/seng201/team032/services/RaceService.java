@@ -1,6 +1,5 @@
 package seng201.team032.services;
 
-import javafx.animation.AnimationTimer;
 import seng201.team032.gui.RaceController;
 import seng201.team032.models.Car;
 import seng201.team032.models.Player;
@@ -19,13 +18,13 @@ import java.util.function.Consumer;
  */
 public class RaceService {
     /**
-     * The extra range that spending one minute refuelling will give a car
-     */
-    private static final int REFUEL_FACTOR = 50000;
-    /**
      * How many nanoseconds are between ticks
      */
     public static final double TICK_NS = 1e9;
+    /**
+     * The extra range that spending one minute refuelling will give a car
+     */
+    private static final int REFUEL_FACTOR = 50000;
     /**
      * The chance for a weather event to occur during the race (10%)
      */
@@ -34,10 +33,6 @@ public class RaceService {
      * The chance for a stranded traveller event to occur during the race (10%)
      */
     private static final double STRANDED_TRAVELLER_CHANCE = 0.2;
-    /**
-     * A list of opponent cars that are suitable for this race
-     */
-    private ArrayList<Car> opponentChoices;
     /**
      * A list of all cars in the race sorted by their final position
      */
@@ -67,6 +62,10 @@ public class RaceService {
      * start
      */
     private final int randomDelay;
+    /**
+     * A list of opponent cars that are suitable for this race
+     */
+    private ArrayList<Car> opponentChoices;
     /**
      * Determines if the car should refuel at the next pit stop
      */
@@ -422,6 +421,8 @@ public class RaceService {
     }
 
     /**
+     * Toggles whether the car should pit at the next fuel stop
+     *
      * @see RaceController#toggleShouldPit()
      */
     public void toggleShouldPit() {

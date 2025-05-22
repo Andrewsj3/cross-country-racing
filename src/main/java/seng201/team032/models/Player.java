@@ -166,6 +166,11 @@ public class Player {
         money.set(val);
     }
 
+    /**
+     * Adds prize money to the total money earned over the course of the game
+     *
+     * @param money How much money to add
+     */
     public void addTotalPrizeMoney(int money) {
         totalPrizeMoney += money;
     }
@@ -179,6 +184,11 @@ public class Player {
         return money;
     }
 
+    /**
+     * Adds money to the player's current balance
+     *
+     * @param money How much money to add
+     */
     public void addMoney(double money) {
         this.money.set(getMoney() + (int) money);
     }
