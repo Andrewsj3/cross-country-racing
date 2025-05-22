@@ -42,15 +42,12 @@ could store the instances we wanted on disk and then retrieve them when running 
 need to have any code that creates these instances in our final program, and we can also add or change
 instances very easily.
 
-Our unit test coverage was lower than we hoped for. One of the main reasons for this is that we wrote some of
-the unit tests fairly early on in development, and then added methods to the class that did not get tested.
-Another reason was that some classes were not fleshed out until later in development, when we were too busy to
-write tests. The third reason was that it was not always feasible to do so, in the case of
-\code{Race}/\code{RaceService}. \code{Race} was virtually just getters and setters and \code{RaceService}
-relied too heavily on randomness to create useful unit tests. The only way to effectively test these classes
-was when they were integrated into the main game.
-% Don't add anything more here, otherwise we'll be spilling over into page 2. If you want to add more, make
-% something else shorter. If you disagree with any of this, feel free to change it
+Our unit test coverage was better than expected due to some more tests being added towards the end of
+development. For the \code{services} package, we covered 77\% of lines. This number would be closer to 90\%
+if it were not for the \code{DiskService} class. Since this class was only used when generating data, we
+did not feel the need to test it. As for the \code{models} package, we achieved 85\% coverage. The \code{Player}
+class had the least coverage at 58\% of methods and 66\% of lines covered. As mentioned before, that class holds
+nearly the entire game state, so it would be nearly impossible to achieve full coverage with just unit tests.
 \pagebreak \\
 % Begin page 2
 \textbf{Thoughts on the project}
