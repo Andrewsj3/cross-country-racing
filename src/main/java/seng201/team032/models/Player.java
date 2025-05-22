@@ -33,6 +33,10 @@ public class Player {
      */
     private final ObservableList<Item> items;
     /**
+     * The difficulty of the game
+     */
+    private Difficulty difficulty;
+    /**
      * The total money earned over the course of the game from races as well as rewards from rescuing travellers
      */
     private int totalPrizeMoney;
@@ -68,6 +72,7 @@ public class Player {
         this.cars = new ArrayList<>();
         this.tuningParts = new ArrayList<>();
         this.items = FXCollections.observableArrayList();
+        this.difficulty = Difficulty.Normal;
     }
 
     /**
@@ -88,6 +93,24 @@ public class Player {
     public void setName(String name) throws NameException {
         validateName(name);
         this.name = name;
+    }
+
+    /**
+     * Gets the difficulty of the game
+     *
+     * @return Normal mode or Hard mode
+     */
+    public Difficulty getDifficulty() {
+        return difficulty;
+    }
+
+    /**
+     * Sets the difficulty of the game
+     *
+     * @param newDifficulty the difficulty to change to
+     */
+    public void setDifficulty(Difficulty newDifficulty) {
+        difficulty = newDifficulty;
     }
 
     /**
