@@ -372,7 +372,11 @@ public class RaceService {
         if (position <= 0) {
             throw new IllegalArgumentException("Position must be at least 1");
         }
-        return (int) (prizePool * (1 / (double) position));
+        double difficultyMultiplier = 1;
+        if (player.getDifficulty() == Difficulty.Hard) {
+            difficultyMultiplier = 1.15;
+        }
+        return (int)Math.round(difficultyMultiplier * prizePool * (1 / (double) position));
     }
 
     /**

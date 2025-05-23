@@ -3,6 +3,7 @@ package seng201.team032.gui;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import seng201.team032.models.Difficulty;
 import seng201.team032.models.Race;
 import seng201.team032.services.DiskService;
 
@@ -112,12 +113,16 @@ public class PreRaceController extends WindowController {
         buttons = List.of(buttonSelect1, buttonSelect2, buttonSelect3, buttonSelect4, buttonSelect5, buttonSelect6);
         populateRaces();
         DecimalFormat df = new DecimalFormat("$##,###");
+        double difficultyMultiplier = 1;
+        if (getPlayer().getDifficulty() == Difficulty.Hard) {
+            difficultyMultiplier = 1.15;  // Races in Hard award 15% more money
+        }
         for (int i = 0; i < NUM_RACES; ++i) {
             Race r = races.get(i);
             names.get(i).setText(r.getName());
             distances.get(i).setText("Distance: " + r.getDuration() + "hrs");
             opponents.get(i).setText("Opponents: " + r.getEntries());
-            prizes.get(i).setText("Prize Money: " + df.format(r.getPrizeMoney()));
+            prizes.get(i).setText("Prize Money: " + df.format(difficultyMultiplier * r.getPrizeMoney()));
             routes.get(i).setText("Available Routes: " + r.getRoutes().size());
             buttons.get(i).setOnAction((e) -> {
                 getPlayer().setSelectedRace(r);
