@@ -152,9 +152,12 @@ public class Player {
     }
 
     /**
-     * Increments the race counter when a race is completed
+     * Increments the race counter and remembers the placing when a race is completed
+     *
+     * @param placing the player's placing
      */
-    public void completeRace() {
+    public void completeRace(int placing) {
+        placings.add(placing);
         ++raceNumber;
     }
 

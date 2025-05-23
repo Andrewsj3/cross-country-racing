@@ -64,6 +64,10 @@ public class RaceService {
      */
     private final int randomDelay;
     /**
+     * The player's position once the race ends
+     */
+    private int playerPlacing;
+    /**
      * A list of opponent cars that are suitable for this race
      */
     private ArrayList<Car> opponentChoices;
@@ -251,6 +255,7 @@ public class RaceService {
             if (!breakdownCheck()) {
                 breakdownOccurred = true;
                 if (player.getMoney() < 500) {
+                    playerPlacing = selectedRace.getEntries() + 1;
                     onEvent.accept(
                             "Your car could not handle the route and broke down. Unfortunately, you do not have " +
                                     "enough money for repairs, so you have been forced to retire from the race.",
@@ -283,6 +288,7 @@ public class RaceService {
                 "The %s route has been closed due to %s. You and %d cars have been forced to retire from the race",
                 selected.getName(), selected.getWeatherEvent(),
                 sortedCars.stream().filter(car -> car.getSelectedRoute() == selected).count() - 1);
+        playerPlacing = selectedRace.getEntries() + 1;
         onEvent.accept(eventString, null);
     }
 
@@ -329,10 +335,12 @@ public class RaceService {
             player.addMoney(prizeMoney);
             player.addTotalPrizeMoney(prizeMoney);
             player.incrementSuccessfulRaces();
+            playerPlacing = position;
             DecimalFormat df = new DecimalFormat("$##,###");
             onEvent.accept(String.format("You earned %s for finishing in position %d", df.format(prizeMoney), position),
                     null);
         } else if (playerCar.getRangeRemaining() <= 0) {
+            playerPlacing = selectedRace.getEntries() + 1;
             onEvent.accept("You ran out of fuel and had to retire from the race", null);
         }
 
@@ -344,6 +352,7 @@ public class RaceService {
     public void mainLoop() {
         if (exitNow[0]) {
             // handle case where player declined repairs
+            playerPlacing = selectedRace.getEntries() + 1;
             onEvent.accept("You chose to retire from the race", null);
         }
         ArrayList<Car> carsToRemove = new ArrayList<>();
@@ -354,6 +363,7 @@ public class RaceService {
         minutesElapsed++;
         sortedCars.sort(Comparator.comparingDouble(Car::getRacePercentage).reversed());
         if (minutesElapsed > selectedRace.getDuration() * 60) {
+            playerPlacing = selectedRace.getEntries() + 1;
             onEvent.accept("The time limit for this race has been exceeded", null);
         }
         if (minutesElapsed == 60 + randomDelay) {
@@ -428,7 +438,7 @@ public class RaceService {
      * Stops the race immediately
      */
     public void stopRace() {
-        player.completeRace();
+        player.completeRace(playerPlacing);
         onFinished.run();
     }
 
