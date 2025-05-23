@@ -113,10 +113,18 @@ public class Player {
         return difficulty;
     }
 
+    /**
+     * Gets the number of races the player has successfully completed
+     *
+     * @return number of successful races
+     */
     public int getSuccessfulRaces() {
         return successfulRaces;
     }
 
+    /**
+     * Increments successful races; called when the player reaches the end of a race on time
+     */
     public void incrementSuccessfulRaces() {
         successfulRaces++;
     }
