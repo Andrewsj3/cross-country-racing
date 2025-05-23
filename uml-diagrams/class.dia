@@ -94,6 +94,7 @@
   <dia:layer name="Background" visible="true" connectable="false"/>
   <dia:layer name="Background" visible="true" connectable="false"/>
   <dia:layer name="Background" visible="true" connectable="false"/>
+  <dia:layer name="Background" visible="true" connectable="false"/>
   <dia:layer name="Background" visible="true" connectable="true" active="true">
     <dia:object type="UML - LargePackage" version="0" id="O0">
       <dia:attribute name="obj_pos">
@@ -159,7 +160,7 @@
         <dia:string>#Item#</dia:string>
       </dia:attribute>
       <dia:attribute name="stereotype">
-        <dia:string>#Interface#</dia:string>
+        <dia:string>#interface#</dia:string>
       </dia:attribute>
       <dia:attribute name="comment">
         <dia:string>##</dia:string>
@@ -1038,19 +1039,19 @@
     </dia:object>
     <dia:object type="UML - Class" version="0" id="O4">
       <dia:attribute name="obj_pos">
-        <dia:point val="3.90973,2.67506"/>
+        <dia:point val="5.60679,2.10937"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
-        <dia:rectangle val="3.85973,2.62506;12.5447,12.5251"/>
+        <dia:rectangle val="5.55679,2.05937;15.0118,14.3594"/>
       </dia:attribute>
       <dia:attribute name="elem_corner">
-        <dia:point val="3.90973,2.67506"/>
+        <dia:point val="5.60679,2.10937"/>
       </dia:attribute>
       <dia:attribute name="elem_width">
-        <dia:real val="8.5849999999999991"/>
+        <dia:real val="9.3550000000000004"/>
       </dia:attribute>
       <dia:attribute name="elem_height">
-        <dia:real val="9.8000000000000007"/>
+        <dia:real val="12.199999999999999"/>
       </dia:attribute>
       <dia:attribute name="name">
         <dia:string>#Player#</dia:string>
@@ -1148,7 +1149,7 @@
             <dia:string>#name#</dia:string>
           </dia:attribute>
           <dia:attribute name="type">
-            <dia:string>##</dia:string>
+            <dia:string>#String#</dia:string>
           </dia:attribute>
           <dia:attribute name="value">
             <dia:string>##</dia:string>
@@ -1171,7 +1172,53 @@
             <dia:string>#money#</dia:string>
           </dia:attribute>
           <dia:attribute name="type">
+            <dia:string>#int#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="value">
             <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="comment">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="visibility">
+            <dia:enum val="1"/>
+          </dia:attribute>
+          <dia:attribute name="abstract">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="class_scope">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+        </dia:composite>
+        <dia:composite type="umlattribute">
+          <dia:attribute name="name">
+            <dia:string>#successfulRaces#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="type">
+            <dia:string>#int#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="value">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="comment">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="visibility">
+            <dia:enum val="1"/>
+          </dia:attribute>
+          <dia:attribute name="abstract">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="class_scope">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+        </dia:composite>
+        <dia:composite type="umlattribute">
+          <dia:attribute name="name">
+            <dia:string>#difficulty#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="type">
+            <dia:string>#Difficulty#</dia:string>
           </dia:attribute>
           <dia:attribute name="value">
             <dia:string>##</dia:string>
@@ -1194,7 +1241,7 @@
             <dia:string>#totalPrizeMoney#</dia:string>
           </dia:attribute>
           <dia:attribute name="type">
-            <dia:string>##</dia:string>
+            <dia:string>#int#</dia:string>
           </dia:attribute>
           <dia:attribute name="value">
             <dia:string>##</dia:string>
@@ -1217,7 +1264,7 @@
             <dia:string>#seasonLength#</dia:string>
           </dia:attribute>
           <dia:attribute name="type">
-            <dia:string>##</dia:string>
+            <dia:string>#int#</dia:string>
           </dia:attribute>
           <dia:attribute name="value">
             <dia:string>##</dia:string>
@@ -1240,7 +1287,30 @@
             <dia:string>#raceNumber#</dia:string>
           </dia:attribute>
           <dia:attribute name="type">
+            <dia:string>#int#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="value">
             <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="comment">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="visibility">
+            <dia:enum val="1"/>
+          </dia:attribute>
+          <dia:attribute name="abstract">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="class_scope">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+        </dia:composite>
+        <dia:composite type="umlattribute">
+          <dia:attribute name="name">
+            <dia:string>#placings#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="type">
+            <dia:string>#int[*]#</dia:string>
           </dia:attribute>
           <dia:attribute name="value">
             <dia:string>##</dia:string>
@@ -2073,17 +2143,17 @@
     </dia:object>
     <dia:object type="UML - Association" version="2" id="O12">
       <dia:attribute name="obj_pos">
-        <dia:point val="12.4947,5.37506"/>
+        <dia:point val="14.9618,4.80937"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
-        <dia:rectangle val="11.7447,1.54988;46.8797,6.12506"/>
+        <dia:rectangle val="14.2118,1.54988;46.8797,5.55937"/>
       </dia:attribute>
       <dia:attribute name="meta">
         <dia:composite type="dict"/>
       </dia:attribute>
       <dia:attribute name="orth_points">
-        <dia:point val="12.4947,5.37506"/>
-        <dia:point val="36.0429,5.37506"/>
+        <dia:point val="14.9618,4.80937"/>
+        <dia:point val="36.0429,4.80937"/>
         <dia:point val="36.0429,2.46988"/>
         <dia:point val="46.8297,2.46988"/>
       </dia:attribute>
@@ -2832,18 +2902,18 @@
     </dia:object>
     <dia:object type="UML - Association" version="2" id="O16">
       <dia:attribute name="obj_pos">
-        <dia:point val="12.4947,7.77506"/>
+        <dia:point val="14.9618,8.80937"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
-        <dia:rectangle val="12.4447,6.85506;50.8344,15.1728"/>
+        <dia:rectangle val="14.9118,7.88937;50.8344,15.1728"/>
       </dia:attribute>
       <dia:attribute name="meta">
         <dia:composite type="dict"/>
       </dia:attribute>
       <dia:attribute name="orth_points">
-        <dia:point val="12.4947,7.77506"/>
-        <dia:point val="31.2646,7.77506"/>
-        <dia:point val="31.2646,14.3728"/>
+        <dia:point val="14.9618,8.80937"/>
+        <dia:point val="32.4981,8.80937"/>
+        <dia:point val="32.4981,14.3728"/>
         <dia:point val="50.7844,14.3728"/>
       </dia:attribute>
       <dia:attribute name="orth_orient">
@@ -2906,20 +2976,20 @@
         <dia:color val="#000000ff"/>
       </dia:attribute>
       <dia:connections>
-        <dia:connection handle="0" to="O4" connection="17"/>
+        <dia:connection handle="0" to="O4" connection="21"/>
         <dia:connection handle="1" to="O2" connection="3"/>
       </dia:connections>
       <dia:childnode parent="O0"/>
     </dia:object>
     <dia:object type="UML - Class" version="0" id="O17">
       <dia:attribute name="obj_pos">
-        <dia:point val="1.6528,14.3313"/>
+        <dia:point val="2.64275,16.8769"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
-        <dia:rectangle val="1.6028,14.2813;9.2178,16.5813"/>
+        <dia:rectangle val="2.59275,16.8269;10.2077,19.1269"/>
       </dia:attribute>
       <dia:attribute name="elem_corner">
-        <dia:point val="1.6528,14.3313"/>
+        <dia:point val="2.64275,16.8769"/>
       </dia:attribute>
       <dia:attribute name="elem_width">
         <dia:real val="7.5150000000000006"/>
@@ -3027,19 +3097,19 @@
     </dia:object>
     <dia:object type="UML - Dependency" version="1" id="O18">
       <dia:attribute name="obj_pos">
-        <dia:point val="8.20223,12.4751"/>
+        <dia:point val="10.2843,14.3094"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
-        <dia:rectangle val="4.9603,12.2832;8.25223,14.7813"/>
+        <dia:rectangle val="5.95025,14.2594;10.3343,17.3269"/>
       </dia:attribute>
       <dia:attribute name="meta">
         <dia:composite type="dict"/>
       </dia:attribute>
       <dia:attribute name="orth_points">
-        <dia:point val="8.20223,12.4751"/>
-        <dia:point val="8.20223,13.2032"/>
-        <dia:point val="5.4103,13.2032"/>
-        <dia:point val="5.4103,14.3313"/>
+        <dia:point val="10.2843,14.3094"/>
+        <dia:point val="10.2843,15.3931"/>
+        <dia:point val="6.40025,15.3931"/>
+        <dia:point val="6.40025,16.8769"/>
       </dia:attribute>
       <dia:attribute name="orth_orient">
         <dia:enum val="1"/>
@@ -3081,17 +3151,17 @@
     </dia:object>
     <dia:object type="UML - Association" version="2" id="O19">
       <dia:attribute name="obj_pos">
-        <dia:point val="3.90973,5.37506"/>
+        <dia:point val="5.60679,4.80937"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
-        <dia:rectangle val="-2.21082,4.45506;3.95973,21.135"/>
+        <dia:rectangle val="-2.21082,3.88937;5.65679,21.135"/>
       </dia:attribute>
       <dia:attribute name="meta">
         <dia:composite type="dict"/>
       </dia:attribute>
       <dia:attribute name="orth_points">
-        <dia:point val="3.90973,5.37506"/>
-        <dia:point val="-2.16082,5.37506"/>
+        <dia:point val="5.60679,4.80937"/>
+        <dia:point val="-2.16082,4.80937"/>
         <dia:point val="-2.16082,14.3461"/>
         <dia:point val="-2.16082,14.3461"/>
         <dia:point val="-2.16082,20.335"/>
@@ -3448,7 +3518,7 @@
         <dia:point val="16.4691,-11.5737"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
-        <dia:rectangle val="7.40223,-11.6237;16.6691,2.72506"/>
+        <dia:rectangle val="9.48429,-11.6237;16.6691,2.15937"/>
       </dia:attribute>
       <dia:attribute name="meta">
         <dia:composite type="dict"/>
@@ -3456,8 +3526,8 @@
       <dia:attribute name="orth_points">
         <dia:point val="16.4691,-11.5737"/>
         <dia:point val="16.4691,-3.78915"/>
-        <dia:point val="8.20223,-3.78915"/>
-        <dia:point val="8.20223,2.67506"/>
+        <dia:point val="10.2843,-3.78915"/>
+        <dia:point val="10.2843,2.10937"/>
       </dia:attribute>
       <dia:attribute name="orth_orient">
         <dia:enum val="1"/>
@@ -3528,7 +3598,7 @@
         <dia:point val="55.3222,-17.6506"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
-        <dia:rectangle val="55.2722,-17.7006;63.9572,-7.8006"/>
+        <dia:rectangle val="55.2722,-17.7006;63.9572,-7.0006"/>
       </dia:attribute>
       <dia:attribute name="elem_corner">
         <dia:point val="55.3222,-17.6506"/>
@@ -3537,7 +3607,7 @@
         <dia:real val="8.5849999999999991"/>
       </dia:attribute>
       <dia:attribute name="elem_height">
-        <dia:real val="9.8000000000000007"/>
+        <dia:real val="10.6"/>
       </dia:attribute>
       <dia:attribute name="name">
         <dia:string>#RaceService#</dia:string>
@@ -3636,6 +3706,29 @@
           </dia:attribute>
           <dia:attribute name="type">
             <dia:string>#Random#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="value">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="comment">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="visibility">
+            <dia:enum val="1"/>
+          </dia:attribute>
+          <dia:attribute name="abstract">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="class_scope">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+        </dia:composite>
+        <dia:composite type="umlattribute">
+          <dia:attribute name="name">
+            <dia:string>#playerPlacing#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="type">
+            <dia:string>#int#</dia:string>
           </dia:attribute>
           <dia:attribute name="value">
             <dia:string>##</dia:string>
@@ -3885,20 +3978,20 @@
     </dia:object>
     <dia:object type="UML - Association" version="2" id="O24">
       <dia:attribute name="obj_pos">
-        <dia:point val="59.6147,-7.8506"/>
+        <dia:point val="59.6147,-7.0506"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
-        <dia:rectangle val="12.4447,-7.9006;59.8147,4.17506"/>
+        <dia:rectangle val="14.9118,-7.1006;59.8147,3.60937"/>
       </dia:attribute>
       <dia:attribute name="meta">
         <dia:composite type="dict"/>
       </dia:attribute>
       <dia:attribute name="orth_points">
-        <dia:point val="59.6147,-7.8506"/>
+        <dia:point val="59.6147,-7.0506"/>
         <dia:point val="59.6147,0.636624"/>
         <dia:point val="28.9103,0.636624"/>
-        <dia:point val="28.9103,3.37506"/>
-        <dia:point val="12.4947,3.37506"/>
+        <dia:point val="28.9103,2.80937"/>
+        <dia:point val="14.9618,2.80937"/>
       </dia:attribute>
       <dia:attribute name="orth_orient">
         <dia:enum val="1"/>
@@ -4117,7 +4210,7 @@
     </dia:object>
     <dia:object type="UML - Association" version="2" id="O28">
       <dia:attribute name="obj_pos">
-        <dia:point val="63.9072,-13.3506"/>
+        <dia:point val="63.9072,-12.5506"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
         <dia:rectangle val="63.5544,-15.2476;71.15,17.1728"/>
@@ -4126,7 +4219,7 @@
         <dia:composite type="dict"/>
       </dia:attribute>
       <dia:attribute name="orth_points">
-        <dia:point val="63.9072,-13.3506"/>
+        <dia:point val="63.9072,-12.5506"/>
         <dia:point val="63.9072,-14.3276"/>
         <dia:point val="71.1,-14.3276"/>
         <dia:point val="71.1,16.3728"/>
@@ -4193,13 +4286,13 @@
         <dia:color val="#000000ff"/>
       </dia:attribute>
       <dia:connections>
-        <dia:connection handle="0" to="O23" connection="15"/>
+        <dia:connection handle="0" to="O23" connection="17"/>
         <dia:connection handle="1" to="O2" connection="11"/>
       </dia:connections>
     </dia:object>
     <dia:object type="UML - Association" version="2" id="O29">
       <dia:attribute name="obj_pos">
-        <dia:point val="63.9072,-12.5506"/>
+        <dia:point val="63.9072,-11.7506"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
         <dia:rectangle val="63.5544,-13.6664;72.4045,18.7728"/>
@@ -4208,7 +4301,7 @@
         <dia:composite type="dict"/>
       </dia:attribute>
       <dia:attribute name="orth_points">
-        <dia:point val="63.9072,-12.5506"/>
+        <dia:point val="63.9072,-11.7506"/>
         <dia:point val="63.9072,-12.7464"/>
         <dia:point val="72.3545,-12.7464"/>
         <dia:point val="72.3545,17.9728"/>
@@ -4275,13 +4368,13 @@
         <dia:color val="#000000ff"/>
       </dia:attribute>
       <dia:connections>
-        <dia:connection handle="0" to="O23" connection="17"/>
+        <dia:connection handle="0" to="O23" connection="19"/>
         <dia:connection handle="1" to="O2" connection="15"/>
       </dia:connections>
     </dia:object>
     <dia:object type="UML - Association" version="2" id="O30">
       <dia:attribute name="obj_pos">
-        <dia:point val="63.9072,-10.9506"/>
+        <dia:point val="63.9072,-10.1506"/>
       </dia:attribute>
       <dia:attribute name="obj_bb">
         <dia:rectangle val="63.5544,-12.0851;73.9607,20.5728"/>
@@ -4290,7 +4383,7 @@
         <dia:composite type="dict"/>
       </dia:attribute>
       <dia:attribute name="orth_points">
-        <dia:point val="63.9072,-10.9506"/>
+        <dia:point val="63.9072,-10.1506"/>
         <dia:point val="63.9072,-11.1651"/>
         <dia:point val="73.9107,-11.1651"/>
         <dia:point val="73.9107,19.7728"/>
@@ -4357,7 +4450,7 @@
         <dia:color val="#000000ff"/>
       </dia:attribute>
       <dia:connections>
-        <dia:connection handle="0" to="O23" connection="21"/>
+        <dia:connection handle="0" to="O23" connection="23"/>
         <dia:connection handle="1" to="O2" connection="19"/>
       </dia:connections>
     </dia:object>
@@ -4812,6 +4905,167 @@
         <dia:connection handle="0" to="O23" connection="8"/>
         <dia:connection handle="1" to="O14" connection="4"/>
       </dia:connections>
+    </dia:object>
+    <dia:object type="UML - Class" version="0" id="O35">
+      <dia:attribute name="obj_pos">
+        <dia:point val="2.25349,30.1739"/>
+      </dia:attribute>
+      <dia:attribute name="obj_bb">
+        <dia:rectangle val="2.20349,30.1239;8.57849,34.2239"/>
+      </dia:attribute>
+      <dia:attribute name="elem_corner">
+        <dia:point val="2.25349,30.1739"/>
+      </dia:attribute>
+      <dia:attribute name="elem_width">
+        <dia:real val="6.2750000000000004"/>
+      </dia:attribute>
+      <dia:attribute name="elem_height">
+        <dia:real val="4"/>
+      </dia:attribute>
+      <dia:attribute name="name">
+        <dia:string>#Difficulty#</dia:string>
+      </dia:attribute>
+      <dia:attribute name="stereotype">
+        <dia:string>#enumeration#</dia:string>
+      </dia:attribute>
+      <dia:attribute name="comment">
+        <dia:string>##</dia:string>
+      </dia:attribute>
+      <dia:attribute name="abstract">
+        <dia:boolean val="false"/>
+      </dia:attribute>
+      <dia:attribute name="suppress_attributes">
+        <dia:boolean val="false"/>
+      </dia:attribute>
+      <dia:attribute name="suppress_operations">
+        <dia:boolean val="false"/>
+      </dia:attribute>
+      <dia:attribute name="visible_attributes">
+        <dia:boolean val="true"/>
+      </dia:attribute>
+      <dia:attribute name="visible_operations">
+        <dia:boolean val="false"/>
+      </dia:attribute>
+      <dia:attribute name="visible_comments">
+        <dia:boolean val="false"/>
+      </dia:attribute>
+      <dia:attribute name="wrap_operations">
+        <dia:boolean val="true"/>
+      </dia:attribute>
+      <dia:attribute name="wrap_after_char">
+        <dia:int val="40"/>
+      </dia:attribute>
+      <dia:attribute name="comment_line_length">
+        <dia:int val="17"/>
+      </dia:attribute>
+      <dia:attribute name="comment_tagging">
+        <dia:boolean val="false"/>
+      </dia:attribute>
+      <dia:attribute name="allow_resizing">
+        <dia:boolean val="false"/>
+      </dia:attribute>
+      <dia:attribute name="line_width">
+        <dia:real val="0.10000000000000001"/>
+      </dia:attribute>
+      <dia:attribute name="line_color">
+        <dia:color val="#000000ff"/>
+      </dia:attribute>
+      <dia:attribute name="fill_color">
+        <dia:color val="#ffefb0ff"/>
+      </dia:attribute>
+      <dia:attribute name="text_color">
+        <dia:color val="#000000ff"/>
+      </dia:attribute>
+      <dia:attribute name="normal_font">
+        <dia:font family="monospace" style="0" name="Courier"/>
+      </dia:attribute>
+      <dia:attribute name="abstract_font">
+        <dia:font family="monospace" style="88" name="Courier-BoldOblique"/>
+      </dia:attribute>
+      <dia:attribute name="polymorphic_font">
+        <dia:font family="monospace" style="8" name="Courier-Oblique"/>
+      </dia:attribute>
+      <dia:attribute name="classname_font">
+        <dia:font family="sans" style="80" name="Helvetica-Bold"/>
+      </dia:attribute>
+      <dia:attribute name="abstract_classname_font">
+        <dia:font family="sans" style="88" name="Helvetica-BoldOblique"/>
+      </dia:attribute>
+      <dia:attribute name="comment_font">
+        <dia:font family="sans" style="8" name="Helvetica-Oblique"/>
+      </dia:attribute>
+      <dia:attribute name="normal_font_height">
+        <dia:real val="0.80000000000000004"/>
+      </dia:attribute>
+      <dia:attribute name="polymorphic_font_height">
+        <dia:real val="0.80000000000000004"/>
+      </dia:attribute>
+      <dia:attribute name="abstract_font_height">
+        <dia:real val="0.80000000000000004"/>
+      </dia:attribute>
+      <dia:attribute name="classname_font_height">
+        <dia:real val="1"/>
+      </dia:attribute>
+      <dia:attribute name="abstract_classname_font_height">
+        <dia:real val="1"/>
+      </dia:attribute>
+      <dia:attribute name="comment_font_height">
+        <dia:real val="0.69999999999999996"/>
+      </dia:attribute>
+      <dia:attribute name="attributes">
+        <dia:composite type="umlattribute">
+          <dia:attribute name="name">
+            <dia:string>#Normal#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="type">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="value">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="comment">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="visibility">
+            <dia:enum val="0"/>
+          </dia:attribute>
+          <dia:attribute name="abstract">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="class_scope">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+        </dia:composite>
+        <dia:composite type="umlattribute">
+          <dia:attribute name="name">
+            <dia:string>#Hard#</dia:string>
+          </dia:attribute>
+          <dia:attribute name="type">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="value">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="comment">
+            <dia:string>##</dia:string>
+          </dia:attribute>
+          <dia:attribute name="visibility">
+            <dia:enum val="0"/>
+          </dia:attribute>
+          <dia:attribute name="abstract">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+          <dia:attribute name="class_scope">
+            <dia:boolean val="false"/>
+          </dia:attribute>
+        </dia:composite>
+      </dia:attribute>
+      <dia:attribute name="operations"/>
+      <dia:attribute name="template">
+        <dia:boolean val="false"/>
+      </dia:attribute>
+      <dia:attribute name="templates"/>
+      <dia:childnode parent="O0"/>
     </dia:object>
   </dia:layer>
 </dia:diagram>
