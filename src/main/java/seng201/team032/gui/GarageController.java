@@ -7,14 +7,11 @@ import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 import javafx.util.Callback;
 import seng201.team032.models.Car;
-import seng201.team032.models.CarStats;
-import seng201.team032.models.Player;
 import seng201.team032.models.TuningPart;
-
-import java.util.ArrayList;
 
 /**
  * Controller for the garage window (garage.fxml).
+ *
  * @author jkr81
  */
 public class GarageController extends WindowController {
@@ -39,7 +36,8 @@ public class GarageController extends WindowController {
         listViewCars.setItems(FXCollections.observableList(getPlayer().getCars()));
         listViewTuningParts.setItems(FXCollections.observableList(getPlayer().getTuningParts()));
         itemSelectedCarController.itemProperty().bind(listViewCars.getSelectionModel().selectedItemProperty());
-        itemSelectedTuningPartController.itemProperty().bind(listViewTuningParts.getSelectionModel().selectedItemProperty());
+        itemSelectedTuningPartController.itemProperty()
+                .bind(listViewTuningParts.getSelectionModel().selectedItemProperty());
         listViewCars.setCellFactory(new Callback<>() {
             @Override
             public ListCell<Car> call(ListView<Car> carListView) {

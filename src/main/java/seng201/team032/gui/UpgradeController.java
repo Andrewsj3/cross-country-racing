@@ -10,6 +10,7 @@ import java.util.HashSet;
 
 /**
  * Controller for the upgrade window (upgrade.fxml).
+ *
  * @author jkr81
  */
 public class UpgradeController extends WindowController {
@@ -24,6 +25,7 @@ public class UpgradeController extends WindowController {
 
     /**
      * Initializes the upgrade window.
+     *
      * @param car the car to be upgraded
      */
     public void init(Car car) {
@@ -62,6 +64,7 @@ public class UpgradeController extends WindowController {
 
     /**
      * Returns a Car instance reflecting changes made but not applied.
+     *
      * @return a car
      */
     private Car upgradedCar() {

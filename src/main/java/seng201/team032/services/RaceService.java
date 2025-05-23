@@ -1,10 +1,7 @@
 package seng201.team032.services;
 
 import seng201.team032.gui.RaceController;
-import seng201.team032.models.Car;
-import seng201.team032.models.Player;
-import seng201.team032.models.Race;
-import seng201.team032.models.Route;
+import seng201.team032.models.*;
 
 import java.text.DecimalFormat;
 import java.util.ArrayList;
@@ -224,7 +221,8 @@ public class RaceService {
             if (c == playerCar) {
                 playerCar.move(playerCar.getSelectedRoute(), pitDuration--);
             } else {
-                c.move(c.getSelectedRoute(), this::randDouble);
+                int advantage = 5 * (player.getDifficulty() == Difficulty.Hard ? 1 : 0);
+                c.move(c.getSelectedRoute(), randDouble(-10 + advantage, 10 + advantage));
             }
             if (c.getTotalDistanceTravelled() >= c.getSelectedRoute().getDistance() * 1000) {
                 carsToRemove.add(c);
@@ -374,7 +372,11 @@ public class RaceService {
         if (position <= 0) {
             throw new IllegalArgumentException("Position must be at least 1");
         }
-        return (int) (prizePool * (1 / (double) position));
+        double difficultyMultiplier = 1;
+        if (player.getDifficulty() == Difficulty.Hard) {
+            difficultyMultiplier = 1.15;
+        }
+        return (int) Math.round(difficultyMultiplier * prizePool * (1 / (double) position));
     }
 
     /**

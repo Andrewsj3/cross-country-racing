@@ -6,7 +6,10 @@ import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.util.Callback;
-import seng201.team032.models.*;
+import seng201.team032.models.Car;
+import seng201.team032.models.Item;
+import seng201.team032.models.Player;
+import seng201.team032.models.TuningPart;
 import seng201.team032.services.ShopService;
 
 import java.text.DecimalFormat;
@@ -98,8 +101,7 @@ public class ShopController extends WindowController {
         listViewItems.getSelectionModel()
                 .selectedItemProperty()
                 .addListener((observableValue, oldItem, newItem) -> setLabelsSell(newItem));
-        if (!player.getItems().isEmpty())
-            listViewItems.getSelectionModel().select(0);
+        if (!player.getItems().isEmpty()) listViewItems.getSelectionModel().select(0);
         listViewItems.setCellFactory(new Callback<ListView<Item>, ListCell<Item>>() {
             @Override
             public ListCell<Item> call(ListView<Item> itemListView) {
@@ -112,8 +114,7 @@ public class ShopController extends WindowController {
                         }
                         setText(item.toString());
                         if (item instanceof Car car) {
-                            if (!car.getTuningParts().isEmpty())
-                                setText(getText() + " (Upgraded)");
+                            if (!car.getTuningParts().isEmpty()) setText(getText() + " (Upgraded)");
                         }
                     }
                 };
@@ -148,18 +149,17 @@ public class ShopController extends WindowController {
         DecimalFormat df = new DecimalFormat("$##,###");
         itemSelectedTuningPartController.itemProperty().set(selected);
         labelPartCost.setText("Cost: " + df.format(selected.cost()));
-        Predicate<Item> same = item -> (item instanceof TuningPart
-                && ((TuningPart)item).name().equals(((TuningPart)selected).name()));
+        Predicate<Item> same = item -> (item instanceof TuningPart && ((TuningPart) item).name()
+                .equals(((TuningPart) selected).name()));
         labelPartQty.textProperty()
-                .bind(Bindings.concat(
-                        "Inventory: ",
-                        Bindings.size(getPlayer().getItems().filtered(same))));
+                .bind(Bindings.concat("Inventory: ", Bindings.size(getPlayer().getItems().filtered(same))));
     }
 
     private void setLabelsSell(Item selected) {
         DecimalFormat df = new DecimalFormat("$##,###");
         itemSelectedController.itemProperty().set(selected);
-        labelSellPrice.setText("Sell price: " + (selected == null ? "N/A" : df.format(selected.getSellPrice())));
+        labelSellPrice.setText("Sell price: " + (selected == null ? "N/A" : df.format(
+                selected.getSellPrice(getPlayer().getDifficulty()))));
     }
 
     /**
@@ -191,15 +191,13 @@ public class ShopController extends WindowController {
         Item selected = listViewItems.getSelectionModel().getSelectedItem();
         if (selected instanceof Car && !((Car) selected).getTuningParts().isEmpty()) {
             Alert alert = new Alert(Alert.AlertType.WARNING,
-                    "You are about to sell an upgraded car. If you want to keep the tuning parts, you "
-                    + "must first remove them from the car. Sell anyway?",
+                    "You are about to sell an upgraded car. If you want to keep the tuning parts, you " + "must first" +
+                            " remove them from the car. Sell anyway?",
                     ButtonType.OK, ButtonType.CANCEL);
-            if (alert.showAndWait().filter(response -> response == ButtonType.CANCEL).isPresent())
-                return;
+            if (alert.showAndWait().filter(response -> response == ButtonType.CANCEL).isPresent()) return;
         }
         shop.sellItem(selected);
         Car car = listViewCars.getSelectionModel().getSelectedItem();
-        if (car == selected)
-            buttonBuyCar.setDisable(false);
+        if (car == selected) buttonBuyCar.setDisable(false);
     }
 }

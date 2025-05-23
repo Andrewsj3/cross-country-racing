@@ -98,7 +98,7 @@ public class ShopServiceTest {
         player.setActiveCar(car);
 
         shop.sellItem(car);
-        assertEquals(car.getSellPrice(), player.getMoney());
+        assertEquals(car.getSellPrice(player.getDifficulty()), player.getMoney());
         assertNull(player.getActiveCar());
         assertTrue(player.getCars().isEmpty());
         assertTrue(player.getItems().isEmpty());

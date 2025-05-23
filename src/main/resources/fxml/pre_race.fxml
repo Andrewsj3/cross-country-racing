@@ -1,133 +1,138 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.RowConstraints?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 <?import javafx.scene.text.Font?>
-
-<GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/24" xmlns:fx="http://javafx.com/fxml/1" fx:controller="seng201.team032.gui.PreRaceController">
-  <columnConstraints>
-    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-      <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-  </columnConstraints>
-  <rowConstraints>
-    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-  </rowConstraints>
-   <children>
-      <Label text="Select a Race" GridPane.columnIndex="1" GridPane.halignment="CENTER">
-         <font>
-            <Font size="20.0" />
-         </font>
-      </Label>
-      <VBox alignment="CENTER_LEFT" spacing="10.0" GridPane.rowIndex="1">
-         <children>
-            <Label fx:id="labelName1" text="Race Name 1" />
-            <Label fx:id="labelDistance1" layoutX="10.0" layoutY="10.0" text="Distance: 250km" />
-            <Label fx:id="labelOpponents1" layoutX="10.0" layoutY="28.0" text="Opponents: 5" />
-            <Label fx:id="labelPrize1" layoutX="10.0" layoutY="46.0" text="Prize Money: $3,000" />
-            <Label fx:id="labelRoutes1" layoutX="10.0" layoutY="64.0" text="Available Routes: 2" />
-         </children>
-         <GridPane.margin>
-            <Insets left="10.0" />
-         </GridPane.margin>
-      </VBox>
-      <Button fx:id="buttonSelect1" mnemonicParsing="false" scaleX="1.5" scaleY="1.5" text="Select" GridPane.halignment="RIGHT" GridPane.rowIndex="1">
-         <GridPane.margin>
-            <Insets right="30.0" />
-         </GridPane.margin>
-      </Button>
-      <VBox alignment="CENTER_LEFT" spacing="10.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
-         <children>
-            <Label fx:id="labelName2" text="Race Name 2" />
-            <Label fx:id="labelDistance2" layoutX="10.0" layoutY="10.0" text="Distance: 290km" />
-            <Label fx:id="labelOpponents2" layoutX="10.0" layoutY="28.0" text="Opponents: 7" />
-            <Label fx:id="labelPrize2" layoutX="10.0" layoutY="46.0" text="Prize Money: $4,000" />
-            <Label fx:id="labelRoutes2" layoutX="10.0" layoutY="64.0" text="Available Routes: 2" />
-         </children>
-         <GridPane.margin>
-            <Insets left="10.0" />
-         </GridPane.margin>
-      </VBox>
-      <Button fx:id="buttonSelect2" mnemonicParsing="false" scaleX="1.5" scaleY="1.5" text="Select" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="1">
-         <GridPane.margin>
-            <Insets right="30.0" />
-         </GridPane.margin>
-      </Button>
-      <VBox alignment="CENTER_LEFT" spacing="10.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
-         <children>
-            <Label fx:id="labelName3" text="Race Name 3" />
-            <Label fx:id="labelDistance3" layoutX="10.0" layoutY="10.0" text="Distance: 320km" />
-            <Label fx:id="labelOpponents3" layoutX="10.0" layoutY="28.0" text="Opponents: 9" />
-            <Label fx:id="labelPrize3" layoutX="10.0" layoutY="46.0" text="Prize Money: $6,000" />
-            <Label fx:id="labelRoutes3" layoutX="10.0" layoutY="64.0" text="Available Routes: 3" />
-         </children>
-         <GridPane.margin>
-            <Insets left="10.0" />
-         </GridPane.margin>
-      </VBox>
-      <Button fx:id="buttonSelect3" layoutX="525.0" layoutY="297.0" mnemonicParsing="false" scaleX="1.5" scaleY="1.5" text="Select" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.rowIndex="1">
-         <GridPane.margin>
-            <Insets right="30.0" />
-         </GridPane.margin>
-      </Button>
-      <VBox alignment="CENTER_LEFT" spacing="10.0" GridPane.rowIndex="2">
-         <children>
-            <Label fx:id="labelName4" text="Race Name 4 (locked)" />
-            <Label fx:id="labelDistance4" layoutX="10.0" layoutY="10.0" text="Distance: 350km" />
-            <Label fx:id="labelOpponents4" layoutX="10.0" layoutY="28.0" text="Opponents: 11" />
-            <Label fx:id="labelPrize4" layoutX="10.0" layoutY="46.0" text="Prize Money: $7,000" />
-            <Label fx:id="labelRoutes4" layoutX="10.0" layoutY="64.0" text="Available Routes: 3" />
-         </children>
-         <GridPane.margin>
-            <Insets left="10.0" />
-         </GridPane.margin>
-      </VBox>
-      <Button fx:id="buttonSelect4" layoutX="225.0" layoutY="297.0" mnemonicParsing="false" scaleX="1.5" scaleY="1.5" text="Select" GridPane.halignment="RIGHT" GridPane.rowIndex="2">
-         <GridPane.margin>
-            <Insets right="30.0" />
-         </GridPane.margin>
-      </Button>
-      <VBox alignment="CENTER_LEFT" layoutX="20.0" layoutY="410.0" spacing="10.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
-         <children>
-            <Label fx:id="labelName5" text="Race Name 5 (locked)" />
-            <Label fx:id="labelDistance5" layoutX="10.0" layoutY="10.0" text="Distance: 400km" />
-            <Label fx:id="labelOpponents5" layoutX="10.0" layoutY="28.0" text="Opponents: 13" />
-            <Label fx:id="labelPrize5" layoutX="10.0" layoutY="46.0" text="Prize Money: $10,000" />
-            <Label fx:id="labelRoutes5" layoutX="10.0" layoutY="64.0" text="Available Routes: 4" />
-         </children>
-         <GridPane.margin>
-            <Insets left="10.0" />
-         </GridPane.margin>
-      </VBox>
-      <Button fx:id="buttonSelect5" layoutX="225.0" layoutY="497.0" mnemonicParsing="false" scaleX="1.5" scaleY="1.5" text="Select" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="2">
-         <GridPane.margin>
-            <Insets right="30.0" />
-         </GridPane.margin>
-      </Button>
-      <VBox alignment="CENTER_LEFT" spacing="10.0" GridPane.columnIndex="2" GridPane.rowIndex="2">
-         <children>
-            <Label fx:id="labelName6" text="Race Name 6 (locked)" />
-            <Label fx:id="labelDistance6" layoutX="10.0" layoutY="10.0" text="Distance: 500km" />
-            <Label fx:id="labelOpponents6" layoutX="10.0" layoutY="28.0" text="Opponents: 15" />
-            <Label fx:id="labelPrize6" layoutX="10.0" layoutY="46.0" text="Prize Money: $15,000" />
-            <Label fx:id="labelRoutes6" layoutX="10.0" layoutY="64.0" text="Available Routes: 4" />
-         </children>
-         <GridPane.margin>
-            <Insets left="10.0" />
-         </GridPane.margin>
-      </VBox>
-      <Button fx:id="buttonSelect6" layoutX="525.0" layoutY="497.0" mnemonicParsing="false" scaleX="1.5" scaleY="1.5" text="Select" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.rowIndex="2">
-         <GridPane.margin>
-            <Insets right="30.0" />
-         </GridPane.margin>
-      </Button>
-      <Button mnemonicParsing="false" onAction="#goBack" scaleX="1.5" scaleY="1.5" text="Go Back" GridPane.columnIndex="2" GridPane.halignment="CENTER" />
-   </children>
+<GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0"
+          prefWidth="900.0" xmlns="http://javafx.com/javafx/24" xmlns:fx="http://javafx.com/fxml/1"
+          fx:controller="seng201.team032.gui.PreRaceController">
+    <columnConstraints>
+        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0"/>
+        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0"/>
+        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0"/>
+    </columnConstraints>
+    <rowConstraints>
+        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+    </rowConstraints>
+    <children>
+        <Label text="Select a Race" GridPane.columnIndex="1" GridPane.halignment="CENTER">
+            <font>
+                <Font size="20.0"/>
+            </font>
+        </Label>
+        <VBox alignment="CENTER_LEFT" spacing="10.0" GridPane.rowIndex="1">
+            <children>
+                <Label fx:id="labelName1" text="Race Name 1"/>
+                <Label fx:id="labelDistance1" layoutX="10.0" layoutY="10.0" text="Distance: 250km"/>
+                <Label fx:id="labelOpponents1" layoutX="10.0" layoutY="28.0" text="Opponents: 5"/>
+                <Label fx:id="labelPrize1" layoutX="10.0" layoutY="46.0" text="Prize Money: $3,000"/>
+                <Label fx:id="labelRoutes1" layoutX="10.0" layoutY="64.0" text="Available Routes: 2"/>
+            </children>
+            <GridPane.margin>
+                <Insets left="10.0"/>
+            </GridPane.margin>
+        </VBox>
+        <Button fx:id="buttonSelect1" mnemonicParsing="false" scaleX="1.5" scaleY="1.5" text="Select"
+                GridPane.halignment="RIGHT" GridPane.rowIndex="1">
+            <GridPane.margin>
+                <Insets right="30.0"/>
+            </GridPane.margin>
+        </Button>
+        <VBox alignment="CENTER_LEFT" spacing="10.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+            <children>
+                <Label fx:id="labelName2" text="Race Name 2"/>
+                <Label fx:id="labelDistance2" layoutX="10.0" layoutY="10.0" text="Distance: 290km"/>
+                <Label fx:id="labelOpponents2" layoutX="10.0" layoutY="28.0" text="Opponents: 7"/>
+                <Label fx:id="labelPrize2" layoutX="10.0" layoutY="46.0" text="Prize Money: $4,000"/>
+                <Label fx:id="labelRoutes2" layoutX="10.0" layoutY="64.0" text="Available Routes: 2"/>
+            </children>
+            <GridPane.margin>
+                <Insets left="10.0"/>
+            </GridPane.margin>
+        </VBox>
+        <Button fx:id="buttonSelect2" mnemonicParsing="false" scaleX="1.5" scaleY="1.5" text="Select"
+                GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="1">
+            <GridPane.margin>
+                <Insets right="30.0"/>
+            </GridPane.margin>
+        </Button>
+        <VBox alignment="CENTER_LEFT" spacing="10.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
+            <children>
+                <Label fx:id="labelName3" text="Race Name 3"/>
+                <Label fx:id="labelDistance3" layoutX="10.0" layoutY="10.0" text="Distance: 320km"/>
+                <Label fx:id="labelOpponents3" layoutX="10.0" layoutY="28.0" text="Opponents: 9"/>
+                <Label fx:id="labelPrize3" layoutX="10.0" layoutY="46.0" text="Prize Money: $6,000"/>
+                <Label fx:id="labelRoutes3" layoutX="10.0" layoutY="64.0" text="Available Routes: 3"/>
+            </children>
+            <GridPane.margin>
+                <Insets left="10.0"/>
+            </GridPane.margin>
+        </VBox>
+        <Button fx:id="buttonSelect3" layoutX="525.0" layoutY="297.0" mnemonicParsing="false" scaleX="1.5" scaleY="1.5"
+                text="Select" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.rowIndex="1">
+            <GridPane.margin>
+                <Insets right="30.0"/>
+            </GridPane.margin>
+        </Button>
+        <VBox alignment="CENTER_LEFT" spacing="10.0" GridPane.rowIndex="2">
+            <children>
+                <Label fx:id="labelName4" text="Race Name 4 (locked)"/>
+                <Label fx:id="labelDistance4" layoutX="10.0" layoutY="10.0" text="Distance: 350km"/>
+                <Label fx:id="labelOpponents4" layoutX="10.0" layoutY="28.0" text="Opponents: 11"/>
+                <Label fx:id="labelPrize4" layoutX="10.0" layoutY="46.0" text="Prize Money: $7,000"/>
+                <Label fx:id="labelRoutes4" layoutX="10.0" layoutY="64.0" text="Available Routes: 3"/>
+            </children>
+            <GridPane.margin>
+                <Insets left="10.0"/>
+            </GridPane.margin>
+        </VBox>
+        <Button fx:id="buttonSelect4" layoutX="225.0" layoutY="297.0" mnemonicParsing="false" scaleX="1.5" scaleY="1.5"
+                text="Select" GridPane.halignment="RIGHT" GridPane.rowIndex="2">
+            <GridPane.margin>
+                <Insets right="30.0"/>
+            </GridPane.margin>
+        </Button>
+        <VBox alignment="CENTER_LEFT" layoutX="20.0" layoutY="410.0" spacing="10.0" GridPane.columnIndex="1"
+              GridPane.rowIndex="2">
+            <children>
+                <Label fx:id="labelName5" text="Race Name 5 (locked)"/>
+                <Label fx:id="labelDistance5" layoutX="10.0" layoutY="10.0" text="Distance: 400km"/>
+                <Label fx:id="labelOpponents5" layoutX="10.0" layoutY="28.0" text="Opponents: 13"/>
+                <Label fx:id="labelPrize5" layoutX="10.0" layoutY="46.0" text="Prize Money: $10,000"/>
+                <Label fx:id="labelRoutes5" layoutX="10.0" layoutY="64.0" text="Available Routes: 4"/>
+            </children>
+            <GridPane.margin>
+                <Insets left="10.0"/>
+            </GridPane.margin>
+        </VBox>
+        <Button fx:id="buttonSelect5" layoutX="225.0" layoutY="497.0" mnemonicParsing="false" scaleX="1.5" scaleY="1.5"
+                text="Select" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="2">
+            <GridPane.margin>
+                <Insets right="30.0"/>
+            </GridPane.margin>
+        </Button>
+        <VBox alignment="CENTER_LEFT" spacing="10.0" GridPane.columnIndex="2" GridPane.rowIndex="2">
+            <children>
+                <Label fx:id="labelName6" text="Race Name 6 (locked)"/>
+                <Label fx:id="labelDistance6" layoutX="10.0" layoutY="10.0" text="Distance: 500km"/>
+                <Label fx:id="labelOpponents6" layoutX="10.0" layoutY="28.0" text="Opponents: 15"/>
+                <Label fx:id="labelPrize6" layoutX="10.0" layoutY="46.0" text="Prize Money: $15,000"/>
+                <Label fx:id="labelRoutes6" layoutX="10.0" layoutY="64.0" text="Available Routes: 4"/>
+            </children>
+            <GridPane.margin>
+                <Insets left="10.0"/>
+            </GridPane.margin>
+        </VBox>
+        <Button fx:id="buttonSelect6" layoutX="525.0" layoutY="497.0" mnemonicParsing="false" scaleX="1.5" scaleY="1.5"
+                text="Select" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.rowIndex="2">
+            <GridPane.margin>
+                <Insets right="30.0"/>
+            </GridPane.margin>
+        </Button>
+        <Button mnemonicParsing="false" onAction="#goBack" scaleX="1.5" scaleY="1.5" text="Go Back"
+                GridPane.columnIndex="2" GridPane.halignment="CENTER"/>
+    </children>
 </GridPane>

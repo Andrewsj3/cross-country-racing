@@ -5,6 +5,7 @@ import seng201.team032.models.Player;
 /**
  * Superclass for window controllers. This class is concrete so it can be used
  * as a no-op controller.
+ *
  * @author jkr81
  */
 public class WindowController {
@@ -12,6 +13,7 @@ public class WindowController {
 
     /**
      * Sets the {@link GameApplication}
+     *
      * @param gameApplication the application
      */
     public void setGameApplication(GameApplication gameApplication) {
@@ -27,6 +29,7 @@ public class WindowController {
 
     /**
      * Gets the {@link GameApplication}
+     *
      * @return the application
      */
     public GameApplication getGameApplication() {
@@ -35,6 +38,7 @@ public class WindowController {
 
     /**
      * Gets the Player
+     *
      * @return the player
      */
     public Player getPlayer() {
