@@ -35,7 +35,9 @@ public class MainController extends WindowController {
         Car car = player.getActiveCar();
         labelStatus.setText(player.getName() + "\n$" + String.format("%,d",
                 player.getMoney()) + "\n" + (car != null ? car.name : "No car"));
-        labelRaceCount.setText(String.format("Race %d/%d", player.getRaceNumber(), player.getSeasonLength()));
+        labelRaceCount.setText(String.format("Race %d/%d",
+                Math.min(player.getRaceNumber(), player.getSeasonLength()),
+                player.getSeasonLength()));
         buttonRace.setDisable(car == null);
         if (player.getRaceNumber() > player.getSeasonLength() || player.getNetWorth() < 3000) {
             // > instead of >= since raceNumber starts at 1
