@@ -5,7 +5,6 @@ import java.io.Serializable;
 import java.util.HashSet;
 import java.util.NoSuchElementException;
 import java.util.Objects;
-import java.util.function.BiFunction;
 
 /**
  * Describes a car, with <code>carStats</code> being the initial stats and <code>maxCarStats</code> being the
@@ -181,7 +180,7 @@ public class Car implements Item, Serializable, Cloneable {
      * Similar to {@link #move} but alters the distance travelled by a random percentage between -10% and 10%. This is
      * used to spread out the other cars to make the race feel more realistic
      *
-     * @param raceRoute The selected route
+     * @param raceRoute        The selected route
      * @param randomPercentage Varies how much the car should move
      */
     public void move(Route raceRoute, double randomPercentage) {
@@ -199,7 +198,7 @@ public class Car implements Item, Serializable, Cloneable {
         // This formula results in no slowdown when handling is at max. When handling is 0, the slowdown factor is
         // proportional to the square root of the route's curviness. This is to make earlier routes more difficult
         // when a car has low handling
-        travel(distanceToTravel + (randomPercentage/100 * distanceToTravel));
+        travel(distanceToTravel + (randomPercentage / 100 * distanceToTravel));
     }
 
     /**
@@ -320,10 +319,10 @@ public class Car implements Item, Serializable, Cloneable {
      *
      * @return The sell price
      */
-    public int getSellPrice() {
-        int price = Item.super.getSellPrice();
+    public int getSellPrice(Difficulty gameDifficulty) {
+        int price = Item.super.getSellPrice(gameDifficulty);
         for (TuningPart tp : tuningParts)
-            price += tp.getSellPrice();
+            price += tp.getSellPrice(gameDifficulty);
         return price;
     }
 

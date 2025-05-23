@@ -376,7 +376,7 @@ public class RaceService {
         if (player.getDifficulty() == Difficulty.Hard) {
             difficultyMultiplier = 1.15;
         }
-        return (int)Math.round(difficultyMultiplier * prizePool * (1 / (double) position));
+        return (int) Math.round(difficultyMultiplier * prizePool * (1 / (double) position));
     }
 
     /**

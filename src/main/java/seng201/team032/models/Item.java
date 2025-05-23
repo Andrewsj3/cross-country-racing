@@ -18,7 +18,11 @@ public interface Item {
      *
      * @return the sell price in dollars
      */
-    default int getSellPrice() {
-        return (int) (SELL_RATIO * cost());
+    default int getSellPrice(Difficulty gameDifficulty) {
+        double ratio = SELL_RATIO;
+        if (gameDifficulty == Difficulty.Hard) {
+            ratio = 0.7;
+        }
+        return (int) (ratio * cost());
     }
 }

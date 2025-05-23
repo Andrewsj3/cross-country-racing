@@ -16,6 +16,7 @@ import java.util.function.Function;
  * Controller for the part of the GUI that displays information about the
  * <code>Car</code> or <code>TuningPart</code> to which the <code>item</code>
  * property is set.
+ *
  * @author jkr81
  */
 public class ItemDisplayController {
@@ -67,9 +68,10 @@ public class ItemDisplayController {
 
     /**
      * Helper function for {@link #display()}
-     * @param label The label to set text for
-     * @param format How the text should be formatted
-     * @param carGetter The method of Car that gets the relevant stat
+     *
+     * @param label          The label to set text for
+     * @param format         How the text should be formatted
+     * @param carGetter      The method of Car that gets the relevant stat
      * @param carStatsGetter The method of CarStats that gets the relevant stat
      */
     private void displayStat(Label label, String format,
@@ -82,14 +84,14 @@ public class ItemDisplayController {
         double val1, val2;
         label.setTextFill(Color.BLACK);
         if (item.get() instanceof Car)
-            val1 = carGetter.apply((Car)item.get());
+            val1 = carGetter.apply((Car) item.get());
         else
-            val1 = carStatsGetter.apply(((TuningPart)item.get()).improvements());
+            val1 = carStatsGetter.apply(((TuningPart) item.get()).improvements());
         String text = String.format(format, val1);
         if (item.get() instanceof TuningPart) {
             text = (val1 >= 0 ? "+" : "") + text;
         } else if (newItem.get() != null) {
-            val2 = carGetter.apply((Car)newItem.get());
+            val2 = carGetter.apply((Car) newItem.get());
             String arrow = val2 < val1 ? " ▼" : val2 > val1 ? " ▲" : "";
             text += " ▶ " + String.format(format, val2) + arrow;
             if (val2 < val1) label.setTextFill(Color.RED);
@@ -101,6 +103,7 @@ public class ItemDisplayController {
     /**
      * The <code>Car</code> or <code>TuningPart</code> to display information
      * about, or compare with a new item; may be null.
+     *
      * @return the item property
      */
     public ObjectProperty<Item> itemProperty() {
@@ -110,6 +113,7 @@ public class ItemDisplayController {
     /**
      * Another <code>Car</code> or <code>TuningPart</code> whose statistics
      * will be compared with the <code>item</code> property, if not null.
+     *
      * @return the new item property
      */
     public ObjectProperty<Item> newItemProperty() {

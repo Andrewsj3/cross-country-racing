@@ -135,7 +135,7 @@ public class PreRaceController extends WindowController {
      * Reads races stored on disk and stores them for future use
      */
     private void populateRaces() {
-        races = DiskService.readFromResource("/races.ser"); 
+        races = DiskService.readFromResource("/races.ser");
         races.sort(Comparator.comparingInt(Race::getPrizeMoney));
     }
 

@@ -130,7 +130,7 @@ public class Player {
     public int getNetWorth() {
         int netWorth = getMoney();
         for (Item item : items) {
-            netWorth += item.getSellPrice();
+            netWorth += item.getSellPrice(difficulty);
         }
         return netWorth;
     }

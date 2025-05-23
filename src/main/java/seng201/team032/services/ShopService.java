@@ -66,7 +66,7 @@ public class ShopService {
                 throw new IllegalArgumentException("Must own item to sell it");
         }
         player.getItems().remove(item);
-        player.setMoney(player.getMoney() + item.getSellPrice());
+        player.setMoney(player.getMoney() + item.getSellPrice(player.getDifficulty()));
     }
 
     /**
