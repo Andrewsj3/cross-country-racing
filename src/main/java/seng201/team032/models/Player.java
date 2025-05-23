@@ -33,6 +33,10 @@ public class Player {
      */
     private final ObservableList<Item> items;
     /**
+     * Counts how many races the player passed successfully, i.e. without being forced to retire
+     */
+    private int successfulRaces = 0;
+    /**
      * The difficulty of the game
      */
     private Difficulty difficulty;
@@ -109,6 +113,13 @@ public class Player {
         return difficulty;
     }
 
+    public int getSuccessfulRaces() {
+        return successfulRaces;
+    }
+
+    public void incrementSuccessfulRaces() {
+        successfulRaces++;
+    }
     /**
      * Sets the difficulty of the game
      *

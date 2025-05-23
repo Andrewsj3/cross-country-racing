@@ -56,12 +56,11 @@ public class MainController extends WindowController {
                         You have completed Cross Country Racing!
                         Name: %s
                         Season length: %d
-                        Races completed: %d/%d
+                        Races successfully completed: %d/%d
                         Average placing: %.2f
                         Total prize money: %s""", player.getName(), player.getSeasonLength(),
-                player.getRaceNumber() - 1,
-                player.getSeasonLength(),
-                placings.stream().reduce(0, Integer::sum) / (double) placings.size(),
+                player.getSuccessfulRaces(),
+                player.getSeasonLength(), placings.stream().reduce(0, Integer::sum) / (double) placings.size(),
                 df.format(player.getTotalPrizeMoney()));
         Alert alert = new Alert(Alert.AlertType.INFORMATION, alertString, ButtonType.OK);
         alert.showAndWait();

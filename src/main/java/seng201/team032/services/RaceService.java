@@ -31,6 +31,10 @@ public class RaceService {
      */
     private static final double STRANDED_TRAVELLER_CHANCE = 0.2;
     /**
+     * Dirty hack to handle case where you decline repairs
+     */
+    private final boolean[] exitNow = {false};
+    /**
      * A list of all cars in the race sorted by their final position
      */
     private final ArrayList<Car> carStandings = new ArrayList<>();
@@ -256,17 +260,18 @@ public class RaceService {
                             "Your car could not handle the route and broke down. However, you can pay $500 and " +
                                     "lose 10 minutes for repairs",
                             (accept) -> {
+                                exitNow[0] = !accept; // We can't stop the timer from here, so we have to trigger an
+                                // event somewhere else
                                 if (accept) {
                                     player.setMoney(player.getMoney() - 500);
                                     pitDuration = 10;
-                                } else {
-                                    stopRace();
                                 }
                             });
                 }
                 break;
             }
         }
+
         return breakdownOccurred;
     }
 
@@ -323,7 +328,7 @@ public class RaceService {
             int prizeMoney = calculatePrizeMoney(selectedRace.getPrizeMoney(), position);
             player.addMoney(prizeMoney);
             player.addTotalPrizeMoney(prizeMoney);
-            player.getPlacings().add(position);
+            player.incrementSuccessfulRaces();
             DecimalFormat df = new DecimalFormat("$##,###");
             onEvent.accept(String.format("You earned %s for finishing in position %d", df.format(prizeMoney), position),
                     null);
@@ -337,6 +342,10 @@ public class RaceService {
      * Function that gets called every tick and is responsible for simulating the race
      */
     public void mainLoop() {
+        if (exitNow[0]) {
+            // handle case where player declined repairs
+            onEvent.accept("You chose to retire from the race", null);
+        }
         ArrayList<Car> carsToRemove = new ArrayList<>();
         Route selected = selectedRace.getSelectedRoute();
         double closestFuelStop = getClosestFuelStop(playerCar.getSelectedRoute(),
