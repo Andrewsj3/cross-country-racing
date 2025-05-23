@@ -42,8 +42,8 @@ public class MakeCars {
         Car car5 = new Car("Supercar", 15000, car5Base, car5Max);
         cars.add(car5);
 
-        CarStats car6Base = new CarStats(340, 9.3, 95, 280);
-        CarStats car6Max = new CarStats(380, 10, 100, 350);
+        CarStats car6Base = new CarStats(320, 9.3, 95, 280);
+        CarStats car6Max = new CarStats(400, 10, 100, 350);
         Car car6 = new Car("LMP", 20000, car6Base, car6Max);
         cars.add(car6);
 
