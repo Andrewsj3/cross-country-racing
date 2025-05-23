@@ -323,6 +323,7 @@ public class RaceService {
             int prizeMoney = calculatePrizeMoney(selectedRace.getPrizeMoney(), position);
             player.addMoney(prizeMoney);
             player.addTotalPrizeMoney(prizeMoney);
+            player.getPlacings().add(position);
             DecimalFormat df = new DecimalFormat("$##,###");
             onEvent.accept(String.format("You earned %s for finishing in position %d", df.format(prizeMoney), position),
                     null);

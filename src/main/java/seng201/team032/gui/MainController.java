@@ -10,6 +10,7 @@ import seng201.team032.models.Car;
 import seng201.team032.models.Player;
 
 import java.text.DecimalFormat;
+import java.util.ArrayList;
 
 /**
  * Controller for the main.fxml window
@@ -50,14 +51,18 @@ public class MainController extends WindowController {
     public void endGame() {
         Player player = getPlayer();
         DecimalFormat df = new DecimalFormat("$##,###");
+        ArrayList<Integer> placings = player.getPlacings();
         String alertString = String.format("""
                         You have completed Cross Country Racing!
                         Name: %s
                         Season length: %d
                         Races completed: %d/%d
+                        Average placing: %.2f
                         Total prize money: %s""", player.getName(), player.getSeasonLength(),
                 player.getRaceNumber() - 1,
-                player.getSeasonLength(), df.format(player.getTotalPrizeMoney()));
+                player.getSeasonLength(),
+                placings.stream().reduce(0, Integer::sum) / (double) placings.size(),
+                df.format(player.getTotalPrizeMoney()));
         Alert alert = new Alert(Alert.AlertType.INFORMATION, alertString, ButtonType.OK);
         alert.showAndWait();
         quitApplication();

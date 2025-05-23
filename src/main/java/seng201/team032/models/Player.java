@@ -57,6 +57,10 @@ public class Player {
      */
     private int raceNumber = 1;
     /**
+     * Stores the player's history of placings, so the average can be calculated
+     */
+    private ArrayList<Integer> placings;
+    /**
      * The race the player has selected
      */
     private Race selectedRace;
@@ -73,6 +77,7 @@ public class Player {
         this.tuningParts = new ArrayList<>();
         this.items = FXCollections.observableArrayList();
         this.difficulty = Difficulty.Normal;
+        this.placings = new ArrayList<>();
     }
 
     /**
@@ -277,6 +282,14 @@ public class Player {
             if (ownedCar.name.equals(car.name)) return true;
         }
         return false;
+    }
+
+    /**
+     * Gets an array of the player's placings
+     * @return placings
+     */
+    public ArrayList<Integer> getPlacings() {
+        return placings;
     }
 
     /**
